@@ -20,6 +20,9 @@ const { idioma } = Astro.props;
 const t = TEXTOS[idioma].inicio;
 const x = EXTRA[idioma];
 const claros = ['cristalino', 'arena', 'aguamarina'];
+// Frase del manifiesto: titular (fuerte) + presentación (suave), palabra a palabra
+const palabrasFuertes = `${t.intro.h2[0]} ${t.intro.h2[1]}`.split(' ');
+const palabrasSuaves = t.intro.lead.split(' ');
 const ui = UI[idioma];
 const tel = site.telefonos[0];
 ---
@@ -41,29 +44,25 @@ const tel = site.telefonos[0];
     <a class="hero__bajar solo-escritorio" href="#intro-t" data-a="aparece"><span></span>{t.bajar}</a>
   </section>
 
-  <!-- PRESENTACIÓN -->
-  <section class="sec intro">
-    <div class="wrap intro__cont">
-      <div class="intro__texto">
-        <p class="eb" data-r>{t.intro.eb}</p>
-        <h2 id="intro-t" class="h2" data-r>{t.intro.h2[0]} <em>{t.intro.h2[1]}</em></h2>
-        <p class="lead" data-r>{t.intro.lead}</p>
-        <a class="lnk" href={enlace('nosotros', idioma)} data-r>{t.intro.cta} <Icono n="flecha" t={16} grosor={2} /></a>
-      </div>
-      <div class="foto intro__foto" data-a="foto"><img src={url('img/caja-pruebas.jpg')} alt="" loading="lazy" /></div>
-    </div>
-  </section>
-
-  <!-- POR QUÉ -->
-  <section class="sec sec--pegada razones" aria-labelledby="razones-t">
+  <!-- MANIFIESTO: frase que se ilumina palabra a palabra, imagen que se abre y razones -->
+  <section class="sec manifiesto" aria-labelledby="intro-t">
     <div class="wrap">
-      <p class="eb" data-r>{x.razones.eb}</p>
-      <h2 id="razones-t" class="h2 razones__h2" data-r>{x.razones.h2[0]} <em>{x.razones.h2[1]}</em></h2>
+      <p class="eb manifiesto__eb" data-r>{t.intro.eb}</p>
+      <h2 id="intro-t" class="manifiesto__frase" data-palabras>
+        {palabrasFuertes.map((w) => <span class="mp mp--f">{w} </span>)}
+        {palabrasSuaves.map((w) => <span class="mp">{w} </span>)}
+      </h2>
+      <a class="lnk manifiesto__lnk" href={enlace('nosotros', idioma)} data-r>{t.intro.cta} <Icono n="flecha" t={16} grosor={2} /></a>
+    </div>
+    <div class="manifiesto__img" data-a="recorte">
+      <img src={url('img/caja-pruebas.jpg')} alt="" loading="lazy" data-paralaje="6" />
+    </div>
+    <div class="wrap">
       <ol class="razones__lista">
         {x.razones.items.map((r, i) => (
           <li class="razon" data-r>
             <span class="razon__n num">0{i + 1}</span>
-            <h3 class="h3">{r.t}</h3>
+            <h3 class="razon__t">{r.t}</h3>
             <p>{r.p}</p>
           </li>
         ))}
@@ -217,12 +216,20 @@ const tel = site.telefonos[0];
   .hero__bajar span::after { content: ''; position: absolute; left: 0; top: -40%; width: 1px; height: 40%; background: var(--oceano); animation: bajar 2s ease-in-out infinite; }
   @keyframes bajar { to { top: 100%; } }
 
-  /* Por qué */
-  .razones__h2 { max-width: 18ch; margin-bottom: clamp(40px, 4vw, 64px); }
-  .razones__lista { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(24px, 3vw, 56px); }
-  .razon { border-top: 1px solid var(--oceano); padding-top: 22px; display: flex; flex-direction: column; gap: 12px; }
-  .razon__n { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: var(--tinta-2); margin-bottom: clamp(20px, 2.4vw, 40px); }
-  .razon p { color: var(--tinta-2); }
+  /* Manifiesto */
+  .manifiesto__eb { text-align: center; }
+  .manifiesto__frase { max-width: 22ch; margin: 0 auto; text-align: center; font-size: clamp(34px, 4.6vw, 80px); line-height: 1.08; letter-spacing: -0.035em; font-weight: 300; }
+  .mp { color: var(--oceano); }
+  .mp--f { font-weight: 600; }
+  html.anim .mp { opacity: 0.14; }
+  .manifiesto__lnk { display: flex; width: fit-content; margin: clamp(32px, 3vw, 48px) auto 0; }
+  .manifiesto__img { margin: clamp(56px, 6vw, 104px) var(--margen) 0; aspect-ratio: 21 / 9; border-radius: var(--r-l); overflow: hidden; background: var(--cristalino); }
+  .manifiesto__img img { width: 100%; height: 116%; margin-top: -8%; object-fit: cover; }
+  .razones__lista { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(24px, 3vw, 56px); margin-top: clamp(48px, 5vw, 80px); }
+  .razon { display: flex; flex-direction: column; gap: 8px; }
+  .razon__n { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; color: var(--tinta-2); margin-bottom: 6px; }
+  .razon__t { font-size: 19px; font-weight: 600; letter-spacing: -0.015em; }
+  .razon p { color: var(--tinta-2); font-size: 16px; }
 
   /* Productos */
   .prods { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
@@ -248,12 +255,6 @@ const tel = site.telefonos[0];
   .faq__item[open] .faq__mas { background: var(--oceano); color: #fff; border-color: var(--oceano); }
   .faq__item[open] .faq__mas::after { transform: translate(-50%, -50%) rotate(0deg); }
   .faq__item p { padding: 0 56px 24px 0; color: var(--tinta-2); font-size: 17px; }
-
-  /* Presentación */
-  .intro__cont { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 140px); align-items: center; }
-  .intro__texto { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; }
-  .intro__texto .eb, .intro__texto .h2 { margin-bottom: 0; }
-  .intro__foto { aspect-ratio: 3 / 2.2; }
 
   /* Lista de servicios */
   .lista { border-top: 1px solid var(--linea); }
@@ -311,8 +312,8 @@ const tel = site.telefonos[0];
   .hero__mirada { order: -1; max-width: 340px; justify-self: start; margin-left: -2%; }
     .barbate__cont { grid-template-columns: 1fr; }
     .barbate__texto { position: static; }
-    .intro__cont, .cita__cont, .visita__cont { grid-template-columns: 1fr; }
-    .intro__foto { aspect-ratio: 4 / 3; }
+    .cita__cont, .visita__cont { grid-template-columns: 1fr; }
+    .manifiesto__img { aspect-ratio: 4 / 3; }
     .horario { padding: 24px; }
   }
   @media (max-width: 560px) {

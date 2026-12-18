@@ -114,6 +114,11 @@ export function iniciarAnimaciones() {
     gsap.fromTo(el, { clipPath: 'inset(8% 5% 8% 5% round 40px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: { trigger: el, start: 'top 92%', end: 'top 20%', scrub: 0.6 } }),
   );
 
+  /* ── Frases que se iluminan palabra a palabra al hacer scroll ─────── */
+  $('[data-palabras]').forEach((el) => {
+    gsap.to(el.querySelectorAll('.mp'), { opacity: 1, stagger: 0.08, ease: 'none', scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 40%', scrub: true } });
+  });
+
   /* ── Contadores ───────────────────────────────────────────────────── */
   $('[data-cuenta]').forEach((el) => {
     const n = Number(el.dataset.cuenta), o = { v: 0 };
