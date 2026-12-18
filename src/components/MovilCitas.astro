@@ -57,7 +57,11 @@ const horas = ['09:30', '10:00', '10:30', '11:00', '11:30', '12:00', '17:00', '1
       <div class="app__ok" data-ok>
         <span class="app__ok-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
         <b>¡Cita confirmada!</b>
-        <span>Jueves 18 · 10:30</span>
+        <dl class="app__resumen">
+          <div><dt>Servicio</dt><dd>Revisión de la vista<br />Revisión periódica</dd></div>
+          <div><dt>Fecha</dt><dd>Jueves 18 · 10:30</dd></div>
+          <div><dt>Le atenderá</dt><dd>Almudena Mesa</dd></div>
+        </dl>
         <small>Le hemos enviado los detalles por correo.</small>
       </div>
       <span class="app__dedo" data-dedo></span>
@@ -123,8 +127,12 @@ const horas = ['09:30', '10:00', '10:30', '11:00', '11:30', '12:00', '17:00', '1
   .app__ok b { font-size: 20px; letter-spacing: -0.02em; }
   .app__ok span { font-weight: 600; color: var(--tinta-2); }
   .app__ok small { color: var(--tinta-2); font-size: 12px; margin-top: 4px; }
+  .app__resumen { width: 100%; margin: 10px 0 4px; border-top: 1px solid var(--linea); text-align: left; }
+  .app__resumen > div { display: grid; grid-template-columns: 74px 1fr; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--linea); }
+  .app__resumen dt { color: var(--tinta-2); font-size: 11.5px; }
+  .app__resumen dd { margin: 0; font-size: 12.5px; line-height: 1.3; }
 
-  .app__dedo { position: absolute; z-index: 6; left: 0; top: 0; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: rgba(18, 64, 87, 0.22); border: 2px solid rgba(255, 255, 255, 0.9); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2); opacity: 0; pointer-events: none; }
+  .app__dedo { position: absolute; z-index: 6; left: 0; top: 0; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: rgba(255, 255, 255, 0.25); border: 2px solid rgba(18, 64, 87, 0.55); box-shadow: 0 4px 14px rgba(13, 51, 70, 0.18); opacity: 0; pointer-events: none; }
 </style>
 
 <script>
@@ -156,36 +164,39 @@ const horas = ['09:30', '10:00', '10:30', '11:00', '11:30', '12:00', '17:00', '1
       const esc = p.width / pantalla.offsetWidth || 1;
       return { x: (r.left - p.left + r.width / 2) / esc, y: (r.top - p.top + r.height / 2) / esc };
     };
-    const toque = (tl: gsap.core.Timeline, el: HTMLElement, alPulsar: () => void) => {
-      tl.add(() => { const s = sitio(el); gsap.to(dedo, { x: s.x, y: s.y, autoAlpha: 1, duration: 0.7, ease: 'power3.inOut' }); })
-        .to({}, { duration: 0.8 })
-        .to(dedo, { scale: 0.75, duration: 0.12 })
+    // Toque: el dedo llega, pulsa, la opción queda marcada (con un pequeño rebote) y el dedo se aparta
+    const toque = (tl: gsap.core.Timeline, el: HTMLElement, alPulsar: () => void, espera = 1.3) => {
+      tl.add(() => { const s = sitio(el); gsap.to(dedo, { x: s.x, y: s.y, autoAlpha: 1, scale: 1, duration: 0.7, ease: 'power3.inOut' }); })
+        .to({}, { duration: 0.85 })
+        .to(dedo, { scale: 0.72, duration: 0.12 })
         .add(alPulsar)
-        .to(dedo, { scale: 1, duration: 0.2 })
-        .to({}, { duration: 0.5 });
+        .fromTo(el, { scale: 0.94 }, { scale: 1, duration: 0.45, ease: 'back.out(3)', immediateRender: false })
+        .to(dedo, { scale: 1.25, autoAlpha: 0, duration: 0.35 }, '<')
+        .to({}, { duration: espera });
     };
 
-    // Avisa a la sección de qué paso se está mostrando (0 entra, 1 elige, 2 confirmada)
     const paso = (n: number) => () => movil.dispatchEvent(new CustomEvent('paso-cita', { detail: n, bubbles: true }));
 
-    if (quieto) { motivo.classList.add('is-on'); return; }
+    if (quieto) { [motivo, dia, hora].forEach((e) => e.classList.add('is-on')); return; }
 
     const subir = () => -(scroll.scrollHeight - pantalla.offsetHeight + 20);
-    const tl = gsap.timeline({ repeat: -1, repeatDelay: 1, paused: true, onRepeat: reiniciar });
-    tl.add(reiniciar).add(paso(0)).to({}, { duration: 1.2 });
-    toque(tl, motivo, () => motivo.classList.add('is-on'));
-    tl.to(dedo, { autoAlpha: 0, duration: 0.3 })
-      .add(paso(1))
-      .to(scroll, { y: () => Math.max(subir(), -470), duration: 1.4, ease: 'power3.inOut' });
-    toque(tl, dia, () => dia.classList.add('is-on'));
-    tl.to(scroll, { y: subir, duration: 0.9, ease: 'power3.inOut' }, '-=0.2');
-    toque(tl, hora, () => hora.classList.add('is-on'));
-    toque(tl, boton, () => { boton.classList.add('is-press'); setTimeout(() => boton.classList.remove('is-press'), 200); });
-    tl.to(dedo, { autoAlpha: 0, duration: 0.2 })
-      .add(paso(2))
-      .to(ok, { autoAlpha: 1, duration: 0.5 })
-      .from(ok.children, { y: 16, opacity: 0, stagger: 0.08, duration: 0.6, ease: 'expo.out' }, '<')
-      .to({}, { duration: 2.6 });
+    const tl = gsap.timeline({ repeat: -1, paused: true });
+    tl.add(reiniciar).add(paso(0)).to({}, { duration: 1.4 });
+    toque(tl, motivo, () => motivo.classList.add('is-on'), 1.6);
+    tl.add(paso(1)).to(scroll, { y: () => Math.max(subir(), -470), duration: 1.4, ease: 'power3.inOut' });
+    toque(tl, dia, () => dia.classList.add('is-on'), 1.4);
+    tl.to(scroll, { y: subir, duration: 1, ease: 'power3.inOut' });
+    toque(tl, hora, () => hora.classList.add('is-on'), 1.6);
+    toque(tl, boton, () => { boton.classList.add('is-press'); setTimeout(() => boton.classList.remove('is-press'), 220); }, 0.3);
+    // Confirmación: se queda el tiempo suficiente para leerla
+    tl.add(paso(2))
+      .fromTo(ok, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 })
+      .fromTo(ok.children, { y: 16, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.1, duration: 0.6, ease: 'expo.out' }, '<')
+      .to({}, { duration: 6 })
+      // Por debajo de la confirmación se deja todo como al principio y luego se desvanece con calma
+      .add(() => { [motivo, dia, hora].forEach((e) => e.classList.remove('is-on')); gsap.set(scroll, { y: 0 }); })
+      .to(ok, { autoAlpha: 0, duration: 0.9, ease: 'power2.inOut' })
+      .to({}, { duration: 1 });
 
     ScrollTrigger.create({ trigger: movil, start: 'top 85%', end: 'bottom 10%', onToggle: (s) => (s.isActive ? tl.play() : tl.pause()) });
   });
