@@ -7,11 +7,12 @@ import VistaInicio from '../components/VistaInicio.astro';
 import VistaNosotros from '../components/VistaNosotros.astro';
 import VistaContacto from '../components/VistaContacto.astro';
 import VistaServicio from '../components/VistaServicio.astro';
+import VistaProductos from '../components/VistaProductos.astro';
 import { CODIGOS, ruta, type Idioma, type Pagina } from '../data/i18n';
 import { servicios } from '../data/servicios';
 
 export function getStaticPaths() {
-  const paginas: Pagina[] = ['inicio', 'nosotros', 'contacto', ...servicios.map((s) => `servicio:${s.id}` as Pagina)];
+  const paginas: Pagina[] = ['inicio', 'productos', 'nosotros', 'contacto', ...servicios.map((s) => `servicio:${s.id}` as Pagina)];
   return CODIGOS.flatMap((idioma) =>
     paginas.map((pagina) => ({ params: { ruta: ruta(pagina, idioma).replace(/\/$/, '') || undefined }, props: { idioma, pagina } })),
   );
@@ -22,4 +23,5 @@ const { idioma, pagina } = Astro.props;
 {pagina === 'inicio' && <VistaInicio idioma={idioma} />}
 {pagina === 'nosotros' && <VistaNosotros idioma={idioma} />}
 {pagina === 'contacto' && <VistaContacto idioma={idioma} />}
+{pagina === 'productos' && <VistaProductos idioma={idioma} />}
 {pagina.startsWith('servicio:') && <VistaServicio idioma={idioma} id={pagina.slice(9)} />}

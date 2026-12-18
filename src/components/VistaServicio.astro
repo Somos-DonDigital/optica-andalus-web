@@ -18,8 +18,8 @@ const tel = site.telefonos[0];
 const otros = servicios.filter((o) => o.id !== id);
 // Titular a dos tonos: nombre del servicio + frase corta
 ---
-<Base titulo={x.nombre} descripcion={`${x.nombre}. ${x.lead}`} idioma={idioma} pagina={`servicio:${id}`} clara>
-  <CabezaPagina idioma={idioma} eb={`${String(i + 1).padStart(2, '0')} / 05 · ${ui.servicios}`} h1={[x.nombre, x.corto]} lead={x.lead} migas={[{ texto: ui.servicios, href: enlace('inicio', idioma) + '#servicios' }, { texto: x.nombre }]}>
+<Base titulo={`${x.nombre} ${ui.enBarbate}`} descripcion={`${x.nombre} ${ui.enBarbate}. ${x.lead}`} idioma={idioma} pagina={`servicio:${id}`} clara>
+  <CabezaPagina idioma={idioma} eb={`${String(i + 1).padStart(2, '0')} / ${String(servicios.length).padStart(2, '0')} · ${ui.servicios}`} h1={[x.nombre, x.corto]} lead={x.lead} migas={[{ texto: ui.servicios, href: enlace('inicio', idioma) + '#servicios' }, { texto: x.nombre }]}>
     <div class="acciones sv__acc" data-a="aparece">
       <a class="btn btn--oceano" href={site.citas} target="_blank" rel="noopener">{ui.pideCita} <Icono n="flecha" t={18} grosor={2} /></a>
       <a class="btn btn--linea" href={tel.href}><Icono n="telefono" t={18} /> <span class="num">{tel.texto}</span></a>

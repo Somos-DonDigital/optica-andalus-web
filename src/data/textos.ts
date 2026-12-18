@@ -22,7 +22,7 @@ export const TEXTOS = {
       bajar: 'Descubre',
       cinta: ['Verás qué bien', 'Tu óptica familiar', 'Barbate', '¡Nos vemos pronto!'],
       intro: { eb: 'Óptica Andalus', h2: ['Cuidamos tu vista', 'como la de nuestra familia.'], lead: 'Al frente está Almudena Mesa, diplomada en Óptica y Optometría. Todas las revisiones las hace ella.', cta: 'Conócenos' },
-      servicios: { eb: 'Cartera de servicios', h2: ['Todo lo que tu vista', 'necesita, aquí.'], lead: 'Cinco pruebas para conocer tus ojos y cuidarlos de una revisión a la siguiente.' },
+      servicios: { eb: 'Cartera de servicios', h2: ['Todo lo que tu vista', 'necesita, aquí.'], lead: 'Revisiones, pruebas y adaptaciones para conocer tus ojos y cuidarlos de una visita a la siguiente.' },
       cita: {
         eb: 'Cita online',
         h2: ['Tu próxima cita.', 'A la vista.'],
@@ -74,7 +74,7 @@ export const TEXTOS = {
       bajar: 'Discover',
       cinta: ['See the difference', 'Your family optician', 'Barbate', 'See you soon!'],
       intro: { eb: 'Óptica Andalus', h2: ['We look after your eyes', 'like our family’s.'], lead: 'The practice is led by Almudena Mesa, a qualified optician and optometrist. She carries out every eye test herself.', cta: 'Meet us' },
-      servicios: { eb: 'Our services', h2: ['Everything your eyes', 'need, right here.'], lead: 'Five tests to get to know your eyes and look after them from one check-up to the next.' },
+      servicios: { eb: 'Our services', h2: ['Everything your eyes', 'need, right here.'], lead: 'Check-ups, tests and fittings to get to know your eyes and look after them from one visit to the next.' },
       cita: {
         eb: 'Online booking',
         h2: ['Your next appointment.', 'In sight.'],
@@ -126,7 +126,7 @@ export const TEXTOS = {
       bajar: 'Découvrir',
       cinta: ['Vous allez bien voir', 'Votre opticien familial', 'Barbate', 'À très bientôt !'],
       intro: { eb: 'Óptica Andalus', h2: ['Nous prenons soin de vos yeux', 'comme de ceux de notre famille.'], lead: 'Le magasin est dirigé par Almudena Mesa, diplômée en optique et optométrie. C’est elle qui réalise tous les examens.', cta: 'Qui sommes-nous' },
-      servicios: { eb: 'Nos services', h2: ['Tout ce dont vos yeux', 'ont besoin, ici.'], lead: 'Cinq examens pour connaître vos yeux et en prendre soin d’un contrôle à l’autre.' },
+      servicios: { eb: 'Nos services', h2: ['Tout ce dont vos yeux', 'ont besoin, ici.'], lead: 'Contrôles, examens et adaptations pour connaître vos yeux et en prendre soin d’une visite à l’autre.' },
       cita: {
         eb: 'Rendez-vous en ligne',
         h2: ['Votre prochain rendez-vous.', 'En vue.'],
@@ -178,7 +178,7 @@ export const TEXTOS = {
       bajar: 'Entdecken',
       cinta: ['Sie werden staunen', 'Ihr Familienoptiker', 'Barbate', 'Bis bald!'],
       intro: { eb: 'Óptica Andalus', h2: ['Wir kümmern uns um Ihre Augen', 'wie um die unserer Familie.'], lead: 'Geleitet wird das Geschäft von Almudena Mesa, diplomierte Augenoptikerin und Optometristin. Alle Untersuchungen macht sie selbst.', cta: 'Über uns' },
-      servicios: { eb: 'Unsere Leistungen', h2: ['Alles, was Ihre Augen', 'brauchen, hier.'], lead: 'Fünf Untersuchungen, um Ihre Augen kennenzulernen und von Termin zu Termin zu begleiten.' },
+      servicios: { eb: 'Unsere Leistungen', h2: ['Alles, was Ihre Augen', 'brauchen, hier.'], lead: 'Kontrollen, Untersuchungen und Anpassungen, um Ihre Augen kennenzulernen und von Termin zu Termin zu begleiten.' },
       cita: {
         eb: 'Online-Termin',
         h2: ['Ihr nächster Termin.', 'In Sicht.'],

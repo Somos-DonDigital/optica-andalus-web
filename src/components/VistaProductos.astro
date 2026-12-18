@@ -1,0 +1,56 @@
+---
+/** Productos: las cuatro familias de la óptica. Las marcas se añadirán cuando la óptica las facilite. */
+import Base from '../layouts/Base.astro';
+import CabezaPagina from './CabezaPagina.astro';
+import CtaFinal from './CtaFinal.astro';
+import Dibujo from './Dibujo.astro';
+import Icono from './Icono.astro';
+import { site } from '../data/site';
+import { EXTRA, PRODUCTOS } from '../data/textos-extra';
+import { UI, enlace, type Idioma } from '../data/i18n';
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const x = EXTRA[idioma].productos;
+const ui = UI[idioma];
+const tel = site.telefonos[0];
+const claros = ['cristalino', 'arena', 'aguamarina'];
+---
+<Base titulo={`${ui.productos} ${ui.enBarbate}`} descripcion={EXTRA[idioma].metaProductos} idioma={idioma} pagina="productos" clara>
+  <CabezaPagina idioma={idioma} eb={x.eb} h1={x.h1} lead={x.leadPagina} migas={[{ texto: ui.productos }]} />
+  <section class="sec">
+    <div class="wrap pr">
+      {PRODUCTOS.map((p, i) => (
+        <article class:list={['pr__item', { 'pr__item--inv': i % 2 }]} id={p.id} data-r>
+          <div class:list={['pr__dibujo', { 'pr__dibujo--claro': claros.includes(p.color) }]} style={`--c: var(--${p.color})`}>
+            <Dibujo d={p.dibujo} class="pr__svg" />
+          </div>
+          <div class="pr__texto">
+            <span class="num pr__n">0{i + 1}</span>
+            <h2 class="h2">{p.textos[idioma].t}</h2>
+            <p class="lead">{p.textos[idioma].p}</p>
+            <div class="acciones">
+              <a class="btn btn--oceano" href={enlace('contacto', idioma)}>{ui.contacto} <Icono n="flecha" t={18} grosor={2} /></a>
+              <a class="btn btn--linea" href={tel.href}><Icono n="telefono" t={18} /> <span class="num">{tel.texto}</span></a>
+            </div>
+          </div>
+        </article>
+      ))}
+      <p class="pr__pregunta" data-r>{x.pregunta} <a class="lnk num" href={tel.href}>{tel.texto}</a></p>
+    </div>
+  </section>
+  <CtaFinal idioma={idioma} />
+</Base>
+<style>
+  .pr { display: grid; gap: clamp(56px, 7vw, 120px); }
+  .pr__item { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 120px); align-items: center; }
+  .pr__item--inv .pr__dibujo { order: 2; }
+  .pr__dibujo { aspect-ratio: 4 / 3; border-radius: var(--r-l); background: var(--c); color: #fff; display: grid; place-items: center; overflow: hidden; }
+  .pr__dibujo--claro { color: var(--oceano); }
+  .pr__dibujo :global(.pr__svg) { width: 62%; height: auto; transition: transform 0.8s var(--ease); }
+  .pr__item:hover :global(.pr__svg) { transform: scale(1.06) rotate(-3deg); }
+  .pr__texto { display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
+  .pr__n { font-size: 14px; font-weight: 600; color: var(--tinta-2); }
+  .pr__pregunta { text-align: center; font-size: clamp(18px, 1.4vw, 22px); color: var(--tinta-2); }
+  .pr__pregunta .lnk { color: var(--oceano); margin-left: 6px; }
+  @media (max-width: 900px) { .pr__item { grid-template-columns: 1fr; } .pr__item--inv .pr__dibujo { order: 0; } }
+</style>

@@ -7,7 +7,7 @@
 import { url } from '../lib/url';
 
 export type Idioma = 'es' | 'en' | 'fr' | 'de';
-export type Pagina = 'inicio' | 'nosotros' | 'contacto' | `servicio:${string}`;
+export type Pagina = 'inicio' | 'nosotros' | 'contacto' | 'productos' | `servicio:${string}`;
 
 const B = (id: string, cuerpo: string) =>
   `<svg viewBox="0 0 30 30" aria-hidden="true"><clipPath id="b${id}"><circle cx="15" cy="15" r="15"/></clipPath><g clip-path="url(#b${id})">${cuerpo}</g></svg>`;
@@ -21,11 +21,11 @@ export const IDIOMAS: Record<Idioma, { nombre: string; corto: string; og: string
 export const CODIGOS = Object.keys(IDIOMAS) as Idioma[];
 
 /** Segmentos de ruta traducidos. */
-const SEG: Record<Idioma, { nosotros: string; contacto: string; servicios: string }> = {
-  es: { nosotros: 'nosotros', contacto: 'contacto', servicios: 'servicios' },
-  en: { nosotros: 'about-us', contacto: 'contact', servicios: 'services' },
-  fr: { nosotros: 'qui-sommes-nous', contacto: 'contact', servicios: 'services' },
-  de: { nosotros: 'ueber-uns', contacto: 'kontakt', servicios: 'leistungen' },
+const SEG: Record<Idioma, { nosotros: string; contacto: string; servicios: string; productos: string }> = {
+  es: { nosotros: 'nosotros', contacto: 'contacto', servicios: 'servicios', productos: 'productos' },
+  en: { nosotros: 'about-us', contacto: 'contact', servicios: 'services', productos: 'products' },
+  fr: { nosotros: 'qui-sommes-nous', contacto: 'contact', servicios: 'services', productos: 'produits' },
+  de: { nosotros: 'ueber-uns', contacto: 'kontakt', servicios: 'leistungen', productos: 'produkte' },
 };
 
 /** Slug de cada servicio en cada idioma. */
@@ -35,6 +35,7 @@ export const SLUGS: Record<string, Record<Idioma, string>> = {
   tonometria: { es: 'tonometria', en: 'tonometry', fr: 'tonometrie', de: 'tonometrie' },
   biomicroscopia: { es: 'biomicroscopia', en: 'slit-lamp-examination', fr: 'biomicroscopie', de: 'spaltlampenuntersuchung' },
   retinografia: { es: 'retinografia', en: 'retinography', fr: 'retinographie', de: 'netzhautfotografie' },
+  'carnet-conducir': { es: 'revision-carnet-de-conducir', en: 'driving-licence-eye-test', fr: 'examen-vue-permis-de-conduire', de: 'sehtest-fuehrerschein' },
 };
 
 /** Ruta relativa (sin base) de una página en un idioma. */
@@ -43,6 +44,7 @@ export function ruta(p: Pagina, i: Idioma): string {
   if (p === 'inicio') return pre;
   if (p === 'nosotros') return `${pre}${SEG[i].nosotros}/`;
   if (p === 'contacto') return `${pre}${SEG[i].contacto}/`;
+  if (p === 'productos') return `${pre}${SEG[i].productos}/`;
   const id = p.slice('servicio:'.length);
   return `${pre}${SEG[i].servicios}/${SLUGS[id][i]}/`;
 }
@@ -62,7 +64,7 @@ export const AVISO: Record<Idioma, { titulo: string; texto: (pagina: string, pro
 /** Textos comunes de la interfaz. */
 export const UI = {
   es: {
-    saltar: 'Saltar al contenido', inicio: 'Inicio', servicios: 'Servicios', nosotros: 'Nosotros', contacto: 'Contacto',
+    saltar: 'Saltar al contenido', inicio: 'Inicio', servicios: 'Servicios', productos: 'Productos', nosotros: 'Nosotros', contacto: 'Contacto', enBarbate: 'en Barbate', preguntas: 'Preguntas frecuentes',
     pideCita: 'Pide tu cita', citaOnline: 'Cita online', abrirMenu: 'Abrir menú', cerrarMenu: 'Cerrar menú', menu: 'Menú',
     llamanos: 'o llámanos al', migas: 'Migas de pan', comoLlegar: 'Cómo llegar', verServicio: 'Ver servicio',
     otrosServicios: 'Otros servicios', horarioCitas: 'Horario de citas',
@@ -72,7 +74,7 @@ export const UI = {
     cargos: { direccion: 'Directora técnica · Óptica-optometrista', gerente: 'Gerente', auxiliar: 'Auxiliar de óptica', atencion: 'Atención al cliente' },
   },
   en: {
-    saltar: 'Skip to content', inicio: 'Home', servicios: 'Services', nosotros: 'About us', contacto: 'Contact',
+    saltar: 'Skip to content', inicio: 'Home', servicios: 'Services', productos: 'Products', nosotros: 'About us', contacto: 'Contact', enBarbate: 'in Barbate', preguntas: 'Frequently asked questions',
     pideCita: 'Book an appointment', citaOnline: 'Book online', abrirMenu: 'Open menu', cerrarMenu: 'Close menu', menu: 'Menu',
     llamanos: 'or call us on', migas: 'Breadcrumb', comoLlegar: 'Directions', verServicio: 'View service',
     otrosServicios: 'Other services', horarioCitas: 'Appointment hours',
@@ -82,7 +84,7 @@ export const UI = {
     cargos: { direccion: 'Technical director · Optometrist', gerente: 'Manager', auxiliar: 'Optical assistant', atencion: 'Customer service' },
   },
   fr: {
-    saltar: 'Aller au contenu', inicio: 'Accueil', servicios: 'Services', nosotros: 'Qui sommes-nous', contacto: 'Contact',
+    saltar: 'Aller au contenu', inicio: 'Accueil', servicios: 'Services', productos: 'Produits', nosotros: 'Qui sommes-nous', contacto: 'Contact', enBarbate: 'à Barbate', preguntas: 'Questions fréquentes',
     pideCita: 'Prendre rendez-vous', citaOnline: 'Rendez-vous en ligne', abrirMenu: 'Ouvrir le menu', cerrarMenu: 'Fermer le menu', menu: 'Menu',
     llamanos: 'ou appelez-nous au', migas: 'Fil d’Ariane', comoLlegar: 'Itinéraire', verServicio: 'Voir le service',
     otrosServicios: 'Autres services', horarioCitas: 'Horaires des rendez-vous',
@@ -92,7 +94,7 @@ export const UI = {
     cargos: { direccion: 'Directrice technique · Opticienne-optométriste', gerente: 'Gérant', auxiliar: 'Assistante en optique', atencion: 'Accueil clientèle' },
   },
   de: {
-    saltar: 'Zum Inhalt springen', inicio: 'Start', servicios: 'Leistungen', nosotros: 'Über uns', contacto: 'Kontakt',
+    saltar: 'Zum Inhalt springen', inicio: 'Start', servicios: 'Leistungen', productos: 'Produkte', nosotros: 'Über uns', contacto: 'Kontakt', enBarbate: 'in Barbate', preguntas: 'Häufige Fragen',
     pideCita: 'Termin vereinbaren', citaOnline: 'Online-Termin', abrirMenu: 'Menü öffnen', cerrarMenu: 'Menü schließen', menu: 'Menü',
     llamanos: 'oder rufen Sie uns an:', migas: 'Brotkrümelnavigation', comoLlegar: 'Route', verServicio: 'Mehr erfahren',
     otrosServicios: 'Weitere Leistungen', horarioCitas: 'Terminzeiten',

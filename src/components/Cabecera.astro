@@ -18,6 +18,7 @@ const ui = UI[idioma];
 const alt = alternativas(pagina);
 const menu = [
   { texto: ui.servicios, href: enlace('inicio', idioma) + '#servicios', activo: pagina.startsWith('servicio:') },
+  { texto: ui.productos, href: enlace('productos', idioma), activo: pagina === 'productos' },
   { texto: ui.nosotros, href: enlace('nosotros', idioma), activo: pagina === 'nosotros' },
   { texto: ui.contacto, href: enlace('contacto', idioma), activo: pagina === 'contacto' },
 ];

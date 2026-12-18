@@ -1,0 +1,12 @@
+---
+/** Ilustraciones de línea de las categorías de producto (mismo trazo redondo del símbolo). */
+interface Props { d: 'gafas' | 'sol' | 'lentilla' | 'estuche'; class?: string }
+const { d, class: clase } = Astro.props;
+const P = {
+  gafas: '<circle cx="62" cy="64" r="34"/><circle cx="138" cy="64" r="34"/><path d="M96 60c2-7 6-10 4-10s2 3 4 10"/><path d="M28 56L8 44M172 56l20-12"/>',
+  sol: '<path d="M26 44h70c4 0 6 3 5 7l-6 26c-3 13-14 21-28 21H58C42 98 30 88 28 73z" fill="currentColor" fill-opacity=".85"/><path d="M174 44h-70c-4 0-6 3-5 7l6 26c3 13 14 21 28 21h9c16 0 28-10 30-25z" fill="currentColor" fill-opacity=".85"/><path d="M96 52c3-5 5-6 4-6s1 1 4 6M26 46L8 38M174 46l18-8"/>',
+  lentilla: '<path d="M40 88c0-34 27-58 60-58s60 24 60 58"/><path d="M40 88c20 8 100 8 120 0"/><path d="M70 50c8-6 18-9 28-9" stroke-opacity=".5"/>',
+  estuche: '<rect x="30" y="34" width="140" height="56" rx="28"/><path d="M30 62h140" stroke-opacity=".4"/><circle cx="88" cy="62" r="7"/><circle cx="112" cy="62" r="7"/><path d="M95 62h10"/>',
+};
+---
+<svg class={clase} viewBox="0 0 200 128" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={P[d]} />

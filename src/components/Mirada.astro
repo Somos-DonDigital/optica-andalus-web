@@ -1,0 +1,45 @@
+---
+/**
+ * El símbolo «ó–a» mirando: dentro de cada lente hay un iris con los colores de la
+ * identidad (los colores del iris) que sigue al cursor y parpadea de vez en cuando.
+ * En táctil o sin ratón, la mirada se pasea sola. Animación en src/scripts/mirada.ts.
+ * Huecos de las lentes en el viewBox del símbolo (149.92 × 87.78):
+ * izquierda ≈ (30.8, 55.2) · derecha ≈ (117.8, 55.2), radio ≈ 20.5.
+ */
+import { MARCA } from '../lib/marca';
+const { vb, d } = MARCA.iso;
+const ojos = [{ cx: 30.8, cy: 55.2 }, { cx: 117.8, cy: 55.2 }];
+---
+<svg class="mirada" viewBox={vb} aria-hidden="true" data-mirada>
+  <defs>
+    <radialGradient id="iris" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#334D3D" />
+      <stop offset="48%" stop-color="#BFCFBD" />
+      <stop offset="78%" stop-color="#C7D6E5" />
+      <stop offset="100%" stop-color="#124057" />
+    </radialGradient>
+    {ojos.map((o, i) => <clipPath id={`lente${i}`}><ellipse cx={o.cx} cy={o.cy} rx="21.8" ry="23.4" /></clipPath>)}
+  </defs>
+  {ojos.map((o, i) => (
+    <g clip-path={`url(#lente${i})`}>
+      <ellipse cx={o.cx} cy={o.cy} rx="21.8" ry="23.4" fill="#EEF3F8" />
+      <g class="mirada__ojo" data-ojo style={`transform-origin:${o.cx}px ${o.cy}px`}>
+        <g data-iris>
+          <circle cx={o.cx} cy={o.cy} r="11.5" fill="url(#iris)" />
+          {Array.from({ length: 18 }, (_, k) => {
+            const a = (k / 18) * Math.PI * 2;
+            return <line x1={o.cx + Math.cos(a) * 5.2} y1={o.cy + Math.sin(a) * 5.2} x2={o.cx + Math.cos(a) * 10.6} y2={o.cy + Math.sin(a) * 10.6} stroke="#124057" stroke-opacity="0.22" stroke-width="0.35" />;
+          })}
+          <circle cx={o.cx} cy={o.cy} r="4.6" fill="#0D3346" data-pupila />
+          <circle cx={o.cx + 3.2} cy={o.cy - 3.4} r="1.6" fill="#fff" fill-opacity="0.85" />
+        </g>
+      </g>
+      <rect class="mirada__parpado" data-parpado x={o.cx - 22} y={o.cy - 23} width="44" height="46" fill="#C7D6E5" style={`transform-origin:${o.cx}px ${o.cy - 23}px`} />
+    </g>
+  ))}
+  <path fill="currentColor" fill-rule="evenodd" d={d} />
+</svg>
+<style>
+  .mirada { display: block; width: 100%; height: auto; overflow: visible; color: var(--cristalino); }
+  .mirada__parpado { transform: scaleY(0); }
+</style>

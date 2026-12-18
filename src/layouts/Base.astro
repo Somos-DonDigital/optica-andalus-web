@@ -11,12 +11,33 @@ import Pie from '../components/Pie.astro';
 import AvisoIdioma from '../components/AvisoIdioma.astro';
 import { CODIGOS, IDIOMAS, UI, alternativas, type Idioma, type Pagina } from '../data/i18n';
 import { site } from '../data/site';
+import { servicios } from '../data/servicios';
 import { url } from '../lib/url';
 
-interface Props { titulo?: string; descripcion: string; idioma: Idioma; pagina: Pagina; clara?: boolean; imagen?: string }
-const { titulo, descripcion, idioma, pagina, clara = false, imagen = 'img/fachada.jpg' } = Astro.props;
-const completo = titulo ? `${titulo} · ${site.nombre}` : `${site.nombre} · Barbate`;
+interface Props { titulo?: string; tituloCompleto?: string; descripcion: string; idioma: Idioma; pagina: Pagina; clara?: boolean; imagen?: string; faq?: { q: string; a: string }[] }
+const { titulo, tituloCompleto, descripcion, idioma, pagina, clara = false, imagen = 'img/fachada.jpg', faq } = Astro.props;
 const alt = alternativas(pagina);
+const completo = tituloCompleto ?? (titulo ? `${titulo} · ${site.nombre}` : `${site.nombre} · Barbate`);
+const inicioUrl = new URL(alt.es, Astro.site).href;
+/** Ficha de negocio local para Google (Optician): dirección, teléfonos, zona y servicios. */
+const negocio = {
+  '@context': 'https://schema.org',
+  '@type': 'Optician',
+  '@id': inicioUrl + '#optica',
+  name: site.nombre,
+  url: inicioUrl,
+  image: new URL(url('img/fachada.jpg'), Astro.site).href,
+  logo: new URL(url('favicon.svg'), Astro.site).href,
+  telephone: '+34' + site.telefonos[0].texto.replace(/\s/g, ''),
+  email: site.email,
+  address: { '@type': 'PostalAddress', streetAddress: site.direccion.linea, postalCode: site.direccion.cp, addressLocality: site.direccion.localidad, addressRegion: site.direccion.provincia, addressCountry: 'ES' },
+  areaServed: ['Barbate', 'Zahara de los Atunes', 'Vejer de la Frontera', 'Los Caños de Meca'].map((n) => ({ '@type': 'City', name: n })),
+  knowsLanguage: ['es', 'en', 'fr', 'de'],
+  employee: { '@type': 'Person', name: 'Almudena Mesa Mateo', jobTitle: 'Óptica-optometrista' },
+  potentialAction: { '@type': 'ReserveAction', target: site.citas },
+  hasOfferCatalog: { '@type': 'OfferCatalog', name: UI[idioma].servicios, itemListElement: servicios.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.textos[idioma].nombre } })) },
+};
+const preguntas = faq && { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 const staging = import.meta.env.STAGING !== 'false';
 ---
 <!doctype html>
@@ -46,15 +67,10 @@ const staging = import.meta.env.STAGING !== 'false';
     <meta property="og:description" content={descripcion} />
     <meta property="og:image" content={new URL(url(imagen), Astro.site)} />
     <meta property="og:locale" content={IDIOMAS[idioma].og} />
-    <script type="application/ld+json" set:html={JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'Optician',
-      name: site.nombre,
-      url: `https://${site.dominio}`,
-      telephone: site.telefonos.map((t) => t.texto),
-      email: site.email,
-      address: { '@type': 'PostalAddress', streetAddress: site.direccion.linea, postalCode: site.direccion.cp, addressLocality: site.direccion.localidad, addressRegion: site.direccion.provincia, addressCountry: 'ES' },
-    })} />
+    <script type="application/ld+json" set:html={JSON.stringify(negocio)} />
+    {preguntas && <script type="application/ld+json" set:html={JSON.stringify(preguntas)} />}
+    <meta name="geo.region" content="ES-CA" />
+    <meta name="geo.placename" content="Barbate" />
   </head>
   <body>
     <a class="saltar" href="#contenido">{UI[idioma].saltar}</a>

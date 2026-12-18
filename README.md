@@ -27,8 +27,16 @@ npm run build
 ```
 Producción: `SITE_URL=https://opticaandalus.com BASE_PATH=/ STAGING=false npm run build`.
 
+## SEO local (Barbate)
+- `<h1>` de portada «Óptica en Barbate» y títulos con la localidad en cada página y servicio.
+- Datos estructurados `Optician` (dirección, teléfonos, zona servida, servicios, reserva) y `FAQPage` en la portada.
+- `sitemap-index.xml` con hreflang de los cuatro idiomas; `robots.txt` bloquea la versión de trabajo y se abre con `STAGING=false`.
+- Fuera de la web: ficha de Google Business Profile enlazada a opticaandalus.com y a citas.opticaandalus.com, y reseñas.
+
 ## Pendiente
 - Fotos y vídeos reales de la óptica y del equipo (se graban cuando estén rótulo, mostrador y stands). Ahora se usan los montajes de las aplicaciones.
 - Validar con Almudena los textos de los servicios y las traducciones.
 - Horario de apertura de la tienda (solo figura el horario de citas).
 - Textos legales (aviso legal, privacidad, cookies).
+- Marcas y fotos de producto (gafas, sol, lentillas) para la página de productos.
+- Confirmar con Almudena el alcance exacto de la revisión para el carnet de conducir.

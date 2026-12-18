@@ -1,7 +1,8 @@
 /**
  * Cartera de servicios (pieza «Directorio» de las aplicaciones de marca):
- * 01 Examen visual · 02 Adaptación de lentes de contacto · 03 Tonometría · 04 Biomicroscopía · 05 Retinografía.
- * Una sola plantilla (VistaServicio) para los cinco; aquí solo cambia la información.
+ * 01 Examen visual · 02 Adaptación de lentes de contacto · 03 Tonometría · 04 Biomicroscopía · 05 Retinografía,
+ * más 06 Revisión para el carnet de conducir (servicio del sistema de citas).
+ * Una sola plantilla (VistaServicio) para los seis; aquí solo cambia la información.
  * Textos divulgativos y generales: pendientes de validar por Almudena.
  */
 import type { Idioma } from './i18n';
@@ -284,6 +285,60 @@ export const servicios: Servicio[] = [
           { t: 'Gemeinsam ansehen', p: 'Wir zeigen Ihnen das Bild und speichern es in Ihrer Kartei.' },
         ],
         cuando: { t: 'Wann ist sie sinnvoll?', p: 'Als Teil Ihrer Kontrollen, um die Entwicklung Ihrer Augen über die Jahre zu verfolgen.' },
+      },
+    },
+  },
+  {
+    id: 'carnet-conducir',
+    color: 'avellana',
+    textos: {
+      es: {
+        nombre: 'Revisión para el carnet de conducir',
+        corto: 'Tu vista, lista para la carretera.',
+        lead: 'Pide cita para revisar tu vista antes de sacar o renovar el carnet de conducir, y sal sabiendo si necesitas gafas o lentillas al volante.',
+        que: { t: 'En qué consiste', p: 'Comprobamos tu agudeza visual y tu graduación para saber cómo ves de lejos, que es lo que más cuenta al conducir, y si te conviene llevar corrección al volante.' },
+        pasos: [
+          { t: 'Pides cita', p: 'Online o por teléfono, eligiendo el servicio del carnet de conducir.' },
+          { t: 'Te revisamos', p: 'Agudeza visual y graduación, con cada ojo y con los dos.' },
+          { t: 'Sales sabiendo', p: 'Si ves bien para conducir o si necesitas gafas o lentillas.' },
+        ],
+        cuando: { t: '¿Cuándo hacértela?', p: 'Antes de sacar el carnet o cuando se acerque la fecha de renovación. Y si notas que de noche ves peor al volante, no esperes.' },
+      },
+      en: {
+        nombre: 'Driving licence eye test',
+        corto: 'Your eyes, ready for the road.',
+        lead: 'Book an eye check before getting or renewing your driving licence, and leave knowing whether you need glasses or contact lenses to drive.',
+        que: { t: 'What it involves', p: 'We check your visual acuity and prescription to see how well you see at a distance, which matters most when driving, and whether you should wear correction behind the wheel.' },
+        pasos: [
+          { t: 'Book', p: 'Online or by phone, choosing the driving licence service.' },
+          { t: 'We check', p: 'Visual acuity and prescription, with each eye and with both.' },
+          { t: 'You know', p: 'Whether your sight is fine for driving or you need glasses or lenses.' },
+        ],
+        cuando: { t: 'When should you have it?', p: 'Before getting your licence or when the renewal date is near. And if you see worse when driving at night, don’t wait.' },
+      },
+      fr: {
+        nombre: 'Examen de la vue pour le permis de conduire',
+        corto: 'Votre vue, prête pour la route.',
+        lead: 'Prenez rendez-vous pour contrôler votre vue avant d’obtenir ou de renouveler votre permis de conduire, et repartez en sachant si vous avez besoin de lunettes ou de lentilles au volant.',
+        que: { t: 'En quoi cela consiste', p: 'Nous vérifions votre acuité visuelle et votre correction pour savoir comment vous voyez de loin, ce qui compte le plus au volant, et s’il vaut mieux conduire avec une correction.' },
+        pasos: [
+          { t: 'Rendez-vous', p: 'En ligne ou par téléphone, en choisissant le service permis de conduire.' },
+          { t: 'Contrôle', p: 'Acuité visuelle et correction, avec chaque œil et les deux.' },
+          { t: 'Vous savez', p: 'Si votre vue convient pour conduire ou s’il vous faut des lunettes ou des lentilles.' },
+        ],
+        cuando: { t: 'Quand le faire ?', p: 'Avant de passer le permis ou à l’approche du renouvellement. Et si vous voyez moins bien en conduisant de nuit, n’attendez pas.' },
+      },
+      de: {
+        nombre: 'Sehtest für den Führerschein',
+        corto: 'Ihre Augen, bereit für die Straße.',
+        lead: 'Vereinbaren Sie einen Sehtest, bevor Sie den Führerschein machen oder verlängern, und wissen Sie danach, ob Sie zum Fahren eine Brille oder Kontaktlinsen brauchen.',
+        que: { t: 'Was dazugehört', p: 'Wir prüfen Ihre Sehschärfe und Sehstärke, vor allem in der Ferne, worauf es beim Fahren ankommt, und ob Sie am Steuer eine Korrektur tragen sollten.' },
+        pasos: [
+          { t: 'Termin', p: 'Online oder telefonisch, mit der Leistung Führerschein.' },
+          { t: 'Prüfung', p: 'Sehschärfe und Sehstärke, mit jedem Auge und mit beiden.' },
+          { t: 'Klarheit', p: 'Ob Ihre Sehkraft zum Fahren reicht oder Sie Brille oder Linsen brauchen.' },
+        ],
+        cuando: { t: 'Wann ist er sinnvoll?', p: 'Vor der Führerscheinprüfung oder wenn die Verlängerung ansteht. Und wenn Sie nachts am Steuer schlechter sehen, warten Sie nicht.' },
       },
     },
   },

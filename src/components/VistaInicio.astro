@@ -7,6 +7,9 @@ import Base from '../layouts/Base.astro';
 import Icono from './Icono.astro';
 import Marca from './Marca.astro';
 import CtaFinal from './CtaFinal.astro';
+import Mirada from './Mirada.astro';
+import Dibujo from './Dibujo.astro';
+import { EXTRA, PRODUCTOS } from '../data/textos-extra';
 import { site } from '../data/site';
 import { servicios } from '../data/servicios';
 import { TEXTOS } from '../data/textos';
@@ -16,6 +19,8 @@ import { url } from '../lib/url';
 interface Props { idioma: Idioma }
 const { idioma } = Astro.props;
 const t = TEXTOS[idioma].inicio;
+const x = EXTRA[idioma];
+const claros = ['cristalino', 'arena', 'aguamarina'];
 const ui = UI[idioma];
 const tel = site.telefonos[0];
 const cinta = [...t.cinta, ...t.cinta, ...t.cinta, ...t.cinta];
@@ -27,34 +32,39 @@ const detalles = [
   { img: 'img/estuche-clic.jpg' },
 ];
 ---
-<Base descripcion={TEXTOS[idioma].meta.inicio} idioma={idioma} pagina="inicio">
-  <!-- HERO -->
+<Base tituloCompleto={x.tituloInicio} descripcion={TEXTOS[idioma].meta.inicio} idioma={idioma} pagina="inicio" faq={x.faq}>
+  <!-- HERO: el símbolo «ó–a» mira al visitante -->
   <section class="hero sobre-oscuro">
-    <img class="hero__img" data-a="hero-img" src={url('img/fachada.jpg')} alt="" fetchpriority="high" />
     <div class="wrap hero__cont">
-      <p class="eb" data-a="aparece">{t.eb}</p>
-      <h1 class="h1"><span class="ln"><span data-a="linea">{t.h1[0]}</span></span><span class="ln"><span data-a="linea"><em>{t.h1[1]}</em></span></span></h1>
-      <div class="hero__pie">
-        <div class="hero__texto" data-a="aparece">
-          <p>{t.p}</p>
-          <div class="acciones">
-            <a class="btn btn--cristalino" href={site.citas} target="_blank" rel="noopener">{ui.pideCita} <Icono n="flecha" t={18} grosor={2} /></a>
-            <a class="btn btn--cristal" href="#servicios">{t.verServicios}</a>
-          </div>
+      <div class="hero__texto">
+        <h1 class="eb hero__h1" data-a="aparece">{x.h1}</h1>
+        <p class="h1 hero__lema" aria-hidden="false"><span class="ln"><span data-a="linea">{x.lema[0]}</span></span><span class="ln"><span data-a="linea"><em>{x.lema[1]}</em></span></span></p>
+        <p class="hero__p" data-a="aparece">{t.p}</p>
+        <div class="acciones" data-a="aparece">
+          <a class="btn btn--cristalino" href={site.citas} target="_blank" rel="noopener">{ui.pideCita} <Icono n="flecha" t={18} grosor={2} /></a>
+          <a class="btn btn--cristal" href="#servicios">{t.verServicios}</a>
         </div>
-        <a class="hero__bajar solo-escritorio" href="#intro-t" data-a="aparece"><span></span>{t.bajar}</a>
-        <div class="hero__widgets solo-escritorio" data-a="aparece">
-          <a class="hero__w" href={site.citas} target="_blank" rel="noopener">
-            <span class="hero__w-icono"><Icono n="calendario" t={24} /></span>
-            <span class="hero__w-t"><b>{t.widgetCita.t}</b><span>{t.widgetCita.p}</span></span>
-            <Icono n="diagonal" />
-          </a>
-          <a class="hero__w" href={tel.href}>
-            <span class="hero__w-icono"><Icono n="telefono" t={22} /></span>
-            <span class="hero__w-t"><b>{t.widgetTel}</b><span class="num">{site.telefonos.map((x) => x.texto).join(' · ')}</span></span>
-            <Icono n="diagonal" />
-          </a>
-        </div>
+      </div>
+      <div class="hero__mirada"><Mirada /></div>
+    </div>
+    <div class="wrap hero__pie">
+      <a class="hero__bajar solo-escritorio" href="#intro-t" data-a="aparece"><span></span>{t.bajar}</a>
+      <div class="hero__widgets" data-a="aparece">
+        <a class="hero__w" href={site.citas} target="_blank" rel="noopener">
+          <span class="hero__w-icono"><Icono n="calendario" t={24} /></span>
+          <span class="hero__w-t"><b>{t.widgetCita.t}</b><span>{t.widgetCita.p}</span></span>
+          <Icono n="diagonal" />
+        </a>
+        <a class="hero__w" href={tel.href}>
+          <span class="hero__w-icono"><Icono n="telefono" t={22} /></span>
+          <span class="hero__w-t"><b>{t.widgetTel}</b><span class="num">{site.telefonos.map((n) => n.texto).join(' · ')}</span></span>
+          <Icono n="diagonal" />
+        </a>
+        <a class="hero__w solo-escritorio" href={site.rutas.google} target="_blank" rel="noopener">
+          <span class="hero__w-icono"><Icono n="mapa" t={22} /></span>
+          <span class="hero__w-t"><b>{site.direccion.linea}</b><span>{site.direccion.cp} {site.direccion.localidad} ({site.direccion.provincia})</span></span>
+          <Icono n="diagonal" />
+        </a>
       </div>
     </div>
   </section>
@@ -79,6 +89,23 @@ const detalles = [
         <div class="foto intro__f1" data-a="foto"><img src={url('img/cartel-mostrador.jpg')} alt="" loading="lazy" /></div>
         <div class="foto intro__f2" data-a="foto"><img src={url('img/mostrador.jpg')} alt="" loading="lazy" /></div>
       </div>
+    </div>
+  </section>
+
+  <!-- POR QUÉ -->
+  <section class="sec sec--pegada razones" aria-labelledby="razones-t">
+    <div class="wrap">
+      <p class="eb" data-r>{x.razones.eb}</p>
+      <h2 id="razones-t" class="h2 razones__h2" data-r>{x.razones.h2[0]} <em>{x.razones.h2[1]}</em></h2>
+      <ol class="razones__lista">
+        {x.razones.items.map((r, i) => (
+          <li class="razon" data-r>
+            <span class="razon__n num">0{i + 1}</span>
+            <h3 class="h3">{r.t}</h3>
+            <p>{r.p}</p>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
@@ -107,6 +134,30 @@ const detalles = [
           );
         })}
       </ol>
+    </div>
+  </section>
+
+  <!-- PRODUCTOS -->
+  <section class="sec" aria-labelledby="productos-t">
+    <div class="wrap">
+      <div class="cabeza">
+        <div class="cabeza__titulo">
+          <p class="eb" data-r>{x.productos.eb}</p>
+          <h2 id="productos-t" class="h2" data-r>{x.productos.h2[0]} <em>{x.productos.h2[1]}</em></h2>
+        </div>
+        <div class="cabeza__lateral">
+          <p class="lead" data-r>{x.productos.lead}</p>
+          <a class="lnk" href={enlace('productos', idioma)} data-r>{x.productos.ver} <Icono n="flecha" t={16} grosor={2} /></a>
+        </div>
+      </div>
+      <div class="prods">
+        {PRODUCTOS.map((p) => (
+          <a class:list={['prod', { 'prod--claro': claros.includes(p.color) }]} href={enlace('productos', idioma) + '#' + p.id} style={`--c: var(--${p.color})`} data-r>
+            <Dibujo d={p.dibujo} class="prod__svg" />
+            <span class="prod__t"><span class="h3">{p.textos[idioma].t}</span><Icono n="diagonal" /></span>
+          </a>
+        ))}
+      </div>
     </div>
   </section>
 
@@ -154,6 +205,26 @@ const detalles = [
     </div>
   </section>
 
+  <!-- BARBATE Y PREGUNTAS FRECUENTES (SEO local) -->
+  <section class="sec barbate" aria-labelledby="barbate-t">
+    <div class="wrap barbate__cont">
+      <div class="barbate__texto">
+        <p class="eb" data-r>{x.barbate.eb}</p>
+        <h2 id="barbate-t" class="h2" data-r>{x.barbate.h2[0]} <em>{x.barbate.h2[1]}</em></h2>
+        <p class="lead" data-r>{x.barbate.p}</p>
+      </div>
+      <div class="faq">
+        <h3 class="eb" data-r>{ui.preguntas}</h3>
+        {x.faq.map((f) => (
+          <details class="faq__item" data-r>
+            <summary><span>{f.q}</span><span class="faq__mas" aria-hidden="true"></span></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <!-- VISITA -->
   <section class="sec sec--niebla visita" aria-labelledby="visita-t">
     <div class="wrap visita__cont">
@@ -177,27 +248,61 @@ const detalles = [
   <CtaFinal idioma={idioma} />
 </Base>
 
+<script>
+  import { iniciarMirada } from '../scripts/mirada';
+  iniciarMirada();
+</script>
+
 <style>
-  /* Hero (estructura del Puerto, con el océano de la marca) */
-  .hero { position: relative; min-height: min(960px, 100svh); display: flex; flex-direction: column; justify-content: flex-end; color: #fff; background: var(--oceano-hondo); overflow: hidden; }
-  .hero__img { position: absolute; top: -6%; left: 0; width: 100%; height: 112%; object-fit: cover; object-position: 50% 40%; }
-  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(13, 51, 70, 0.9) 0%, rgba(13, 51, 70, 0.72) 38%, rgba(13, 51, 70, 0.2) 72%, rgba(13, 51, 70, 0.05) 100%), linear-gradient(180deg, rgba(13, 51, 70, 0.75) 0%, rgba(13, 51, 70, 0.2) 28%, rgba(13, 51, 70, 0.35) 50%, rgba(13, 51, 70, 0.95) 100%); }
-  .hero__cont { position: relative; z-index: 2; padding-top: 200px; padding-bottom: clamp(40px, 5vw, 72px); }
-  .hero .h1 { font-size: clamp(64px, 11vw, 200px); }
-  .hero .h1 em { font-weight: 200; }
-  .hero__pie { display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: flex-end; justify-content: space-between; margin-top: clamp(28px, 3vw, 44px); }
-  .hero__texto { flex: 1 1 420px; max-width: 560px; }
-  .hero__texto p { margin-bottom: 32px; font-size: clamp(18px, 1.35vw, 21px); line-height: 1.55; max-width: 44ch; color: rgba(255, 255, 255, 0.9); }
-  .hero__bajar { align-self: flex-end; display: flex; flex-direction: column; align-items: center; gap: 12px; font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.8; }
+  /* Hero: océano hondo y el símbolo que mira */
+  .hero { position: relative; min-height: min(980px, 100svh); display: flex; flex-direction: column; justify-content: space-between; color: #fff; background: radial-gradient(120% 90% at 78% 40%, #164a64 0%, var(--oceano-hondo) 62%); overflow: hidden; padding-top: calc(42px + 96px); }
+  .hero__cont { position: relative; z-index: 2; flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 96px); align-items: center; padding-block: clamp(24px, 4vw, 64px); }
+  .hero__h1 { margin-bottom: 20px; }
+  .hero__lema { font-size: clamp(64px, 9.6vw, 180px); margin: 0; }
+  .hero__lema em { font-weight: 200; }
+  .hero__p { margin: 32px 0; font-size: clamp(18px, 1.35vw, 21px); line-height: 1.55; max-width: 44ch; color: rgba(255, 255, 255, 0.88); }
+  .hero__mirada { width: 100%; max-width: 760px; justify-self: end; }
+  .hero__pie { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding-bottom: clamp(28px, 3vw, 48px); }
+  .hero__bajar { display: flex; flex-direction: column; align-items: center; gap: 12px; font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.8; }
   .hero__bajar span { width: 1px; height: 56px; background: linear-gradient(rgba(255, 255, 255, 0), #fff); position: relative; overflow: hidden; }
   .hero__bajar span::after { content: ''; position: absolute; left: 0; top: -40%; width: 1px; height: 40%; background: #fff; animation: bajar 2s ease-in-out infinite; }
   @keyframes bajar { to { top: 100%; } }
-  .hero__widgets { flex: 0 0 400px; display: flex; flex-direction: column; gap: 12px; }
-  .hero__w { display: flex; gap: 16px; align-items: center; background: rgba(13, 51, 70, 0.5); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(199, 214, 229, 0.24); border-radius: 22px; padding: 12px 20px 12px 12px; transition: background 0.3s, transform 0.4s var(--ease); }
-  .hero__w:hover { background: rgba(13, 51, 70, 0.78); transform: translateY(-2px); }
-  .hero__w-icono { flex: 0 0 60px; height: 60px; border-radius: 16px; background: var(--cristalino); color: var(--oceano); display: grid; place-items: center; }
-  .hero__w-t { flex: 1; display: flex; flex-direction: column; gap: 2px; font-size: 14px; color: var(--sobre-oscuro-2); }
-  .hero__w-t b { font-size: 17px; color: #fff; }
+  .hero__widgets { display: grid; grid-template-columns: repeat(3, minmax(0, 340px)); gap: 12px; }
+  .hero__w { display: flex; gap: 14px; align-items: center; background: rgba(199, 214, 229, 0.06); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(199, 214, 229, 0.18); border-radius: 22px; padding: 10px 18px 10px 10px; transition: background 0.3s, transform 0.4s var(--ease); }
+  .hero__w:hover { background: rgba(199, 214, 229, 0.14); transform: translateY(-2px); }
+  .hero__w-icono { flex: 0 0 52px; height: 52px; border-radius: 15px; background: var(--cristalino); color: var(--oceano); display: grid; place-items: center; }
+  .hero__w-t { flex: 1; display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: var(--sobre-oscuro-2); line-height: 1.35; }
+  .hero__w-t b { font-size: 16px; color: #fff; }
+
+  /* Por qué */
+  .razones__h2 { max-width: 18ch; margin-bottom: clamp(40px, 4vw, 64px); }
+  .razones__lista { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .razon { background: var(--niebla); border-radius: var(--r-l); padding: clamp(24px, 2.6vw, 36px); display: flex; flex-direction: column; gap: 12px; }
+  .razon__n { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--oceano); color: #fff; font-size: 14px; font-weight: 600; margin-bottom: clamp(28px, 3vw, 48px); }
+  .razon p { color: var(--tinta-2); }
+
+  /* Productos */
+  .prods { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .prod { position: relative; aspect-ratio: 3 / 3.6; border-radius: var(--r-l); background: var(--c); color: #fff; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(20px, 2vw, 32px); overflow: hidden; }
+  .prod--claro { color: var(--oceano); }
+  .prod :global(.prod__svg) { width: 78%; height: auto; margin: auto; transition: transform 0.8s var(--ease); }
+  .prod:hover :global(.prod__svg) { transform: scale(1.08) rotate(-4deg); }
+  .prod__t { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+
+  /* Barbate y preguntas */
+  .barbate__cont { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 140px); align-items: start; }
+  .barbate__texto { display: flex; flex-direction: column; gap: 28px; position: sticky; top: 120px; }
+  .barbate__texto .eb, .barbate__texto .h2 { margin-bottom: 0; }
+  .faq__item { border-bottom: 1px solid var(--linea); }
+  .faq h3 { padding-bottom: 8px; border-bottom: 1px solid var(--linea); margin-bottom: 0; }
+  .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px 0; font-size: clamp(18px, 1.4vw, 22px); font-weight: 600; letter-spacing: -0.015em; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq__mas { position: relative; flex: 0 0 36px; height: 36px; border-radius: 50%; border: 1px solid var(--linea); transition: transform 0.4s var(--ease), background 0.3s; }
+  .faq__mas::before, .faq__mas::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.5px; background: currentColor; transform: translate(-50%, -50%); }
+  .faq__mas::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform 0.4s var(--ease); }
+  .faq__item[open] .faq__mas { background: var(--oceano); color: #fff; border-color: var(--oceano); }
+  .faq__item[open] .faq__mas::after { transform: translate(-50%, -50%) rotate(0deg); }
+  .faq__item p { padding: 0 56px 24px 0; color: var(--tinta-2); font-size: 17px; }
 
   /* Presentación */
   .intro__cont { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 140px); align-items: center; }
@@ -258,9 +363,17 @@ const detalles = [
     .lista__corto { display: none; }
     .lista__flecha { width: 48px; height: 48px; }
   }
+  @media (max-width: 1100px) {
+    .razones__lista, .prods { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hero__widgets { grid-template-columns: repeat(2, minmax(0, 300px)); }
+  }
   @media (max-width: 900px) {
-    .hero { min-height: 100svh; }
-    .hero__cont { padding-top: 160px; }
+    .hero { padding-top: calc(42px + 80px); }
+    .hero__cont { grid-template-columns: 1fr; gap: 8px; }
+    .hero__mirada { order: -1; max-width: 340px; justify-self: start; margin-left: -2%; }
+    .hero__widgets { grid-template-columns: 1fr; width: 100%; }
+    .barbate__cont { grid-template-columns: 1fr; }
+    .barbate__texto { position: static; }
     .intro__cont, .cita__cont, .visita__cont { grid-template-columns: 1fr; }
     .intro__fotos { max-width: 560px; }
     .det { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 46vw; }
@@ -268,6 +381,8 @@ const detalles = [
     .horario { padding: 24px; }
   }
   @media (max-width: 560px) {
+    .razones__lista, .prods { grid-template-columns: 1fr; }
+    .prod { aspect-ratio: 16 / 11; }
     .lista__fila { grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 14px; }
     .lista__flecha { width: 44px; height: 44px; }
     .hero__texto .acciones .btn { flex: 1 1 auto; }
