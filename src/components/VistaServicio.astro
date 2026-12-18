@@ -1,0 +1,99 @@
+---
+/** Plantilla única de servicio: se diseña una vez y se reutiliza para los cinco cambiando solo la información. */
+import Base from '../layouts/Base.astro';
+import CabezaPagina from './CabezaPagina.astro';
+import CtaFinal from './CtaFinal.astro';
+import Icono from './Icono.astro';
+import { site } from '../data/site';
+import { servicios } from '../data/servicios';
+import { UI, enlace, type Idioma } from '../data/i18n';
+
+interface Props { idioma: Idioma; id: string }
+const { idioma, id } = Astro.props;
+const i = servicios.findIndex((s) => s.id === id);
+const s = servicios[i];
+const x = s.textos[idioma];
+const ui = UI[idioma];
+const tel = site.telefonos[0];
+const otros = servicios.filter((o) => o.id !== id);
+// Titular a dos tonos: nombre del servicio + frase corta
+---
+<Base titulo={x.nombre} descripcion={`${x.nombre}. ${x.lead}`} idioma={idioma} pagina={`servicio:${id}`} clara>
+  <CabezaPagina idioma={idioma} eb={`${String(i + 1).padStart(2, '0')} / 05 · ${ui.servicios}`} h1={[x.nombre, x.corto]} lead={x.lead} migas={[{ texto: ui.servicios, href: enlace('inicio', idioma) + '#servicios' }, { texto: x.nombre }]}>
+    <div class="acciones sv__acc" data-a="aparece">
+      <a class="btn btn--oceano" href={site.citas} target="_blank" rel="noopener">{ui.pideCita} <Icono n="flecha" t={18} grosor={2} /></a>
+      <a class="btn btn--linea" href={tel.href}><Icono n="telefono" t={18} /> <span class="num">{tel.texto}</span></a>
+    </div>
+  </CabezaPagina>
+
+  <section class="sec">
+    <div class="wrap sv__que">
+      <p class="eb" data-r>{x.que.t}</p>
+      <p class="sv__grande" data-r>{x.que.p}</p>
+    </div>
+  </section>
+
+  <section class="sec sec--niebla">
+    <div class="wrap">
+      <ol class="sv__pasos">
+        {x.pasos.map((p, n) => (
+          <li class="sv__paso" data-r style={`--c: var(--${s.color})`}>
+            <span class="sv__n num">0{n + 1}</span>
+            <h2 class="h3">{p.t}</h2>
+            <p>{p.p}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap sv__cuando">
+      <h2 class="h2" data-r>{x.cuando.t}</h2>
+      <p class="lead" data-r>{x.cuando.p}</p>
+    </div>
+  </section>
+
+  <section class="sec sec--niebla">
+    <div class="wrap">
+      <p class="eb" data-r>{ui.otrosServicios}</p>
+      <div class="sv__otros">
+        {otros.map((o) => {
+          const n = servicios.indexOf(o) + 1;
+          return (
+            <a class="sv__otro" href={enlace(`servicio:${o.id}`, idioma)} data-r style={`--c: var(--${o.color})`}>
+              <span class="num sv__otro-n">0{n}</span>
+              <span class="h3">{o.textos[idioma].nombre}</span>
+              <span class="sv__otro-c">{o.textos[idioma].corto}</span>
+              <span class="sv__otro-f"><Icono n="flecha" /></span>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <CtaFinal idioma={idioma} />
+</Base>
+
+<style>
+  .sv__acc { margin-top: 36px; }
+  .sv__que { display: grid; grid-template-columns: minmax(0, 0.4fr) minmax(0, 1fr); gap: 32px; }
+  .sv__grande { font-size: clamp(26px, 2.7vw, 46px); line-height: 1.2; letter-spacing: -0.03em; font-weight: 500; }
+  .sv__pasos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .sv__paso { background: #fff; border-radius: var(--r-l); padding: clamp(28px, 3vw, 44px); display: flex; flex-direction: column; gap: 14px; }
+  .sv__n { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: #fff; font-weight: 600; font-size: 15px; margin-bottom: clamp(40px, 5vw, 72px); }
+  .sv__paso p { color: var(--tinta-2); }
+  .sv__cuando { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 80px; align-items: end; }
+  .sv__otros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .sv__otro { position: relative; background: #fff; border-radius: var(--r-l); padding: 28px; display: flex; flex-direction: column; gap: 10px; min-height: 260px; transition: transform 0.5s var(--ease), background 0.3s, color 0.3s; }
+  .sv__otro:hover { transform: translateY(-6px); background: var(--c); color: #fff; }
+  .sv__otro-n { font-size: 13px; font-weight: 600; color: var(--tinta-2); margin-bottom: auto; }
+  .sv__otro-c { color: var(--tinta-2); font-size: 15px; }
+  .sv__otro:hover .sv__otro-n, .sv__otro:hover .sv__otro-c { color: rgba(255, 255, 255, 0.75); }
+  .sv__otro-f { position: absolute; right: 24px; top: 24px; transition: transform 0.5s var(--ease); }
+  .sv__otro:hover .sv__otro-f { transform: rotate(-45deg); }
+  @media (max-width: 1100px) { .sv__otros { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 900px) { .sv__que, .sv__cuando, .sv__pasos { grid-template-columns: 1fr; } .sv__paso { min-height: 0; } .sv__n { margin-bottom: 12px; } }
+  @media (max-width: 560px) { .sv__otros { grid-template-columns: 1fr; } .sv__otro { min-height: 0; } .sv__otro-n { margin-bottom: 20px; } }
+</style>

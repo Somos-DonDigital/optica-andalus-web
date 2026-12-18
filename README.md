@@ -1,0 +1,34 @@
+# Óptica Andalus · Web
+
+Web de Óptica Andalus (C/ Pío XII, 13 · 11160 Barbate) hecha por DonDigital.
+Versión de trabajo en GitHub Pages, con `noindex`.
+
+## Stack
+Astro 5 (estático) · GSAP + ScrollTrigger · Lenis · Urbanist (Fontsource, alojada en el propio sitio).
+Misma base que la web del Puerto Deportivo de Benalmádena: barra superior con idioma, cabecera que se fija al hacer scroll,
+menú a pantalla completa, hero y aviso de idioma.
+
+## Identidad
+- Urbanist y los seis colores del manual: cristalino `#C7D6E5`, océano `#124057`, aguamarina `#BFCFBD`, esmeralda `#334D3D`, arena `#BAAB96`, avellana `#4F4036`. Derivados: océano hondo `#0D3346` (barra, menú, pie) y niebla `#EEF3F8`.
+- Logotipo en SVG (`src/lib/*.svg`), extraído del vector de las aplicaciones de marca.
+
+## Idiomas
+ES (sin prefijo), EN `/en/`, FR `/fr/`, DE `/de/`. Todas las páginas en los cuatro.
+Rutas en `src/data/i18n.ts`; textos en `src/data/textos.ts` y `src/data/servicios.ts`.
+
+## Páginas
+Inicio · Nosotros · Contacto · 5 servicios con una sola plantilla (`VistaServicio.astro`).
+
+## Comandos
+```bash
+npm install
+npm run dev     # http://localhost:4321/optica-andalus-web/
+npm run build
+```
+Producción: `SITE_URL=https://opticaandalus.com BASE_PATH=/ STAGING=false npm run build`.
+
+## Pendiente
+- Fotos y vídeos reales de la óptica y del equipo (se graban cuando estén rótulo, mostrador y stands). Ahora se usan los montajes de las aplicaciones.
+- Validar con Almudena los textos de los servicios y las traducciones.
+- Horario de apertura de la tienda (solo figura el horario de citas).
+- Textos legales (aviso legal, privacidad, cookies).

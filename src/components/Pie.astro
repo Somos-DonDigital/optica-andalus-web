@@ -1,0 +1,82 @@
+---
+/** Pie: contacto, servicios, horario de citas, datos sanitarios e idioma. */
+import Marca from './Marca.astro';
+import { site } from '../data/site';
+import { servicios } from '../data/servicios';
+import { CODIGOS, IDIOMAS, UI, alternativas, enlace, type Idioma, type Pagina } from '../data/i18n';
+interface Props { idioma: Idioma; pagina: Pagina }
+const { idioma, pagina } = Astro.props;
+const ui = UI[idioma];
+const alt = alternativas(pagina);
+const s = site.sanitario;
+---
+<footer class="pie sobre-oscuro">
+  <div class="wrap">
+    <div class="pie__marca">
+      <Marca v="horizontal" class="pie__logo" titulo={site.nombre} />
+      <a class="btn btn--cristalino" href={site.citas} target="_blank" rel="noopener">{ui.pideCita}</a>
+    </div>
+    <div class="pie__cols">
+      <div>
+        <p class="eb">{ui.contacto}</p>
+        <ul>
+          <li>{site.direccion.linea}<br />{site.direccion.cp} {site.direccion.localidad} ({site.direccion.provincia})</li>
+          {site.telefonos.map((t) => <li><a class="ul num" href={t.href}>{t.texto}</a></li>)}
+          <li><a class="ul" href={`mailto:${site.email}`}>{site.email}</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="eb">{ui.servicios}</p>
+        <ul>{servicios.map((sv) => <li><a class="ul" href={enlace(`servicio:${sv.id}`, idioma)}>{sv.textos[idioma].nombre}</a></li>)}</ul>
+      </div>
+      <div>
+        <p class="eb">{site.nombre}</p>
+        <ul>
+          <li><a class="ul" href={enlace('inicio', idioma)}>{ui.inicio}</a></li>
+          <li><a class="ul" href={enlace('nosotros', idioma)}>{ui.nosotros}</a></li>
+          <li><a class="ul" href={enlace('contacto', idioma)}>{ui.contacto}</a></li>
+          <li><a class="ul" href={site.citas} target="_blank" rel="noopener">{ui.citaOnline}</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="eb">{ui.horarioCitas}</p>
+        <dl class="pie__horario">
+          {ui.horario.map(([d, h]) => <div><dt>{d}</dt><dd>{h}</dd></div>)}
+        </dl>
+      </div>
+    </div>
+    <div class="pie__legal">
+      <p>{ui.sanitario(s.nica, s.clasificacion, s.fecha)} · {ui.titular}: {site.titular}</p>
+      <div class="pie__der">
+        <span class="idioma">
+          {CODIGOS.map((c, i) => (
+            <>
+              {i > 0 && <span aria-hidden="true">/</span>}
+              {c === idioma ? <b>{IDIOMAS[c].corto}</b> : <a class="ul" href={alt[c]} hreflang={c} lang={c} data-idioma={c}>{IDIOMAS[c].corto}</a>}
+            </>
+          ))}
+        </span>
+        <span>{ui.diseno}: <a class="ul" href="https://dondigital.es" target="_blank" rel="noopener">DonDigital</a></span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .pie { background: var(--oceano-hondo); color: var(--cristalino); padding-block: clamp(64px, 8vw, 120px) 32px; position: relative; z-index: 0; }
+  .pie__marca { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; padding-bottom: clamp(48px, 6vw, 88px); border-bottom: 1px solid rgba(199, 214, 229, 0.16); color: #fff; }
+  .pie :global(.pie__logo) { width: min(100%, 720px); height: auto; }
+  .pie__cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; padding-block: clamp(40px, 5vw, 72px); font-size: 16px; }
+  .pie__cols ul { display: grid; gap: 10px; }
+  .pie__cols a:hover { color: #fff; }
+  .pie__horario { margin: 0; display: grid; gap: 12px; }
+  .pie__horario dt { color: #fff; font-weight: 600; }
+  .pie__horario dd { margin: 0; color: var(--sobre-oscuro-2); }
+  .pie__legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 40px; padding-top: 24px; border-top: 1px solid rgba(199, 214, 229, 0.16); font-size: 13px; color: var(--sobre-oscuro-2); }
+  .pie__der { display: flex; gap: 28px; align-items: center; }
+  .idioma { display: inline-flex; gap: 6px; letter-spacing: 0.06em; }
+  .idioma b { color: #fff; }
+  .idioma span { opacity: 0.4; }
+  @media (max-width: 1000px) { .pie__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .pie__cols { grid-template-columns: 1fr; } }
+</style>

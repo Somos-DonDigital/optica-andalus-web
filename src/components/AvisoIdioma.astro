@@ -1,0 +1,84 @@
+---
+/**
+ * Sugerencia de idioma (como en la web del Puerto): si el idioma del navegador es
+ * uno de los de la web (es, en, fr, de) y no coincide con el de la página,
+ * aparece una tarjeta abajo a la derecha, escrita en el idioma del visitante,
+ * para cambiar. Al cerrarla o cambiar, se recuerda la elección.
+ */
+import { AVISO, CODIGOS, IDIOMAS, type Idioma } from '../data/i18n';
+interface Props { idioma: Idioma; alternativas: Record<Idioma, string> }
+const { idioma, alternativas } = Astro.props;
+
+/** Textos y destino para cada idioma posible del visitante (el script elige uno). */
+const datos = Object.fromEntries(CODIGOS.filter((c) => c !== idioma).map((c) => {
+  const a = AVISO[c];
+  return [c, {
+    titulo: a.titulo,
+    texto: a.texto(a.nombres[idioma], a.nombres[c]),
+    boton: a.boton,
+    cerrar: a.cerrar,
+    href: alternativas[c],
+    de: IDIOMAS[idioma].bandera,
+    a: IDIOMAS[c].bandera,
+  }];
+}));
+---
+<div class="idioma-aviso" id="idioma-aviso" role="dialog" aria-labelledby="idioma-aviso-t" data-idiomas={JSON.stringify(datos)} hidden>
+  <button class="idioma-aviso__x" type="button" data-idioma-cerrar aria-label="Cerrar">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+  </button>
+  <p class="idioma-aviso__t" id="idioma-aviso-t" data-t></p>
+  <p class="idioma-aviso__p" data-p></p>
+  <div class="idioma-aviso__pie">
+    <span class="idioma-aviso__banderas"><span data-de></span><span aria-hidden="true">›</span><span data-a></span></span>
+    <a class="btn btn--oceano btn--s idioma-aviso__btn" href="#" data-idioma-cambiar></a>
+  </div>
+</div>
+
+<style>
+  .idioma-aviso { position: fixed; right: 20px; bottom: 20px; z-index: 56; width: min(440px, calc(100vw - 24px)); background: #fff; color: var(--tinta); border: 1px solid var(--linea); border-radius: var(--r-m); box-shadow: 0 24px 60px rgba(13, 51, 70, 0.22); animation: aparecer 0.5s var(--ease); }
+  .idioma-aviso[hidden] { display: none; }
+  @keyframes aparecer { from { opacity: 0; transform: translateY(16px); } }
+  .idioma-aviso__x { position: absolute; right: 14px; top: 14px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--linea); background: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.2s; }
+  .idioma-aviso__x:hover { background: var(--niebla); }
+  .idioma-aviso__t { font-weight: 700; font-size: 17px; padding: 24px 64px 0 24px; }
+  .idioma-aviso__p { font-size: 15px; line-height: 1.55; padding: 12px 24px 20px; color: var(--tinta); }
+  .idioma-aviso__pie { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid var(--linea); padding: 16px 16px 16px 24px; }
+  .idioma-aviso__banderas { display: flex; align-items: center; gap: 8px; font-size: 18px; color: var(--tinta-2); }
+  .idioma-aviso__banderas :global(svg) { width: 28px; height: 28px; display: block; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08); }
+  @media (max-width: 520px) { .idioma-aviso { right: 12px; bottom: 12px; } }
+</style>
+
+<script>
+  const caja = document.getElementById('idioma-aviso');
+  if (caja) {
+    const KEY = 'andalus-idioma';
+    const datos = JSON.parse(caja.dataset.idiomas || '{}');
+    const pagina = document.documentElement.lang;
+    // Primer idioma del navegador que tenga versión en la web (p. ej. "it-IT" → "it")
+    const preferidos = (navigator.languages?.length ? navigator.languages : [navigator.language || 'es']).map((l) => l.slice(0, 2).toLowerCase());
+    const objetivo = preferidos.find((l) => l === pagina || datos[l]);
+    let elegido: string | null = null;
+    try { elegido = localStorage.getItem(KEY); } catch { /* */ }
+    const guardar = (v: string) => { try { localStorage.setItem(KEY, v); } catch { /* */ } };
+
+    if (!elegido && objetivo && objetivo !== pagina) {
+      const d = datos[objetivo];
+      caja.lang = objetivo;
+      caja.querySelector('[data-t]')!.textContent = d.titulo;
+      caja.querySelector('[data-p]')!.innerHTML = d.texto;
+      caja.querySelector('[data-de]')!.innerHTML = d.de;
+      caja.querySelector('[data-a]')!.innerHTML = d.a;
+      caja.querySelector('[data-idioma-cerrar]')!.setAttribute('aria-label', d.cerrar);
+      const btn = caja.querySelector<HTMLAnchorElement>('[data-idioma-cambiar]')!;
+      btn.textContent = d.boton; btn.href = d.href; btn.hreflang = objetivo;
+      btn.addEventListener('click', () => guardar(objetivo));
+
+      const abrir = () => { caja.hidden = false; };
+      setTimeout(abrir, 1200);
+    }
+    const cerrar = () => { guardar(pagina); caja.hidden = true; };
+    caja.querySelector('[data-idioma-cerrar]')!.addEventListener('click', cerrar);
+    caja.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrar(); });
+  }
+</script>

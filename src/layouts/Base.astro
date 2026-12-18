@@ -1,0 +1,72 @@
+---
+/**
+ * Plantilla base: metadatos, hreflang de los cuatro idiomas, tipografía Urbanist
+ * alojada en el propio sitio, cabecera, pie, aviso de idioma y scripts comunes.
+ * noindex mientras sea versión de trabajo (STAGING ≠ 'false').
+ */
+import '@fontsource-variable/urbanist/wght.css';
+import '../styles/global.css';
+import Cabecera from '../components/Cabecera.astro';
+import Pie from '../components/Pie.astro';
+import AvisoIdioma from '../components/AvisoIdioma.astro';
+import { CODIGOS, IDIOMAS, UI, alternativas, type Idioma, type Pagina } from '../data/i18n';
+import { site } from '../data/site';
+import { url } from '../lib/url';
+
+interface Props { titulo?: string; descripcion: string; idioma: Idioma; pagina: Pagina; clara?: boolean; imagen?: string }
+const { titulo, descripcion, idioma, pagina, clara = false, imagen = 'img/fachada.jpg' } = Astro.props;
+const completo = titulo ? `${titulo} · ${site.nombre}` : `${site.nombre} · Barbate`;
+const alt = alternativas(pagina);
+const staging = import.meta.env.STAGING !== 'false';
+---
+<!doctype html>
+<html lang={idioma}>
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>
+      (function () {
+        var h = document.documentElement;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        h.classList.add('anim');
+        setTimeout(function () { if (!window.__anim) h.classList.remove('anim'); }, 4000);
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{completo}</title>
+    <meta name="description" content={descripcion} />
+    {staging && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    {CODIGOS.map((c) => <link rel="alternate" hreflang={c} href={new URL(alt[c], Astro.site)} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(alt.es, Astro.site)} />
+    <meta name="theme-color" content="#0d3346" />
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.nombre} />
+    <meta property="og:title" content={completo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:image" content={new URL(url(imagen), Astro.site)} />
+    <meta property="og:locale" content={IDIOMAS[idioma].og} />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Optician',
+      name: site.nombre,
+      url: `https://${site.dominio}`,
+      telephone: site.telefonos.map((t) => t.texto),
+      email: site.email,
+      address: { '@type': 'PostalAddress', streetAddress: site.direccion.linea, postalCode: site.direccion.cp, addressLocality: site.direccion.localidad, addressRegion: site.direccion.provincia, addressCountry: 'ES' },
+    })} />
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">{UI[idioma].saltar}</a>
+    <Cabecera idioma={idioma} pagina={pagina} clara={clara} />
+    <main id="contenido" tabindex="-1"><slot /></main>
+    <Pie idioma={idioma} pagina={pagina} />
+    <AvisoIdioma idioma={idioma} alternativas={alt} />
+    <script>
+      import { iniciarUI } from '../scripts/ui';
+      import { iniciarAnimaciones } from '../scripts/animaciones';
+      iniciarUI();
+      iniciarAnimaciones();
+    </script>
+  </body>
+</html>

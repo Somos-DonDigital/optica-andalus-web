@@ -1,0 +1,25 @@
+---
+/**
+ * Todas las páginas en los cuatro idiomas desde una sola tabla de rutas (src/data/i18n.ts):
+ * inicio, nosotros, contacto y los cinco servicios × es/en/fr/de.
+ */
+import VistaInicio from '../components/VistaInicio.astro';
+import VistaNosotros from '../components/VistaNosotros.astro';
+import VistaContacto from '../components/VistaContacto.astro';
+import VistaServicio from '../components/VistaServicio.astro';
+import { CODIGOS, ruta, type Idioma, type Pagina } from '../data/i18n';
+import { servicios } from '../data/servicios';
+
+export function getStaticPaths() {
+  const paginas: Pagina[] = ['inicio', 'nosotros', 'contacto', ...servicios.map((s) => `servicio:${s.id}` as Pagina)];
+  return CODIGOS.flatMap((idioma) =>
+    paginas.map((pagina) => ({ params: { ruta: ruta(pagina, idioma).replace(/\/$/, '') || undefined }, props: { idioma, pagina } })),
+  );
+}
+interface Props { idioma: Idioma; pagina: Pagina }
+const { idioma, pagina } = Astro.props;
+---
+{pagina === 'inicio' && <VistaInicio idioma={idioma} />}
+{pagina === 'nosotros' && <VistaNosotros idioma={idioma} />}
+{pagina === 'contacto' && <VistaContacto idioma={idioma} />}
+{pagina.startsWith('servicio:') && <VistaServicio idioma={idioma} id={pagina.slice(9)} />}

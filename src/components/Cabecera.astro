@@ -1,0 +1,184 @@
+---
+/**
+ * Cabecera (como la del Puerto):
+ *  - Barra superior oscura: cita online y teléfono a la izquierda; coordenadas e idioma a la derecha.
+ *  - Cabecera transparente sobre el hero; al hacer scroll se fija arriba en blanco (.cab--fija, ui.ts).
+ *    En páginas con cabecera clara (clara=true) el logotipo y el menú van en océano desde el principio.
+ *  - Menú a pantalla completa (diálogo accesible: Esc, foco atrapado), con el símbolo de la marca.
+ */
+import Marca from './Marca.astro';
+import Icono from './Icono.astro';
+import { site } from '../data/site';
+import { servicios } from '../data/servicios';
+import { CODIGOS, IDIOMAS, UI, alternativas, enlace, type Idioma, type Pagina } from '../data/i18n';
+
+interface Props { idioma: Idioma; pagina: Pagina; clara?: boolean }
+const { idioma, pagina, clara = false } = Astro.props;
+const ui = UI[idioma];
+const alt = alternativas(pagina);
+const menu = [
+  { texto: ui.servicios, href: enlace('inicio', idioma) + '#servicios', activo: pagina.startsWith('servicio:') },
+  { texto: ui.nosotros, href: enlace('nosotros', idioma), activo: pagina === 'nosotros' },
+  { texto: ui.contacto, href: enlace('contacto', idioma), activo: pagina === 'contacto' },
+];
+const tel = site.telefonos[0];
+---
+<div class="inst">
+  <div class="wrap inst__cont">
+    <nav class="inst__nav" aria-label={ui.contacto}>
+      <a class="ul inst__cita" href={site.citas} target="_blank" rel="noopener"><span class="inst__punto"></span>{ui.citaOnline}</a>
+      <a class="ul solo-escritorio" href={tel.href}>{tel.texto}</a>
+      <span class="solo-escritorio">{site.direccion.linea} · {site.direccion.localidad}</span>
+    </nav>
+    <div class="inst__der num">
+      <span class="solo-escritorio">{idioma === 'es' ? site.coordenadas.es : site.coordenadas.otro}</span>
+      <span class="idioma">
+        {CODIGOS.map((c, i) => (
+          <>
+            {i > 0 && <span aria-hidden="true">/</span>}
+            {c === idioma ? <b aria-current="true">{IDIOMAS[c].corto}</b> : <a class="ul" href={alt[c]} hreflang={c} lang={c} title={IDIOMAS[c].nombre} data-idioma={c}>{IDIOMAS[c].corto}</a>}
+          </>
+        ))}
+      </span>
+    </div>
+  </div>
+</div>
+
+<header class:list={['cab', { 'cab--clara': clara }]} data-cab>
+  <div class="wrap cab__cont">
+    <a class="cab__logo" href={enlace('inicio', idioma)} aria-label={`${site.nombre}, ${ui.inicio}`}>
+      <Marca v="horizontal" class="cab__marca" />
+    </a>
+    <nav class="cab__nav" aria-label={ui.menu}>
+      {menu.map((m) => <a class="ul" href={m.href} aria-current={m.activo ? 'page' : undefined}>{m.texto}</a>)}
+    </nav>
+    <div class="cab__acc">
+      <a class="btn btn--s cab__cita" href={site.citas} target="_blank" rel="noopener">{ui.pideCita}</a>
+      <button class="btn btn--s btn--icono cab__menu" type="button" data-menu-abrir aria-controls="menu" aria-expanded="false" aria-label={ui.abrirMenu}>
+        <Icono n="menu" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="menu" class="menu sobre-oscuro" role="dialog" aria-modal="true" aria-label={ui.menu} hidden>
+  <div class="wrap menu__cab">
+    <span class="idioma menu__idioma">
+      {CODIGOS.map((c, i) => (
+        <>
+          {i > 0 && <span aria-hidden="true">/</span>}
+          {c === idioma ? <b>{IDIOMAS[c].corto}</b> : <a href={alt[c]} hreflang={c} lang={c} title={IDIOMAS[c].nombre} data-idioma={c}>{IDIOMAS[c].corto}</a>}
+        </>
+      ))}
+    </span>
+    <button class="menu__cerrar" type="button" data-menu-cerrar aria-label={ui.cerrarMenu}><Icono n="cerrar" /></button>
+  </div>
+  <div class="wrap menu__cuerpo">
+    <a class="menu__marca" href={enlace('inicio', idioma)} aria-label={`${site.nombre}, ${ui.inicio}`}>
+      <Marca v="iso" class="menu__iso" />
+      <span class="menu__nombre">óptica<br />andalus</span>
+    </a>
+    <div class="menu__der">
+      <nav aria-label={ui.menu} class="menu__principal">
+        <a href={enlace('inicio', idioma)} style="--i:0" aria-current={pagina === 'inicio' ? 'page' : undefined}>{ui.inicio}</a>
+        {menu.slice(1).map((m, i) => <a href={m.href} style={`--i:${i + 1}`} aria-current={m.activo ? 'page' : undefined}>{m.texto}</a>)}
+      </nav>
+      <nav aria-label={ui.servicios} class="menu__servicios">
+        <p class="eb">{ui.servicios}</p>
+        {servicios.map((s, i) => (
+          <a href={enlace(`servicio:${s.id}`, idioma)} style={`--i:${i + 3}`} aria-current={pagina === `servicio:${s.id}` ? 'page' : undefined}>
+            <span class="num">0{i + 1}</span>{s.textos[idioma].nombre}
+          </a>
+        ))}
+      </nav>
+    </div>
+  </div>
+  <div class="wrap menu__pie">
+    <a class="menu__tel num" href={tel.href}>{tel.texto}</a>
+    <a class="btn btn--cristalino menu__btn" href={site.citas} target="_blank" rel="noopener">{ui.pideCita}</a>
+  </div>
+</div>
+
+<style>
+  .inst { background: var(--oceano-hondo); color: var(--cristalino); font-size: 13px; font-weight: 500; position: relative; z-index: 31; }
+  .inst__cont { display: flex; justify-content: space-between; align-items: center; gap: 24px; height: 42px; }
+  .inst__nav { display: flex; align-items: center; gap: 28px; }
+  .inst__cita { display: inline-flex; align-items: center; gap: 8px; color: #fff; font-weight: 600; }
+  .inst__punto { width: 7px; height: 7px; border-radius: 50%; background: var(--aguamarina); box-shadow: 0 0 0 0 rgba(191, 207, 189, 0.7); animation: latido 2.4s ease-out infinite; }
+  @keyframes latido { 70% { box-shadow: 0 0 0 7px rgba(191, 207, 189, 0); } 100% { box-shadow: 0 0 0 0 rgba(191, 207, 189, 0); } }
+  .inst__der { display: flex; gap: 24px; letter-spacing: 0.06em; font-size: 12px; }
+  .idioma { display: inline-flex; gap: 6px; }
+  .idioma b { color: #fff; }
+  .idioma span { opacity: 0.4; }
+
+  .cab { position: absolute; top: 42px; left: 0; right: 0; z-index: 30; color: #fff; }
+  .cab--clara { color: var(--oceano); }
+  .cab__cont { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 96px; transition: height 0.4s var(--ease); }
+  .cab__logo { display: block; flex: none; }
+  .cab :global(.cab__marca) { height: clamp(30px, 2.5vw, 38px); width: auto; }
+  .cab__nav { display: flex; gap: clamp(24px, 2.6vw, 40px); font-size: 16px; font-weight: 600; margin-left: auto; margin-right: clamp(16px, 2vw, 32px); }
+  .cab__nav a[aria-current='page'] { box-shadow: inset 0 -2px 0 currentColor; padding-bottom: 4px; }
+  .cab__acc { display: flex; align-items: center; gap: 10px; }
+  .cab__cita { background: var(--cristalino); color: var(--oceano); }
+  .cab__cita:hover { background: #fff; }
+  .cab__menu { background: transparent; color: inherit; border-color: currentColor; border-color: rgba(199, 214, 229, 0.5); }
+  .cab__menu:hover { background: var(--cristalino); color: var(--oceano); }
+  .cab--clara .cab__cita { background: var(--oceano); color: #fff; }
+  .cab--clara .cab__menu { border-color: rgba(18, 64, 87, 0.25); }
+  .cab--clara .cab__menu:hover { background: var(--oceano); color: #fff; }
+
+  :global(.cab.cab--fija) { position: fixed; top: 0; background: rgba(255, 255, 255, 0.9); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); color: var(--oceano); box-shadow: 0 1px 0 var(--linea); transform: translateY(0); transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s; will-change: transform; }
+  :global(.cab.cab--fija.cab--oculta) { transform: translateY(-101%); box-shadow: none; transition-duration: 0.4s; transition-timing-function: cubic-bezier(0.4, 0, 1, 1); }
+  :global(.cab.cab--sin-trans) { transition: none !important; }
+  :global(.cab--fija) .cab__cont { height: 76px; }
+  :global(.cab--fija) .cab__cita { background: var(--oceano); color: #fff; }
+  :global(.cab--fija) .cab__menu { border-color: var(--linea); }
+  :global(.cab--fija) .cab__menu:hover { background: var(--oceano); color: #fff; }
+
+  @media (max-width: 1000px) { .cab__nav { display: none; } }
+  @media (max-width: 900px) { .cab__cont { height: 80px; } }
+  @media (max-width: 560px) { .cab__cita { display: none; } }
+
+  /* Menú a pantalla completa: océano hondo, el símbolo manda */
+  .menu { position: fixed; inset: 0; z-index: 60; background: var(--oceano-hondo); color: #fff; overflow: auto; display: flex; flex-direction: column; min-height: 100dvh; padding-bottom: env(safe-area-inset-bottom); }
+  .menu[hidden] { display: none; }
+  .menu__cab { display: flex; justify-content: space-between; align-items: center; height: 88px; flex: none; }
+  .menu__idioma { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: var(--sobre-oscuro-2); }
+  .menu__idioma a:hover { color: #fff; }
+  .menu__cerrar { width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(199, 214, 229, 0.3); background: transparent; color: #fff; display: grid; place-items: center; cursor: pointer; transition: background 0.25s, color 0.25s, transform 0.4s var(--ease); }
+  .menu__cerrar:hover { background: var(--cristalino); color: var(--oceano); transform: rotate(90deg); }
+  .menu__cuerpo { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 120px); align-items: center; padding-block: clamp(16px, 4vh, 56px); }
+  .menu__marca { display: flex; flex-direction: column; align-items: flex-start; gap: clamp(18px, 2vw, 32px); color: var(--cristalino); }
+  .menu :global(.menu__iso) { width: clamp(180px, 26vw, 440px); height: auto; }
+  .menu__nombre { font-size: clamp(34px, 4vw, 72px); line-height: 0.95; font-weight: 300; letter-spacing: -0.03em; color: #fff; }
+  .menu__der { display: grid; gap: clamp(28px, 4vh, 48px); }
+  .menu__principal { display: flex; flex-direction: column; align-items: flex-start; font-size: clamp(34px, 3.6vw, 64px); line-height: 1.1; font-weight: 600; letter-spacing: -0.035em; }
+  .menu__principal a, .menu__servicios a { color: var(--sobre-oscuro-2); transition: color 0.25s, transform 0.4s var(--ease); }
+  .menu__principal a:hover, .menu__principal a:focus-visible, .menu__principal a[aria-current='page'] { color: #fff; transform: translateX(10px); }
+  .menu__servicios { display: flex; flex-direction: column; gap: 6px; font-size: clamp(17px, 1.3vw, 21px); font-weight: 500; }
+  .menu__servicios .eb { margin-bottom: 8px; }
+  .menu__servicios a { display: flex; gap: 14px; align-items: baseline; }
+  .menu__servicios a span { font-size: 12px; opacity: 0.6; }
+  .menu__servicios a:hover, .menu__servicios a[aria-current='page'] { color: #fff; transform: translateX(8px); }
+  .menu__pie { flex: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 20px 28px; border-top: 1px solid rgba(199, 214, 229, 0.16); }
+  .menu__tel { font-size: 18px; font-weight: 600; }
+
+  @keyframes menu-fondo { from { opacity: 0; } }
+  @keyframes menu-iso { from { opacity: 0; transform: scale(0.86) translateY(20px); } }
+  @keyframes menu-sube { from { opacity: 0; transform: translateY(28px); } }
+  .menu:not([hidden]) { animation: menu-fondo 0.35s ease-out both; }
+  .menu:not([hidden]) :global(.menu__iso) { animation: menu-iso 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both; }
+  .menu:not([hidden]) .menu__nombre { animation: menu-sube 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
+  .menu:not([hidden]) .menu__principal a, .menu:not([hidden]) .menu__servicios a { animation: menu-sube 0.7s cubic-bezier(0.16, 1, 0.3, 1) calc(0.18s + var(--i) * 0.045s) both; }
+  .menu:not([hidden]) .menu__pie { animation: menu-fondo 0.6s ease-out 0.45s both; }
+  @media (prefers-reduced-motion: reduce) { .menu, .menu * { animation: none !important; } }
+
+  @media (max-width: 800px) {
+    .menu__cab { height: 72px; }
+    .menu__cuerpo { grid-template-columns: 1fr; align-items: start; align-content: center; gap: 36px; }
+    .menu__marca { flex-direction: row; align-items: center; }
+    .menu :global(.menu__iso) { width: clamp(120px, 34vw, 170px); }
+    .menu__nombre { font-size: clamp(28px, 8vw, 40px); }
+    .menu__principal { font-size: clamp(32px, 9vw, 44px); }
+  }
+</style>

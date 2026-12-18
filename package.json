@@ -1,0 +1,18 @@
+{
+  "name": "optica-andalus-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Web de Óptica Andalus (Barbate) · DonDigital. Versión de trabajo publicada en GitHub Pages.",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/urbanist": "^5.2.0",
+    "astro": "^5.0.0",
+    "gsap": "^3.13.0",
+    "lenis": "^1.3.29"
+  }
+}

@@ -1,0 +1,29 @@
+---
+/** Cabecera de página interior: fondo cristalino, migas en píldoras y titular a dos tonos. */
+import Marca from './Marca.astro';
+import { UI, enlace, type Idioma } from '../data/i18n';
+interface Props { idioma: Idioma; eb: string; h1: readonly [string, string] | string[]; lead?: string; migas?: { texto: string; href?: string }[] }
+const { idioma, eb, h1, lead, migas = [] } = Astro.props;
+const ui = UI[idioma];
+---
+<section class="cp">
+  <Marca v="iso" class="cp__iso" />
+  <div class="wrap cp__cont">
+    <nav class="migas" aria-label={ui.migas} data-a="aparece">
+      <a href={enlace('inicio', idioma)}>{ui.inicio}</a>
+      {migas.map((m) => (m.href ? <a href={m.href}>{m.texto}</a> : <span aria-current="page">{m.texto}</span>))}
+    </nav>
+    <p class="eb" data-a="aparece">{eb}</p>
+    <h1 class="h1"><span class="ln"><span data-a="linea">{h1[0]}</span></span><span class="ln"><span data-a="linea"><em>{h1[1]}</em></span></span></h1>
+    {lead && <p class="lead cp__lead" data-a="aparece">{lead}</p>}
+    <slot />
+  </div>
+</section>
+<style>
+  .cp { position: relative; overflow: hidden; background: var(--cristalino); padding-top: calc(42px + 96px + clamp(40px, 6vw, 96px)); padding-bottom: clamp(56px, 7vw, 112px); }
+  .cp :global(.cp__iso) { position: absolute; right: -6vw; bottom: -4vw; width: 52vw; max-width: 900px; height: auto; color: rgba(18, 64, 87, 0.07); pointer-events: none; }
+  .cp__cont { position: relative; }
+  .cp .h1 { font-size: clamp(48px, 7vw, 128px); max-width: 16ch; }
+  .cp__lead { margin-top: clamp(24px, 3vw, 40px); color: var(--oceano); opacity: 0.85; }
+  @media (max-width: 900px) { .cp { padding-top: calc(42px + 80px + 32px); } }
+</style>

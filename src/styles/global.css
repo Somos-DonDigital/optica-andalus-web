@@ -1,0 +1,142 @@
+/* ==========================================================================
+   Óptica Andalus · Sistema de diseño
+   Misma estructura que la web del Puerto Deportivo de Benalmádena, con la
+   identidad de Andalus: Urbanist y los seis colores del iris.
+   ========================================================================== */
+
+/* 1. TOKENS ================================================================ */
+:root {
+  /* Paleta del manual (los colores del iris) */
+  --cristalino: #c7d6e5;
+  --oceano: #124057;        /* color principal */
+  --aguamarina: #bfcfbd;
+  --esmeralda: #334d3d;
+  --arena: #baab96;
+  --avellana: #4f4036;
+
+  /* Derivados (solo mezclas de la paleta) */
+  --oceano-hondo: #0d3346;  /* barra superior, menú y pie */
+  --niebla: #eef3f8;        /* cristalino muy claro: secciones alternas */
+  --cristalino-2: #dfe8f1;
+  --linea: #d3dfea;
+  --tinta: #124057;
+  --tinta-2: #4d6878;       /* secundario, AA sobre blanco */
+  --sobre-oscuro-2: rgba(199, 214, 229, 0.72);
+
+  --f: 'Urbanist Variable', 'Urbanist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --ancho: 1680px;
+  --margen: clamp(20px, 4.2vw, 88px);
+  --sec: clamp(72px, 9vw, 144px);
+  --r-s: 14px;
+  --r-m: 22px;
+  --r-l: 30px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* 2. BASE ================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; font-family: var(--f); font-size: 17px; line-height: 1.6; color: var(--tinta); background: #fff; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden; }
+img, svg, video { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; }
+h1, h2, h3, h4 { margin: 0; font-weight: inherit; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+/* Titulares a dos tonos: el <em> pone la segunda parte en el tono secundario */
+.h1, .h2, .h3, .d { font-weight: 600; letter-spacing: -0.035em; }
+.h1 em, .h2 em, .h3 em, .d em { font-style: normal; color: var(--tinta-2); font-weight: 300; }
+.sobre-oscuro .h1 em, .sobre-oscuro .h2 em, .sobre-oscuro .d em { color: var(--cristalino); }
+.h1 { font-size: clamp(52px, 8vw, 148px); line-height: 0.94; }
+.h2 { font-size: clamp(36px, 4.4vw, 76px); line-height: 1.02; }
+.h3 { font-size: clamp(22px, 1.8vw, 28px); line-height: 1.15; letter-spacing: -0.02em; }
+
+.eb { font-weight: 600; font-size: 12px; line-height: 1.4; letter-spacing: 0.16em; text-transform: uppercase; margin: 0 0 22px; color: var(--tinta-2); }
+.sobre-oscuro .eb { color: var(--cristalino); }
+.lead { font-size: clamp(18px, 1.35vw, 21px); line-height: 1.55; color: var(--tinta-2); max-width: 56ch; }
+.sobre-oscuro .lead { color: var(--sobre-oscuro-2); }
+.num { font-variant-numeric: tabular-nums; }
+
+::selection { background: var(--oceano); color: #fff; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
+
+/* Estado inicial de las animaciones (sin parpadeo; ver Base.astro y animaciones.ts) */
+html.anim [data-r] { opacity: 0; transform: translateY(48px); }
+html.anim [data-a='aparece'] { opacity: 0; transform: translateY(24px); }
+html.anim [data-a='linea'] { transform: translateY(110%); }
+html.anim [data-a='foto'] { clip-path: inset(100% 0% 0% 0% round 30px); }
+.ln { display: block; overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
+.ln > span { display: block; }
+
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: 0.28s cubic-bezier(0.4, 0, 1, 1) both vt-salir; }
+::view-transition-new(root) { animation: 0.5s cubic-bezier(0.16, 1, 0.3, 1) both vt-entrar; }
+@keyframes vt-salir { to { opacity: 0; } }
+@keyframes vt-entrar { from { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+:focus-visible { outline: 3px solid var(--oceano); outline-offset: 3px; border-radius: 6px; }
+.sobre-oscuro :focus-visible { outline-color: var(--cristalino); }
+.sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.saltar { position: absolute; left: 16px; top: -80px; z-index: 100; background: var(--oceano); color: #fff; padding: 14px 20px; border-radius: 999px; font-weight: 700; transition: top 0.2s; }
+.saltar:focus { top: 16px; }
+
+/* 3. DISPOSICIÓN =========================================================== */
+.wrap { width: 100%; max-width: var(--ancho); margin: 0 auto; padding-inline: var(--margen); }
+.sec { padding-block: var(--sec); }
+.sec--niebla { background: var(--niebla); }
+.sec--cristalino { background: var(--cristalino); }
+.sec--oceano { background: var(--oceano); color: #fff; }
+.cabeza { display: flex; flex-wrap: wrap; gap: 28px 64px; justify-content: space-between; align-items: flex-end; margin-bottom: clamp(44px, 4.4vw, 72px); }
+.cabeza__titulo { flex: 1 1 520px; max-width: 980px; }
+.cabeza__lateral { flex: 0 1 420px; }
+.cabeza__lateral .lead { margin-bottom: 24px; }
+
+/* 4. COMPONENTES =========================================================== */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 56px; padding: 0 28px; border-radius: 999px; border: 1px solid transparent; font-weight: 600; font-size: 16px; letter-spacing: -0.005em; white-space: nowrap; cursor: pointer; transition: transform 0.35s var(--ease), background 0.25s, color 0.25s, border-color 0.25s; }
+.btn:hover { transform: translateY(-2px); }
+.btn svg { flex: none; transition: transform 0.35s var(--ease); }
+.btn:hover svg { transform: translateX(3px); }
+.btn--oceano { background: var(--oceano); color: #fff; }
+.btn--oceano:hover { background: var(--oceano-hondo); }
+.btn--cristalino { background: var(--cristalino); color: var(--oceano); }
+.btn--cristalino:hover { background: #fff; }
+.btn--blanco { background: #fff; color: var(--oceano); }
+.btn--linea { background: transparent; color: var(--oceano); border-color: var(--linea); }
+.btn--linea:hover { border-color: var(--oceano); }
+.btn--cristal { background: rgba(255, 255, 255, 0.06); color: #fff; border-color: rgba(199, 214, 229, 0.5); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.btn--cristal:hover { background: var(--cristalino); color: var(--oceano); border-color: var(--cristalino); }
+.btn--s { height: 44px; padding: 0 20px; font-size: 15px; }
+.btn--icono { width: 44px; padding: 0; }
+.acciones { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+/* Enlace con subrayado que crece */
+.ul { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.4s var(--ease); padding-bottom: 2px; }
+.ul:hover { background-size: 100% 1px; }
+.lnk { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; border-bottom: 1px solid currentColor; padding-bottom: 3px; }
+
+/* Cinta (marquesina) */
+.cinta { background: var(--niebla); border-block: 1px solid var(--linea); overflow: hidden; white-space: nowrap; height: 92px; display: flex; align-items: center; }
+.cinta__pista { display: inline-flex; align-items: center; gap: 36px; padding-right: 36px; font-size: clamp(26px, 2.4vw, 38px); font-weight: 600; letter-spacing: -0.03em; }
+.cinta__pista em { font-style: normal; font-weight: 300; color: var(--tinta-2); }
+.cinta__sep { width: 34px; height: 20px; color: var(--oceano); flex: none; }
+
+/* Foto con esquinas redondeadas que se descubre al entrar */
+.foto { position: relative; overflow: hidden; border-radius: var(--r-l); background: var(--niebla); }
+.foto img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Migas de pan */
+.migas { display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; font-weight: 600; margin-bottom: 28px; }
+.migas a, .migas span { padding: 6px 14px; border-radius: 999px; background: rgba(18, 64, 87, 0.08); }
+.migas a:hover { background: rgba(18, 64, 87, 0.16); }
+
+@media (max-width: 900px) { .solo-escritorio { display: none !important; } }
+@media (min-width: 901px) { .solo-movil { display: none !important; } }
