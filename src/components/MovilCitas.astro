@@ -135,6 +135,7 @@ const horas = ['09:30', '10:00', '10:30', '11:00', '11:30', '12:00', '17:00', '1
     const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const reiniciar = () => {
+      movil.dispatchEvent(new CustomEvent('paso-cita', { detail: 0, bubbles: true }));
       [motivo, dia, hora].forEach((e) => e.classList.remove('is-on'));
       gsap.set(scroll, { y: 0 });
       gsap.set(ok, { autoAlpha: 0 });
@@ -155,19 +156,24 @@ const horas = ['09:30', '10:00', '10:30', '11:00', '11:30', '12:00', '17:00', '1
         .to({}, { duration: 0.5 });
     };
 
+    // Avisa a la sección de qué paso se está mostrando (0 entra, 1 elige, 2 confirmada)
+    const paso = (n: number) => () => movil.dispatchEvent(new CustomEvent('paso-cita', { detail: n, bubbles: true }));
+
     if (quieto) { motivo.classList.add('is-on'); return; }
 
     const subir = () => -(scroll.scrollHeight - pantalla.offsetHeight + 20);
     const tl = gsap.timeline({ repeat: -1, repeatDelay: 1, paused: true, onRepeat: reiniciar });
-    tl.add(reiniciar).to({}, { duration: 1.2 });
+    tl.add(reiniciar).add(paso(0)).to({}, { duration: 1.2 });
     toque(tl, motivo, () => motivo.classList.add('is-on'));
     tl.to(dedo, { autoAlpha: 0, duration: 0.3 })
+      .add(paso(1))
       .to(scroll, { y: () => Math.max(subir(), -470), duration: 1.4, ease: 'power3.inOut' });
     toque(tl, dia, () => dia.classList.add('is-on'));
     tl.to(scroll, { y: subir, duration: 0.9, ease: 'power3.inOut' }, '-=0.2');
     toque(tl, hora, () => hora.classList.add('is-on'));
     toque(tl, boton, () => { boton.classList.add('is-press'); setTimeout(() => boton.classList.remove('is-press'), 200); });
     tl.to(dedo, { autoAlpha: 0, duration: 0.2 })
+      .add(paso(2))
       .to(ok, { autoAlpha: 1, duration: 0.5 })
       .from(ok.children, { y: 16, opacity: 0, stagger: 0.08, duration: 0.6, ease: 'expo.out' }, '<')
       .to({}, { duration: 2.6 });
