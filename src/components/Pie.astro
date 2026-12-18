@@ -71,8 +71,8 @@ const lema = EXTRA[idioma].lema;
 <style>
   .pie { position: relative; z-index: 0; margin-top: calc(var(--r-pagina) * -1); padding: calc(var(--r-pagina) + clamp(56px, 6vw, 96px)) 0 28px; background: var(--oceano-hondo); color: var(--cristalino); will-change: transform; }
   .pie__cabeza { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; padding-bottom: clamp(40px, 5vw, 64px); border-bottom: 1px solid rgba(199, 214, 229, 0.16); }
-  .pie__lema { font-size: clamp(30px, 3.2vw, 52px); font-weight: 600; letter-spacing: -0.035em; color: #fff; line-height: 1; }
-  .pie__lema em { font-style: normal; font-weight: 200; color: var(--cristalino); }
+  .pie__lema { font-size: clamp(30px, 3.2vw, 52px); font-weight: 400; text-transform: uppercase; letter-spacing: -0.028em; color: #fff; line-height: 1; }
+  .pie__lema em { font-style: normal; font-weight: 400; color: var(--cristalino); }
   .pie__gigante { display: block; color: #fff; padding-block: clamp(40px, 5vw, 88px) clamp(32px, 3.4vw, 56px); border-top: 1px solid rgba(199, 214, 229, 0.12); }
   .pie :global(.pie__logo) { width: 100%; height: auto; display: block; }
   .pie__cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; padding-block: clamp(40px, 5vw, 72px); font-size: 16px; }
@@ -80,14 +80,14 @@ const lema = EXTRA[idioma].lema;
   .pie__cols li a { display: inline-block; padding: 4px 0; }
   .pie__cols a:hover { color: #fff; }
   .pie__horario { margin: 0; display: grid; gap: 12px; }
-  .pie__horario dt { color: #fff; font-weight: 600; }
+  .pie__horario dt { color: #fff; font-weight: 400; }
   .pie__horario dd { margin: 0; color: var(--sobre-oscuro-2); }
   .pie__legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 40px; padding-top: 24px; border-top: 1px solid rgba(199, 214, 229, 0.16); font-size: 13px; color: var(--sobre-oscuro-2); }
   .pie__der { display: flex; gap: 28px; align-items: center; }
-  .pie__idiomas { display: inline-flex; align-items: center; gap: 2px; font-size: 13px; font-weight: 500; letter-spacing: 0.06em; color: var(--sobre-oscuro-2); }
+  .pie__idiomas { display: inline-flex; align-items: center; gap: 2px; font-size: 13px; font-weight: 400; letter-spacing: 0.06em; color: var(--sobre-oscuro-2); }
   .pie__idiomas > span { opacity: 0.35; }
   .pie__idiomas a, .pie__idiomas b { padding: 10px 4px; }
-  .pie__idiomas b { color: #fff; font-weight: 600; }
+  .pie__idiomas b { color: #fff; font-weight: 400; }
   .pie__idiomas a:hover { color: #fff; }
   @media (max-width: 1000px) { .pie__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 560px) { .pie__cols { grid-template-columns: 1fr; } }

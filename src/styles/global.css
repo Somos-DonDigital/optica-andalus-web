@@ -46,24 +46,26 @@ h1, h2, h3, h4 { margin: 0; font-weight: inherit; text-wrap: balance; overflow-w
 p { margin: 0; text-wrap: pretty; overflow-wrap: break-word; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 8 3 3; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 
-/* Titulares como en las aplicaciones de marca: Urbanist en peso regular/ligero,
-   sin negritas. El <em> pone la segunda parte en el tono secundario y más fina. */
-.h1, .h2, .h3, .d { font-weight: 400; letter-spacing: -0.03em; }
-.h1 em, .h2 em, .h3 em, .d em { font-style: normal; color: var(--tinta-2); font-weight: 300; letter-spacing: -0.02em; }
+/* Sistema tipográfico de las aplicaciones de marca (A4 del mostrador y directorio):
+   Urbanist Regular en todo. Titulares grandes en mayúsculas, interlineado justo;
+   subtítulos en caja baja; rótulos pequeños sin espaciar; filete bajo los títulos de sección. */
+.h1, .h2, .h3, .d { font-weight: 400; }
+.h1, .h2 { text-transform: uppercase; letter-spacing: -0.028em; }
+.h1 em, .h2 em, .h3 em, .d em { font-style: normal; font-weight: 400; color: var(--tinta-2); }
 .sobre-oscuro .h1 em, .sobre-oscuro .h2 em, .sobre-oscuro .d em { color: var(--cristalino); }
-.h1 { font-size: clamp(44px, 8vw, 148px); line-height: 0.96; }
-.h2 { font-size: clamp(34px, 4.4vw, 76px); line-height: 1.06; }
-.h3 { font-size: clamp(21px, 1.8vw, 28px); line-height: 1.2; letter-spacing: -0.015em; font-weight: 500; }
-/* Titular de cartel (A4 del mostrador): mayúsculas, centrado, ligero */
-.cartel { text-transform: uppercase; font-weight: 400; letter-spacing: -0.025em; line-height: 0.98; text-align: center; }
-.cartel em { color: inherit; font-weight: 400; }
-/* Marco de esquinas «óptica · andalus», como en las piezas impresas */
+.h1 { font-size: clamp(42px, 7.4vw, 136px); line-height: 0.98; }
+.h2 { font-size: clamp(32px, 4vw, 68px); line-height: 1; }
+.h3 { font-size: clamp(21px, 1.8vw, 28px); line-height: 1.2; letter-spacing: -0.015em; }
+.cartel { text-align: center; }
+.cartel em { color: inherit; }
+/* Marcas de esquina «óptica · andalus» */
 .esquinas { position: relative; }
-.esquinas__e { position: absolute; font-size: 13px; font-weight: 400; letter-spacing: 0.01em; color: currentColor; opacity: 0.85; }
+.esquinas__e { position: absolute; z-index: 2; font-size: 13px; font-weight: 400; color: currentColor; opacity: 0.85; pointer-events: none; }
 .esquinas__e--ti { top: 22px; left: var(--margen); } .esquinas__e--td { top: 22px; right: var(--margen); }
 .esquinas__e--bi { bottom: 22px; left: var(--margen); } .esquinas__e--bd { bottom: 22px; right: var(--margen); }
 
-.eb { font-weight: 500; font-size: 12px; line-height: 1.4; letter-spacing: 0.14em; text-transform: uppercase; margin: 0 0 22px; color: var(--tinta-2); }
+/* Rótulo pequeño (como «Op.1 titular» o las marcas de esquina): regular, sin espaciar */
+.eb { font-weight: 400; font-size: 15px; line-height: 1.4; letter-spacing: 0; margin: 0 0 18px; color: var(--tinta-2); }
 .sobre-oscuro .eb { color: var(--cristalino); }
 .lead { font-size: clamp(17px, 1.35vw, 21px); line-height: 1.55; letter-spacing: -0.003em; color: var(--tinta-2); max-width: 56ch; }
 .sobre-oscuro .lead { color: var(--sobre-oscuro-2); }
@@ -95,7 +97,7 @@ html.anim [data-a='foto'] { clip-path: inset(100% 0% 0% 0% round 30px); }
 :focus-visible { outline: 3px solid var(--oceano); outline-offset: 3px; border-radius: 6px; }
 .sobre-oscuro :focus-visible { outline-color: var(--cristalino); }
 .sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.saltar { position: absolute; left: 16px; top: -80px; z-index: 100; background: var(--oceano); color: #fff; padding: 14px 20px; border-radius: 999px; font-weight: 700; transition: top 0.2s; }
+.saltar { position: absolute; left: 16px; top: -80px; z-index: 100; background: var(--oceano); color: #fff; padding: 14px 20px; border-radius: 999px; font-weight: 400; transition: top 0.2s; }
 .saltar:focus { top: 16px; }
 
 /* Como en la web del Puerto: el contenido va en una «tarjeta» blanca con esquinas
@@ -111,13 +113,13 @@ html, body { background: var(--oceano-hondo); overflow-x: clip; }
 .sec--cristalino { background: var(--cristalino); }
 .sec--oceano { background: var(--oceano); color: #fff; }
 .sec--pegada { padding-top: 0; }
-.cabeza { display: flex; flex-wrap: wrap; gap: 28px 64px; justify-content: space-between; align-items: flex-end; margin-bottom: clamp(44px, 4.4vw, 72px); }
+.cabeza { display: flex; flex-wrap: wrap; gap: 28px 64px; justify-content: space-between; align-items: flex-end; margin-bottom: clamp(40px, 4vw, 64px); padding-bottom: clamp(24px, 2.4vw, 36px); border-bottom: 1px solid var(--oceano); }
 .cabeza__titulo { flex: 1 1 520px; max-width: 980px; }
 .cabeza__lateral { flex: 0 1 420px; }
 .cabeza__lateral .lead { margin-bottom: 24px; }
 
 /* 4. COMPONENTES =========================================================== */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 56px; padding: 0 28px; border-radius: 999px; border: 1px solid transparent; font-weight: 500; font-size: 16px; letter-spacing: -0.005em; white-space: nowrap; cursor: pointer; transition: transform 0.35s var(--ease), background 0.25s, color 0.25s, border-color 0.25s; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 56px; padding: 0 28px; border-radius: 999px; border: 1px solid transparent; font-weight: 400; font-size: 16px; letter-spacing: -0.005em; white-space: nowrap; cursor: pointer; transition: transform 0.35s var(--ease), background 0.25s, color 0.25s, border-color 0.25s; }
 .btn:hover { transform: translateY(-2px); }
 .btn svg { flex: none; transition: transform 0.35s var(--ease); }
 .btn:hover svg { transform: translateX(3px); }
@@ -137,12 +139,12 @@ html, body { background: var(--oceano-hondo); overflow-x: clip; }
 /* Enlace con subrayado que crece */
 .ul { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.4s var(--ease); padding-bottom: 2px; }
 .ul:hover { background-size: 100% 1px; }
-.lnk { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.lnk { display: inline-flex; align-items: center; gap: 8px; font-weight: 400; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
 
 /* Cinta (marquesina) */
 .cinta { background: var(--niebla); border-block: 1px solid var(--linea); overflow: hidden; white-space: nowrap; height: 92px; display: flex; align-items: center; }
-.cinta__pista { display: inline-flex; align-items: center; gap: 36px; padding-right: 36px; font-size: clamp(26px, 2.4vw, 38px); font-weight: 600; letter-spacing: -0.03em; }
-.cinta__pista em { font-style: normal; font-weight: 300; color: var(--tinta-2); }
+.cinta__pista { display: inline-flex; align-items: center; gap: 36px; padding-right: 36px; font-size: clamp(26px, 2.4vw, 38px); font-weight: 400; letter-spacing: -0.03em; }
+.cinta__pista em { font-style: normal; font-weight: 400; color: var(--tinta-2); }
 .cinta__sep { width: 34px; height: 20px; color: var(--oceano); flex: none; }
 
 /* Foto con esquinas redondeadas que se descubre al entrar */

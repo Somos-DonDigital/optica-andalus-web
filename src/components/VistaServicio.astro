@@ -83,13 +83,13 @@ const otros = servicios.filter((o) => o.id !== id);
   .sv__pasos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .sv__pasos { gap: 0 clamp(24px, 3vw, 56px); }
   .sv__paso { border-top: 1px solid var(--oceano); padding-top: 22px; display: flex; flex-direction: column; gap: 12px; }
-  .sv__n { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: var(--tinta-2); margin-bottom: clamp(20px, 2.4vw, 40px); }
+  .sv__n { font-size: 14px; font-weight: 400; color: var(--tinta-2); margin-bottom: clamp(20px, 2.4vw, 40px); }
   .sv__paso p { color: var(--tinta-2); }
   .sv__cuando { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 80px; align-items: end; }
   .sv__otros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
   .sv__otro { position: relative; background: #fff; border-radius: var(--r-l); padding: 28px; display: flex; flex-direction: column; gap: 10px; min-height: 260px; transition: transform 0.5s var(--ease), background 0.3s, color 0.3s; }
   .sv__otro:hover { transform: translateY(-6px); background: var(--c); color: #fff; }
-  .sv__otro-n { font-size: 13px; font-weight: 600; color: var(--tinta-2); margin-bottom: auto; }
+  .sv__otro-n { font-size: 13px; font-weight: 400; color: var(--tinta-2); margin-bottom: auto; }
   .sv__otro-c { color: var(--tinta-2); font-size: 15px; }
   .sv__otro:hover .sv__otro-n, .sv__otro:hover .sv__otro-c { color: rgba(255, 255, 255, 0.75); }
   .sv__otro-f { position: absolute; right: 24px; top: 24px; transition: transform 0.5s var(--ease); }

@@ -100,10 +100,10 @@ const tel = site.telefonos[0];
 </div>
 
 <style>
-  .inst { background: var(--oceano-hondo); color: var(--cristalino); font-size: 13px; font-weight: 500; position: relative; z-index: 31; }
+  .inst { background: var(--oceano-hondo); color: var(--cristalino); font-size: 13px; font-weight: 400; position: relative; z-index: 31; }
   .inst__cont { display: flex; justify-content: space-between; align-items: center; gap: 24px; height: 42px; }
   .inst__nav { display: flex; align-items: center; gap: 28px; }
-  .inst__cita { display: inline-flex; align-items: center; gap: 8px; color: #fff; font-weight: 600; }
+  .inst__cita { display: inline-flex; align-items: center; gap: 8px; color: #fff; font-weight: 400; }
   .inst__punto { width: 7px; height: 7px; border-radius: 50%; background: var(--aguamarina); box-shadow: 0 0 0 0 rgba(191, 207, 189, 0.7); animation: latido 2.4s ease-out infinite; }
   @keyframes latido { 70% { box-shadow: 0 0 0 7px rgba(191, 207, 189, 0); } 100% { box-shadow: 0 0 0 0 rgba(191, 207, 189, 0); } }
   .inst__der { display: flex; gap: 24px; letter-spacing: 0.06em; font-size: 12.5px; }
@@ -117,7 +117,7 @@ const tel = site.telefonos[0];
   .cab__cont { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 96px; transition: height 0.4s var(--ease); }
   .cab__logo { display: block; flex: none; }
   .cab :global(.cab__marca) { height: clamp(30px, 2.5vw, 38px); width: auto; }
-  .cab__nav { display: flex; gap: clamp(24px, 2.6vw, 40px); font-size: 16px; font-weight: 600; margin-left: auto; margin-right: clamp(16px, 2vw, 32px); }
+  .cab__nav { display: flex; gap: clamp(24px, 2.6vw, 40px); font-size: 16px; font-weight: 400; margin-left: auto; margin-right: clamp(16px, 2vw, 32px); }
   .cab__nav a[aria-current='page'] { box-shadow: inset 0 -2px 0 currentColor; padding-bottom: 4px; }
   .cab__acc { display: flex; align-items: center; gap: 10px; }
   .cab__cita { background: var(--cristalino); color: var(--oceano); }
@@ -144,25 +144,25 @@ const tel = site.telefonos[0];
   .menu { position: fixed; inset: 0; z-index: 60; background: var(--oceano-hondo); color: #fff; overflow: auto; display: flex; flex-direction: column; min-height: 100dvh; padding-bottom: env(safe-area-inset-bottom); }
   .menu[hidden] { display: none; }
   .menu__cab { display: flex; justify-content: space-between; align-items: center; height: 88px; flex: none; }
-  .menu__idioma { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: var(--sobre-oscuro-2); }
+  .menu__idioma { font-size: 13px; font-weight: 400; letter-spacing: 0.04em; color: var(--sobre-oscuro-2); }
   .menu__idioma a:hover { color: #fff; }
   .menu__cerrar { width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(199, 214, 229, 0.3); background: transparent; color: #fff; display: grid; place-items: center; cursor: pointer; transition: background 0.25s, color 0.25s, transform 0.4s var(--ease); }
   .menu__cerrar:hover { background: var(--cristalino); color: var(--oceano); transform: rotate(90deg); }
   .menu__cuerpo { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 120px); align-items: center; padding-block: clamp(16px, 4vh, 56px); }
   .menu__marca { display: flex; flex-direction: column; align-items: flex-start; gap: clamp(18px, 2vw, 32px); color: var(--cristalino); }
   .menu :global(.menu__iso) { width: clamp(180px, 26vw, 440px); height: auto; }
-  .menu__nombre { font-size: clamp(34px, 4vw, 72px); line-height: 0.95; font-weight: 300; letter-spacing: -0.03em; color: #fff; }
+  .menu__nombre { font-size: clamp(34px, 4vw, 72px); line-height: 0.95; font-weight: 400; letter-spacing: -0.03em; color: #fff; }
   .menu__der { display: grid; gap: clamp(28px, 4vh, 48px); }
-  .menu__principal { display: flex; flex-direction: column; align-items: flex-start; font-size: clamp(34px, 3.6vw, 64px); line-height: 1.1; font-weight: 600; letter-spacing: -0.035em; }
+  .menu__principal { display: flex; flex-direction: column; align-items: flex-start; text-transform: uppercase; letter-spacing: -0.025em; font-size: clamp(34px, 3.6vw, 64px); line-height: 1.1; font-weight: 400; letter-spacing: -0.035em; }
   .menu__principal a, .menu__servicios a { color: var(--sobre-oscuro-2); transition: color 0.25s, transform 0.4s var(--ease); }
   .menu__principal a:hover, .menu__principal a:focus-visible, .menu__principal a[aria-current='page'] { color: #fff; transform: translateX(10px); }
-  .menu__servicios { display: flex; flex-direction: column; gap: 6px; font-size: clamp(17px, 1.3vw, 21px); font-weight: 500; }
+  .menu__servicios { display: flex; flex-direction: column; gap: 6px; font-size: clamp(17px, 1.3vw, 21px); font-weight: 400; }
   .menu__servicios .eb { margin-bottom: 8px; }
   .menu__servicios a { display: flex; gap: 14px; align-items: baseline; }
   .menu__servicios a span { font-size: 12px; opacity: 0.6; }
   .menu__servicios a:hover, .menu__servicios a[aria-current='page'] { color: #fff; transform: translateX(8px); }
   .menu__pie { flex: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 20px 28px; border-top: 1px solid rgba(199, 214, 229, 0.16); }
-  .menu__tel { font-size: 18px; font-weight: 600; }
+  .menu__tel { font-size: 18px; font-weight: 400; }
 
   @keyframes menu-fondo { from { opacity: 0; } }
   @keyframes menu-iso { from { opacity: 0; transform: scale(0.86) translateY(20px); } }
