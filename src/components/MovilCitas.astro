@@ -16,6 +16,8 @@ const horas = ['09:30', '10:00', '10:30', '11:00', '11:30', '12:00', '17:00', '1
 ---
 <div class="movil" aria-hidden="true" data-movil>
   <div class="movil__marco">
+    <span class="movil__boton movil__boton--1"></span><span class="movil__boton movil__boton--2"></span><span class="movil__boton movil__boton--3"></span>
+    <div class="movil__bisel">
     <div class="movil__isla"></div>
     <div class="movil__pantalla">
       <header class="app__cab">
@@ -60,14 +62,21 @@ const horas = ['09:30', '10:00', '10:30', '11:00', '11:30', '12:00', '17:00', '1
       </div>
       <span class="app__dedo" data-dedo></span>
     </div>
+    </div>
   </div>
 </div>
 
 <style>
-  .movil { width: min(100%, 360px); margin-inline: auto; filter: drop-shadow(0 40px 60px rgba(0, 0, 0, 0.35)); }
-  .movil__marco { position: relative; aspect-ratio: 9 / 18.6; border-radius: 52px; background: #0a1f2b; padding: 11px; box-shadow: inset 0 0 0 1.5px rgba(199, 214, 229, 0.25); }
-  .movil__isla { position: absolute; top: 20px; left: 50%; width: 96px; height: 28px; margin-left: -48px; border-radius: 20px; background: #000; z-index: 7; }
-  .movil__pantalla { position: relative; height: 100%; border-radius: 42px; overflow: hidden; background: #eef3f8; color: var(--oceano); font-size: 13px; line-height: 1.35; }
+  .movil { width: 100%; margin-inline: auto; filter: drop-shadow(0 50px 60px rgba(13, 51, 70, 0.35)) drop-shadow(0 10px 18px rgba(13, 51, 70, 0.18)); }
+  /* Marco de titanio + bisel negro, como un móvil real */
+  .movil__marco { position: relative; aspect-ratio: 9 / 19; border-radius: 15% / 7.2%; padding: 1.4%; background: linear-gradient(135deg, #e9edf1 0%, #9aa4ad 22%, #dde2e7 45%, #858f98 70%, #d6dbe0 100%); }
+  .movil__bisel { position: relative; height: 100%; border-radius: 14% / 6.8%; background: #0b0f12; padding: 3%; }
+  .movil__boton { position: absolute; width: 4px; border-radius: 3px; background: linear-gradient(90deg, #7d8790, #c7ced4); }
+  .movil__boton--1 { left: -3px; top: 18%; height: 4%; }
+  .movil__boton--2 { left: -3px; top: 25%; height: 8%; }
+  .movil__boton--3 { right: -3px; top: 27%; height: 12%; }
+  .movil__isla { position: absolute; top: 4.2%; left: 50%; width: 30%; height: 3.6%; transform: translateX(-50%); border-radius: 20px; background: #000; z-index: 7; }
+  .movil__pantalla { position: relative; height: 100%; border-radius: 12.5% / 5.9%; overflow: hidden; background: #eef3f8; color: var(--oceano); font-size: 13px; line-height: 1.35; }
 
   .app__cab { position: absolute; inset: 0 0 auto; z-index: 3; display: flex; justify-content: space-between; align-items: center; padding: 54px 16px 12px; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--linea); }
   .app__logo { height: 26px; width: auto; }

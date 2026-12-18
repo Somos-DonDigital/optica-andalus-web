@@ -123,27 +123,28 @@ const tel = site.telefonos[0];
     </div>
   </section>
 
-  <!-- CITA ONLINE: los pasos se iluminan al compás de la maqueta del móvil -->
-  <section class="sec sec--oceano sobre-oscuro cita" aria-labelledby="cita-t" data-cita>
-    <div class="wrap cita__cont">
-      <div class="cita__texto">
-        <p class="eb" data-r>{t.cita.eb}</p>
-        <h2 id="cita-t" class="h2" data-r>{t.cita.h2[0]} <em>{t.cita.h2[1]}</em></h2>
-        <ol class="pasos" data-r>
-          {t.cita.pasos.map((p, i) => (
-            <li class:list={['paso', { 'is-on': i === 0 }]} data-paso={i}>
-              <span class="paso__n num">0{i + 1}</span>
-              <div><h3 class="paso__t">{p.t}</h3><p>{p.p}</p></div>
-            </li>
-          ))}
-        </ol>
-        <div class="acciones" data-r>
-          <a class="btn btn--cristalino" href={site.citas} target="_blank" rel="noopener">{ui.pideCita} <Icono n="flecha" t={18} grosor={2} /></a>
-          <a class="btn btn--cristal" href={tel.href}><Icono n="telefono" t={18} /> <span class="num">{tel.texto}</span></a>
-        </div>
-        <p class="cita__horario" data-r>{ui.horarioCitas}: {ui.horario.slice(0, 2).map(([d, h]) => `${d}, ${h.toLowerCase()}`).join(' · ')}</p>
+  <!-- CITA ONLINE: escaparate de la aplicación de citas (composición centrada, móvil protagonista) -->
+  <section class="sec cita" aria-labelledby="cita-t">
+    <div class="wrap cita__cabeza">
+      <p class="eb" data-r>{t.cita.eb}</p>
+      <h2 id="cita-t" class="h2 cita__h2" data-r>{t.cita.h2[0]} <em>{t.cita.h2[1]}</em></h2>
+      <p class="lead cita__lead" data-r>{x.razones.items[1].p}</p>
+      <div class="acciones cita__acc" data-r>
+        <a class="btn btn--oceano" href={site.citas} target="_blank" rel="noopener">{ui.pideCita} <Icono n="flecha" t={18} grosor={2} /></a>
+        <a class="btn btn--linea cita__tel" href={tel.href}><Icono n="telefono" t={18} /> <span class="num">{tel.texto}</span></a>
       </div>
-      <div class="cita__movil" data-r><MovilCitas /></div>
+      <p class="cita__horario" data-r>{ui.horarioCitas}: {ui.horario.slice(0, 2).map(([d, h]) => `${d}, ${h.toLowerCase()}`).join(' · ')}</p>
+    </div>
+    <div class="cita__escena" data-cita-escena>
+      <div class="cita__movil" data-cita-movil><MovilCitas /></div>
+      <div class="cita__aviso cita__aviso--izq" data-flota="-1">
+        <img src={url('img/almudena.jpg')} alt="" width="44" height="44" />
+        <span><b>Le atenderá Almudena</b><small>Óptica-optometrista · Col. 13.004</small></span>
+      </div>
+      <div class="cita__aviso cita__aviso--der" data-flota="1">
+        <span class="cita__ok"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
+        <span><b>¡Cita confirmada!</b><small>Jueves 18 · 10:30 · Revisión de la vista</small></span>
+      </div>
     </div>
   </section>
 
@@ -193,14 +194,21 @@ const tel = site.telefonos[0];
 <script>
   import { iniciarMirada } from '../scripts/mirada';
   iniciarMirada();
-  // Pasos de la cita sincronizados con la maqueta del móvil
-  document.querySelectorAll<HTMLElement>('[data-cita]').forEach((sec) => {
-    const pasos = [...sec.querySelectorAll<HTMLElement>('[data-paso]')];
-    sec.addEventListener('paso-cita', (e) => {
-      const n = (e as CustomEvent<number>).detail;
-      pasos.forEach((p, i) => p.classList.toggle('is-on', i === n));
+  // Escena de la cita: el móvil sube con el scroll y los avisos flotan
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<HTMLElement>('[data-cita-escena]').forEach((esc) => {
+      const movil = esc.querySelector('[data-cita-movil]');
+      gsap.fromTo(movil, { y: 140 }, { y: 0, ease: 'none', scrollTrigger: { trigger: esc, start: 'top bottom', end: 'center center', scrub: true } });
+      esc.querySelectorAll<HTMLElement>('[data-flota]').forEach((a, i) => {
+        const dir = Number(a.dataset.flota);
+        gsap.fromTo(a, { y: 120, opacity: 0, x: dir * -40 }, { y: 0, opacity: 1, x: 0, ease: 'none', scrollTrigger: { trigger: esc, start: 'top 85%', end: 'top 30%', scrub: true } });
+        gsap.to(a, { yPercent: dir * 10, duration: 3 + i, ease: 'sine.inOut', repeat: -1, yoyo: true });
+      });
     });
-  });
+  }
 </script>
 
 <style>
@@ -274,21 +282,23 @@ const tel = site.telefonos[0];
   .lista__fila:hover .lista__flecha { background: var(--c); border-color: var(--c); color: #fff; transform: rotate(-45deg); }
 
   /* Cita online */
-  .cita { position: relative; overflow: hidden; }
-  .cita::before { content: ''; position: absolute; right: -10%; top: 50%; width: 70vw; height: 70vw; transform: translateY(-50%); background: radial-gradient(closest-side, rgba(199, 214, 229, 0.16), rgba(199, 214, 229, 0)); pointer-events: none; }
-  .cita__cont { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(48px, 6vw, 120px); align-items: center; }
-  .cita__texto { display: flex; flex-direction: column; align-items: flex-start; gap: 32px; }
-  .cita__texto .eb, .cita__texto .h2 { margin-bottom: 0; }
-  .cita__texto .eb { margin-bottom: -12px; }
-  .cita__movil { justify-self: center; width: 100%; }
-  .pasos { display: grid; width: 100%; max-width: 560px; }
-  .paso { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; padding: 18px 0; border-top: 1px solid rgba(199, 214, 229, 0.16); opacity: 0.42; transition: opacity 0.5s var(--ease); }
-  .paso:last-child { border-bottom: 1px solid rgba(199, 214, 229, 0.16); }
-  .paso.is-on { opacity: 1; }
-  .paso__n { font-size: 13px; font-weight: 600; color: var(--cristalino); padding-top: 4px; }
-  .paso__t { font-size: 20px; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 2px; }
-  .paso p { color: var(--sobre-oscuro-2); font-size: 16px; }
-  .cita__horario { font-size: 14px; color: var(--sobre-oscuro-2); }
+  .cita { position: relative; overflow: hidden; padding-bottom: 0; background: radial-gradient(90% 70% at 50% 85%, #dfe8f1 0%, var(--cristalino) 70%); }
+  .cita__cabeza { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .cita__h2 { font-size: clamp(40px, 5.6vw, 96px); }
+  .cita__h2 em { color: var(--oceano); }
+  .cita__lead { margin-top: 20px; color: var(--oceano); opacity: 0.8; }
+  .cita__acc { justify-content: center; margin-top: 32px; }
+  .cita__tel { border-color: rgba(18, 64, 87, 0.3); }
+  .cita__horario { margin-top: 18px; font-size: 14px; color: var(--tinta-2); }
+  .cita__escena { position: relative; width: min(100%, 1100px); margin: clamp(48px, 5vw, 80px) auto 0; height: clamp(520px, 52vw, 700px); }
+  .cita__movil { position: absolute; left: 50%; top: 0; width: clamp(300px, 30vw, 400px); transform: translateX(-50%); }
+  .cita__aviso { position: absolute; display: flex; align-items: center; gap: 12px; padding: 14px 18px 14px 14px; border-radius: 20px; background: rgba(255, 255, 255, 0.72); backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%); border: 1px solid rgba(255, 255, 255, 0.9); box-shadow: 0 24px 50px -20px rgba(13, 51, 70, 0.35); color: var(--oceano); font-size: 14px; line-height: 1.3; white-space: nowrap; }
+  .cita__aviso b { display: block; font-weight: 600; }
+  .cita__aviso small { color: var(--tinta-2); font-size: 12.5px; }
+  .cita__aviso img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+  .cita__aviso--izq { left: 2%; top: 26%; }
+  .cita__aviso--der { right: 0; top: 52%; }
+  .cita__ok { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--oceano); color: #fff; flex: none; }
 
   /* Visita */
   .visita__cont { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(40px, 7vw, 140px); align-items: start; }
@@ -317,7 +327,9 @@ const tel = site.telefonos[0];
   .hero__mirada { order: -1; max-width: 340px; justify-self: start; margin-left: -2%; }
     .barbate__cont { grid-template-columns: 1fr; }
     .barbate__texto { position: static; }
-    .cita__cont, .visita__cont { grid-template-columns: 1fr; }
+    .visita__cont { grid-template-columns: 1fr; }
+    .cita__aviso { display: none; }
+    .cita__escena { height: 560px; }
     .manifiesto__img { height: 70vh; }
     .horario { padding: 24px; }
   }
