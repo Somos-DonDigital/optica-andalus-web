@@ -150,7 +150,7 @@ export function iniciarAnimaciones() {
   /* ── Pie: aparece por debajo de la página (sube más despacio y se asienta) ── */
   const pie = document.querySelector<HTMLElement>('[data-pie]');
   if (pie) {
-    gsap.fromTo(pie, { yPercent: -28, scale: 0.97 }, { yPercent: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: pie.parentElement, start: 'top bottom', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true } });
+    gsap.fromTo(pie, { yPercent: -22 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: pie, start: 'top bottom', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true } });
   }
 
   /* ── Medidas siempre al día ───────────────────────────────────────── */

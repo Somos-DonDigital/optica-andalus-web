@@ -12,8 +12,7 @@ const alt = alternativas(pagina);
 const s = site.sanitario;
 const lema = EXTRA[idioma].lema;
 ---
-<footer class="pie sobre-oscuro">
-  <div class="pie__marco" data-pie>
+<footer class="pie sobre-oscuro" data-pie>
   <div class="wrap">
     <div class="pie__cabeza">
       <p class="pie__lema">{lema[0]} <em>{lema[1]}</em></p>
@@ -55,28 +54,31 @@ const lema = EXTRA[idioma].lema;
     <div class="pie__legal">
       <p>{ui.sanitario(s.nica, s.clasificacion, s.fecha)} · {ui.titular}: {site.titular}</p>
       <div class="pie__der">
-        <span class="idioma">
-          {CODIGOS.map((c, i) => (
-            <>
-              {i > 0 && <span aria-hidden="true">/</span>}
-              {c === idioma ? <b>{IDIOMAS[c].corto}</b> : <a class="ul" href={alt[c]} hreflang={c} lang={c} data-idioma={c}>{IDIOMAS[c].corto}</a>}
-            </>
-          ))}
-        </span>
+        <details class="pie__idioma">
+          <summary aria-label={`${IDIOMAS[idioma].nombre}`}>
+            <span class="pie__bandera" set:html={IDIOMAS[idioma].bandera} />{IDIOMAS[idioma].nombre}
+            <svg class="pie__idioma-flecha" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+          </summary>
+          <ul>
+            {CODIGOS.map((c) => (
+              <li>{c === idioma
+                ? <span aria-current="true"><span class="pie__bandera" set:html={IDIOMAS[c].bandera} />{IDIOMAS[c].nombre}</span>
+                : <a href={alt[c]} hreflang={c} lang={c} data-idioma={c}><span class="pie__bandera" set:html={IDIOMAS[c].bandera} />{IDIOMAS[c].nombre}</a>}</li>
+            ))}
+          </ul>
+        </details>
         <span>{ui.diseno}: <a class="ul" href="https://dondigital.es" target="_blank" rel="noopener">DonDigital</a></span>
       </div>
     </div>
   </div>
-  </div>
 </footer>
 
 <style>
-  .pie { position: relative; z-index: 1; margin-top: calc(var(--r-pagina) * -1); padding: 0 clamp(8px, 0.9vw, 14px) clamp(8px, 0.9vw, 14px); background: #fff; }
-  .pie__marco { background: var(--oceano-hondo); color: var(--cristalino); border-radius: var(--r-pagina); padding-block: calc(var(--r-pagina) + clamp(56px, 7vw, 104px)) 28px; overflow: hidden; transform-origin: 50% 0; }
+  .pie { position: relative; z-index: 0; margin-top: calc(var(--r-pagina) * -1); padding: calc(var(--r-pagina) + clamp(56px, 6vw, 96px)) 0 28px; background: var(--oceano-hondo); color: var(--cristalino); will-change: transform; }
   .pie__cabeza { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; padding-bottom: clamp(40px, 5vw, 64px); border-bottom: 1px solid rgba(199, 214, 229, 0.16); }
   .pie__lema { font-size: clamp(30px, 3.2vw, 52px); font-weight: 600; letter-spacing: -0.035em; color: #fff; line-height: 1; }
   .pie__lema em { font-style: normal; font-weight: 200; color: var(--cristalino); }
-  .pie__gigante { display: block; color: #fff; padding-block: clamp(24px, 4vw, 64px) clamp(28px, 3vw, 48px); }
+  .pie__gigante { display: block; color: #fff; padding-block: clamp(40px, 5vw, 88px) clamp(32px, 3.4vw, 56px); border-top: 1px solid rgba(199, 214, 229, 0.12); }
   .pie :global(.pie__logo) { width: 100%; height: auto; display: block; }
   .pie__cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; padding-block: clamp(40px, 5vw, 72px); font-size: 16px; }
   .pie__cols ul { display: grid; gap: 10px; }
@@ -86,9 +88,18 @@ const lema = EXTRA[idioma].lema;
   .pie__horario dd { margin: 0; color: var(--sobre-oscuro-2); }
   .pie__legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 40px; padding-top: 24px; border-top: 1px solid rgba(199, 214, 229, 0.16); font-size: 13px; color: var(--sobre-oscuro-2); }
   .pie__der { display: flex; gap: 28px; align-items: center; }
-  .idioma { display: inline-flex; gap: 6px; letter-spacing: 0.06em; }
-  .idioma b { color: #fff; }
-  .idioma span { opacity: 0.4; }
+  .pie__idioma { position: relative; }
+  .pie__idioma summary { list-style: none; display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px; border: 1px solid rgba(199, 214, 229, 0.28); border-radius: 999px; color: #fff; font-weight: 600; cursor: pointer; transition: border-color 0.2s; }
+  .pie__idioma summary::-webkit-details-marker { display: none; }
+  .pie__idioma summary:hover { border-color: #fff; }
+  .pie__idioma-flecha { transition: transform 0.25s; }
+  .pie__idioma[open] .pie__idioma-flecha { transform: rotate(180deg); }
+  .pie__idioma ul { position: absolute; bottom: calc(100% + 8px); right: 0; min-width: 180px; background: #fff; color: var(--oceano); border-radius: 16px; padding: 6px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35); z-index: 5; }
+  .pie__idioma li > a, .pie__idioma li > span { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 10px; font-weight: 600; }
+  .pie__idioma li > a:hover { background: var(--niebla); }
+  .pie__idioma li > span { color: var(--tinta-2); }
+  .pie__bandera { display: inline-flex; }
+  .pie__bandera :global(svg) { width: 20px; height: 20px; display: block; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1); }
   @media (max-width: 1000px) { .pie__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 560px) { .pie__cols { grid-template-columns: 1fr; } }
 </style>

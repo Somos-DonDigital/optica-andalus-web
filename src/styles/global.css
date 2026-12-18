@@ -89,11 +89,11 @@ html.anim [data-a='foto'] { clip-path: inset(100% 0% 0% 0% round 30px); }
 .saltar { position: absolute; left: 16px; top: -80px; z-index: 100; background: var(--oceano); color: #fff; padding: 14px 20px; border-radius: 999px; font-weight: 700; transition: top 0.2s; }
 .saltar:focus { top: 16px; }
 
-/* La página va por encima del pie: esquinas inferiores redondeadas y sombra;
-   el pie aparece por debajo al llegar al final (ver animaciones.ts) */
-body { background: #fff; }
-.pagina { position: relative; z-index: 2; background: #fff; border-radius: 0 0 var(--r-pagina) var(--r-pagina); overflow: clip; box-shadow: 0 50px 80px -50px rgba(13, 51, 70, 0.45); }
-:root { --r-pagina: clamp(28px, 3.4vw, 56px); }
+/* Como en la web del Puerto: el contenido va en una «tarjeta» blanca con esquinas
+   redondeadas sobre el océano hondo, y el pie queda por debajo (se descubre al llegar). */
+:root { --r-pagina: clamp(22px, 2.6vw, 40px); }
+html, body { background: var(--oceano-hondo); overflow-x: clip; }
+.pagina { position: relative; z-index: 1; background: #fff; border-radius: var(--r-pagina); overflow: clip; }
 
 /* 3. DISPOSICIÓN =========================================================== */
 .wrap { width: 100%; max-width: var(--ancho); margin: 0 auto; padding-inline: var(--margen); }
