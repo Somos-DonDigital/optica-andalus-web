@@ -75,7 +75,7 @@ const staging = import.meta.env.STAGING !== 'false';
   <body>
     <a class="saltar" href="#contenido">{UI[idioma].saltar}</a>
     <Cabecera idioma={idioma} pagina={pagina} clara={clara} />
-    <main id="contenido" tabindex="-1"><slot /></main>
+    <main id="contenido" class="pagina" tabindex="-1"><slot /></main>
     <Pie idioma={idioma} pagina={pagina} />
     <AvisoIdioma idioma={idioma} alternativas={alt} />
     <script>

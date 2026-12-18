@@ -147,6 +147,12 @@ export function iniciarAnimaciones() {
     gsap.fromTo(el, { yPercent: -Number(el.dataset.paralaje || 8) }, { yPercent: Number(el.dataset.paralaje || 8), ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }),
   );
 
+  /* ── Pie: aparece por debajo de la página (sube más despacio y se asienta) ── */
+  const pie = document.querySelector<HTMLElement>('[data-pie]');
+  if (pie) {
+    gsap.fromTo(pie, { yPercent: -28, scale: 0.97 }, { yPercent: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: pie.parentElement, start: 'top bottom', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true } });
+  }
+
   /* ── Medidas siempre al día ───────────────────────────────────────── */
   // Las imágenes diferidas y las fuentes cambian la altura de la página:
   // se recalculan los puntos de disparo cuando terminan de cargar.
