@@ -8,6 +8,7 @@ import Icono from './Icono.astro';
 import Marca from './Marca.astro';
 import CtaFinal from './CtaFinal.astro';
 import Mirada from './Mirada.astro';
+import MovilCitas from './MovilCitas.astro';
 import { EXTRA, PRODUCTOS } from '../data/textos-extra';
 import { site } from '../data/site';
 import { servicios } from '../data/servicios';
@@ -53,9 +54,11 @@ const tel = site.telefonos[0];
         {palabrasSuaves.map((w) => <span class="mp">{w} </span>)}
       </h2>
       <a class="lnk manifiesto__lnk" href={enlace('nosotros', idioma)} data-r>{t.intro.cta} <Icono n="flecha" t={16} grosor={2} /></a>
-      <div class="manifiesto__img" data-a="recorte">
-        <img src={url('img/caja-pruebas.jpg')} alt="" loading="lazy" data-paralaje="6" />
-      </div>
+    </div>
+    <div class="manifiesto__img" data-a="recorte">
+      <img src={url('img/familia-optica.jpg')} alt="" loading="lazy" data-paralaje="6" />
+    </div>
+    <div class="wrap">
       <ol class="razones__lista">
         {x.razones.items.map((r, i) => (
           <li class="razon" data-r>
@@ -131,7 +134,6 @@ const tel = site.telefonos[0];
           <a class="btn btn--cristalino" href={site.citas} target="_blank" rel="noopener">{ui.pideCita} <Icono n="flecha" t={18} grosor={2} /></a>
           <a class="btn btn--cristal" href={tel.href}><Icono n="telefono" t={18} /> <span class="num">{tel.texto}</span></a>
         </div>
-      </div>
       <ol class="pasos">
         {t.cita.pasos.map((p, i) => (
           <li class="paso" data-r>
@@ -145,6 +147,8 @@ const tel = site.telefonos[0];
         <p class="eb">{ui.horarioCitas}</p>
         <dl>{ui.horario.map(([d, h]) => <div><dt>{d}</dt><dd>{h}</dd></div>)}</dl>
       </div>
+      </div>
+      <div class="cita__movil" data-r><MovilCitas /></div>
     </div>
   </section>
 
@@ -220,8 +224,8 @@ const tel = site.telefonos[0];
   .mp--f { font-weight: 600; }
   html.anim .mp { opacity: 0.14; }
   .manifiesto__lnk { margin-top: clamp(28px, 2.6vw, 40px); }
-  .manifiesto__img { margin-top: clamp(56px, 6vw, 104px); aspect-ratio: 21 / 9; border-radius: var(--r-l); overflow: hidden; background: var(--cristalino); }
-  .manifiesto__img img { width: 100%; height: 116%; margin-top: -8%; object-fit: cover; }
+  .manifiesto__img { margin-top: clamp(56px, 6vw, 104px); height: min(92vh, 56vw); min-height: 420px; overflow: hidden; background: var(--cristalino); }
+  .manifiesto__img img { width: 100%; height: 116%; margin-top: -8%; object-fit: cover; object-position: 62% 30%; }
   .razones__lista { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(24px, 3vw, 56px); margin-top: clamp(48px, 5vw, 80px); }
   .razon { display: flex; flex-direction: column; gap: 8px; }
   .razon__n { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; color: var(--tinta-2); margin-bottom: 6px; }
@@ -269,14 +273,15 @@ const tel = site.telefonos[0];
   /* Cita online */
   .cita { position: relative; overflow: hidden; }
   .cita :global(.cita__fondo) { position: absolute; right: -8vw; top: 50%; width: 62vw; height: auto; transform: translateY(-50%); color: rgba(199, 214, 229, 0.06); pointer-events: none; }
-  .cita__cont { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(48px, 6vw, 120px) clamp(40px, 6vw, 120px); }
+  .cita__cont { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(48px, 6vw, 120px); align-items: center; }
+  .cita__movil { justify-self: center; width: 100%; }
   .cita__cabeza { display: flex; flex-direction: column; gap: 32px; align-items: flex-start; }
   .cita__cabeza .eb, .cita__cabeza .h2 { margin-bottom: 0; }
-  .pasos { display: grid; gap: 0; border-top: 1px solid rgba(199, 214, 229, 0.2); }
-  .paso { display: grid; grid-template-columns: 70px minmax(0, 1fr); column-gap: 20px; padding: 28px 0; border-bottom: 1px solid rgba(199, 214, 229, 0.2); }
+  .pasos { display: grid; gap: 0; border-top: 1px solid rgba(199, 214, 229, 0.2); width: 100%; margin-top: 8px; }
+  .paso { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 16px; padding: 20px 0; border-bottom: 1px solid rgba(199, 214, 229, 0.2); }
   .paso__n { grid-row: span 2; font-size: 14px; font-weight: 600; color: var(--cristalino); padding-top: 8px; }
   .paso p { color: var(--sobre-oscuro-2); margin-top: 6px; }
-  .horario { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 20px 64px; align-items: baseline; padding: 28px 32px; border-radius: var(--r-l); background: rgba(199, 214, 229, 0.08); border: 1px solid rgba(199, 214, 229, 0.16); }
+  .horario { display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: baseline; padding: 22px 26px; width: 100%; border-radius: var(--r-l); background: rgba(199, 214, 229, 0.08); border: 1px solid rgba(199, 214, 229, 0.16); }
   .horario .eb { margin: 0; }
   .horario dl { margin: 0; display: flex; flex-wrap: wrap; gap: 16px 56px; }
   .horario dt { font-weight: 600; }
@@ -310,7 +315,7 @@ const tel = site.telefonos[0];
     .barbate__cont { grid-template-columns: 1fr; }
     .barbate__texto { position: static; }
     .cita__cont, .visita__cont { grid-template-columns: 1fr; }
-    .manifiesto__img { aspect-ratio: 4 / 3; }
+    .manifiesto__img { height: 70vh; }
     .horario { padding: 24px; }
   }
   @media (max-width: 560px) {

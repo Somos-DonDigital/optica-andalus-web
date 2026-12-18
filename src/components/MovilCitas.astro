@@ -1,0 +1,177 @@
+---
+/**
+ * Maqueta ilustrativa de la aplicación de citas (citas.opticaandalus.com) dentro de un móvil.
+ * Reproduce sus pantallas reales (textos, colores, foto de Almudena) y se anima sola en bucle:
+ * elige motivo → día → hora → confirma. Animación con GSAP en el script de abajo.
+ * No es interactiva: es una demostración (aria-hidden), con enlace real a la aplicación al lado.
+ */
+import { url } from '../lib/url';
+import { MARCA } from '../lib/marca';
+const { vb, d } = MARCA.apilado;
+const motivos = ['Primera revisión', 'Revisión periódica', 'Noto que veo peor', 'Adaptación de lentillas'];
+const semana = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
+// Un mes de ejemplo que empieza en lunes: 1-31, fines de semana sin citas
+const dias = Array.from({ length: 35 }, (_, i) => i + 1).map((n) => ({ n: n <= 31 ? n : 0, finde: n % 7 === 6 || n % 7 === 0 }));
+const horas = ['09:30', '10:00', '10:30', '11:00', '11:30', '12:00', '17:00', '17:30', '18:00'];
+---
+<div class="movil" aria-hidden="true" data-movil>
+  <div class="movil__marco">
+    <div class="movil__isla"></div>
+    <div class="movil__pantalla">
+      <header class="app__cab">
+        <svg class="app__logo" viewBox={vb}><path fill="currentColor" fill-rule="evenodd" d={d} /></svg>
+        <nav class="app__nav"><span class="app__pill app__pill--on">Pedir cita</span><span class="app__pill">Mi área</span></nav>
+      </header>
+      <div class="app__scroll" data-scroll>
+        <div class="app__tarjeta">
+          <div class="app__quien">
+            <img src={url('img/almudena.jpg')} alt="" width="56" height="56" />
+            <div><b>Le atenderá Almudena</b><span>Óptica Andalus</span></div>
+          </div>
+          <p class="app__h">Pida su cita en Óptica Andalus</p>
+          <p class="app__sub">¿Qué necesita?</p>
+          <div class="app__servicio app__servicio--on">
+            <div class="app__fila"><b>Revisión de la vista y graduación</b><span>30 min</span></div>
+            <p class="app__mini">Motivo de la visita</p>
+            {motivos.map((m, i) => (
+              <div class="app__radio" data-motivo={i}><span class="app__punto"></span>{m}</div>
+            ))}
+          </div>
+          <div class="app__servicio"><div class="app__fila"><b>Carnet de conducir</b><span>30 min</span></div></div>
+        </div>
+
+        <div class="app__tarjeta app__tarjeta--blanca">
+          <p class="app__sub">Elija día</p>
+          <div class="app__semana">{semana.map((s) => <span>{s}</span>)}</div>
+          <div class="app__dias">
+            {dias.map((x) => <span class:list={['app__dia', { 'app__dia--no': x.finde || !x.n }]} data-dia={x.n}>{x.n || ''}</span>)}
+          </div>
+          <p class="app__sub app__sub--horas">Elija hora</p>
+          <div class="app__horas">{horas.map((h) => <span class="app__hora" data-hora={h}>{h}</span>)}</div>
+          <span class="app__boton" data-confirmar>Confirmar cita</span>
+        </div>
+      </div>
+
+      <div class="app__ok" data-ok>
+        <span class="app__ok-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
+        <b>¡Cita confirmada!</b>
+        <span>Jueves 18 · 10:30</span>
+        <small>Le hemos enviado los detalles por correo.</small>
+      </div>
+      <span class="app__dedo" data-dedo></span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .movil { width: min(100%, 360px); margin-inline: auto; filter: drop-shadow(0 40px 60px rgba(0, 0, 0, 0.35)); }
+  .movil__marco { position: relative; aspect-ratio: 9 / 18.6; border-radius: 52px; background: #0a1f2b; padding: 11px; box-shadow: inset 0 0 0 1.5px rgba(199, 214, 229, 0.25); }
+  .movil__isla { position: absolute; top: 20px; left: 50%; width: 96px; height: 28px; margin-left: -48px; border-radius: 20px; background: #000; z-index: 7; }
+  .movil__pantalla { position: relative; height: 100%; border-radius: 42px; overflow: hidden; background: #eef3f8; color: var(--oceano); font-size: 13px; line-height: 1.35; }
+
+  .app__cab { position: absolute; inset: 0 0 auto; z-index: 3; display: flex; justify-content: space-between; align-items: center; padding: 54px 16px 12px; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--linea); }
+  .app__logo { height: 26px; width: auto; }
+  .app__nav { display: flex; gap: 4px; }
+  .app__pill { padding: 6px 10px; border-radius: 999px; font-weight: 600; font-size: 11.5px; color: var(--tinta-2); }
+  .app__pill--on { background: var(--niebla); color: var(--oceano); }
+
+  .app__scroll { padding: 108px 12px 40px; display: grid; gap: 10px; will-change: transform; }
+  .app__tarjeta { background: #f4f7fb; border: 1px solid var(--linea); border-radius: 22px; padding: 16px 14px; }
+  .app__tarjeta--blanca { background: #fff; }
+  .app__quien { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .app__quien img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; }
+  .app__quien b { display: block; font-weight: 600; }
+  .app__quien span { color: var(--tinta-2); }
+  .app__h { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 14px; }
+  .app__sub { font-weight: 600; margin-bottom: 8px; }
+  .app__sub--horas { margin-top: 14px; }
+  .app__servicio { background: #fff; border: 1px solid var(--linea); border-radius: 16px; padding: 12px; margin-bottom: 8px; }
+  .app__servicio--on { border: 2px solid var(--oceano); }
+  .app__fila { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .app__fila span { color: var(--tinta-2); font-size: 12px; white-space: nowrap; }
+  .app__mini { color: var(--tinta-2); font-size: 11.5px; margin: 8px 0 6px; }
+  .app__radio { display: flex; align-items: center; gap: 9px; border: 1px solid var(--linea); border-radius: 12px; padding: 8px 10px; margin-bottom: 5px; transition: border-color 0.3s, background 0.3s; }
+  .app__punto { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid #9bb0c2; position: relative; transition: border-color 0.3s; }
+  .app__punto::after { content: ''; position: absolute; inset: 2.5px; border-radius: 50%; background: var(--oceano); transform: scale(0); transition: transform 0.3s var(--ease); }
+  .app__radio.is-on { border-color: var(--oceano); background: var(--niebla); }
+  .app__radio.is-on .app__punto { border-color: var(--oceano); }
+  .app__radio.is-on .app__punto::after { transform: scale(1); }
+
+  .app__semana, .app__dias { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; gap: 3px; }
+  .app__semana span { font-size: 10.5px; color: var(--tinta-2); font-weight: 600; padding-bottom: 4px; }
+  .app__dia { aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; font-size: 12px; font-weight: 500; transition: background 0.3s, color 0.3s; }
+  .app__dia--no { color: #b7c5d2; }
+  .app__dia.is-on { background: var(--oceano); color: #fff; }
+  .app__horas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+  .app__hora { text-align: center; padding: 7px 0; border: 1px solid var(--linea); border-radius: 10px; font-weight: 500; font-size: 12px; transition: background 0.3s, color 0.3s, border-color 0.3s; }
+  .app__hora.is-on { background: var(--oceano); color: #fff; border-color: var(--oceano); }
+  .app__boton { display: block; margin-top: 14px; text-align: center; padding: 12px; border-radius: 999px; background: var(--oceano); color: #fff; font-weight: 600; transition: transform 0.2s; }
+  .app__boton.is-press { transform: scale(0.96); }
+
+  .app__ok { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; padding: 32px; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); opacity: 0; visibility: hidden; }
+  .app__ok-icono { width: 64px; height: 64px; border-radius: 50%; background: var(--oceano); color: #fff; display: grid; place-items: center; margin-bottom: 10px; }
+  .app__ok-icono svg { width: 30px; height: 30px; }
+  .app__ok b { font-size: 20px; letter-spacing: -0.02em; }
+  .app__ok span { font-weight: 600; color: var(--tinta-2); }
+  .app__ok small { color: var(--tinta-2); font-size: 12px; margin-top: 4px; }
+
+  .app__dedo { position: absolute; z-index: 6; left: 0; top: 0; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: rgba(18, 64, 87, 0.22); border: 2px solid rgba(255, 255, 255, 0.9); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2); opacity: 0; pointer-events: none; }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  document.querySelectorAll<HTMLElement>('[data-movil]').forEach((movil) => {
+    const pantalla = movil.querySelector<HTMLElement>('.movil__pantalla')!;
+    const scroll = movil.querySelector<HTMLElement>('[data-scroll]')!;
+    const dedo = movil.querySelector<HTMLElement>('[data-dedo]')!;
+    const ok = movil.querySelector<HTMLElement>('[data-ok]')!;
+    const motivo = movil.querySelector<HTMLElement>('[data-motivo="1"]')!;
+    const dia = movil.querySelector<HTMLElement>('[data-dia="18"]')!;
+    const hora = movil.querySelector<HTMLElement>('[data-hora="10:30"]')!;
+    const boton = movil.querySelector<HTMLElement>('[data-confirmar]')!;
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const reiniciar = () => {
+      [motivo, dia, hora].forEach((e) => e.classList.remove('is-on'));
+      gsap.set(scroll, { y: 0 });
+      gsap.set(ok, { autoAlpha: 0 });
+      gsap.set(dedo, { autoAlpha: 0 });
+    };
+    // Centro de un elemento dentro de la pantalla (en píxeles de la pantalla, sin escalar)
+    const sitio = (el: HTMLElement) => {
+      const p = pantalla.getBoundingClientRect(), r = el.getBoundingClientRect();
+      const esc = p.width / pantalla.offsetWidth || 1;
+      return { x: (r.left - p.left + r.width / 2) / esc, y: (r.top - p.top + r.height / 2) / esc };
+    };
+    const toque = (tl: gsap.core.Timeline, el: HTMLElement, alPulsar: () => void) => {
+      tl.add(() => { const s = sitio(el); gsap.to(dedo, { x: s.x, y: s.y, autoAlpha: 1, duration: 0.7, ease: 'power3.inOut' }); })
+        .to({}, { duration: 0.8 })
+        .to(dedo, { scale: 0.75, duration: 0.12 })
+        .add(alPulsar)
+        .to(dedo, { scale: 1, duration: 0.2 })
+        .to({}, { duration: 0.5 });
+    };
+
+    if (quieto) { motivo.classList.add('is-on'); return; }
+
+    const subir = () => -(scroll.scrollHeight - pantalla.offsetHeight + 20);
+    const tl = gsap.timeline({ repeat: -1, repeatDelay: 1, paused: true, onRepeat: reiniciar });
+    tl.add(reiniciar).to({}, { duration: 1.2 });
+    toque(tl, motivo, () => motivo.classList.add('is-on'));
+    tl.to(dedo, { autoAlpha: 0, duration: 0.3 })
+      .to(scroll, { y: () => Math.max(subir(), -470), duration: 1.4, ease: 'power3.inOut' });
+    toque(tl, dia, () => dia.classList.add('is-on'));
+    tl.to(scroll, { y: subir, duration: 0.9, ease: 'power3.inOut' }, '-=0.2');
+    toque(tl, hora, () => hora.classList.add('is-on'));
+    toque(tl, boton, () => { boton.classList.add('is-press'); setTimeout(() => boton.classList.remove('is-press'), 200); });
+    tl.to(dedo, { autoAlpha: 0, duration: 0.2 })
+      .to(ok, { autoAlpha: 1, duration: 0.5 })
+      .from(ok.children, { y: 16, opacity: 0, stagger: 0.08, duration: 0.6, ease: 'expo.out' }, '<')
+      .to({}, { duration: 2.6 });
+
+    ScrollTrigger.create({ trigger: movil, start: 'top 85%', end: 'bottom 10%', onToggle: (s) => (s.isActive ? tl.play() : tl.pause()) });
+  });
+</script>

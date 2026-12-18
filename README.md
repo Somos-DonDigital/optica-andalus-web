@@ -33,6 +33,12 @@ Producción: `SITE_URL=https://opticaandalus.com BASE_PATH=/ STAGING=false npm r
 - `sitemap-index.xml` con hreflang de los cuatro idiomas; `robots.txt` bloquea la versión de trabajo y se abre con `STAGING=false`.
 - Fuera de la web: ficha de Google Business Profile enlazada a opticaandalus.com y a citas.opticaandalus.com, y reseñas.
 
+## Imágenes
+- `familia-optica.jpg`: Gustavo Fring, Pexels (foto 5621833), licencia Pexels: uso comercial libre, sin atribución obligatoria.
+- `almudena.jpg`: retrato de Almudena del sistema de citas.
+- Bodegones de producto e instrumental: generados con Figma AI (provisionales hasta la grabación en la óptica).
+- La sección «Cita online» muestra una maqueta animada del sistema de citas real (`MovilCitas.astro`).
+
 ## Pendiente
 - Fotos y vídeos reales de la óptica y del equipo (se graban cuando estén rótulo, mostrador y stands). Ahora se usan los montajes de las aplicaciones.
 - Validar con Almudena los textos de los servicios y las traducciones.
