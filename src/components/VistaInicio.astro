@@ -38,7 +38,7 @@ const tel = site.telefonos[0];
       </div>
       <div class="hero__mirada"><Mirada /></div>
     </div>
-    <a class="hero__bajar" href="#intro-t" aria-label={t.bajar} data-a="aparece"><span></span></a>
+    <a class="hero__bajar solo-escritorio" href="#intro-t" data-a="aparece"><span></span>{t.bajar}</a>
   </section>
 
   <!-- PRESENTACIÓN -->
@@ -201,7 +201,7 @@ const tel = site.telefonos[0];
 
 <style>
   /* Hero: océano hondo y el símbolo que mira */
-  .hero { position: relative; min-height: min(1000px, 100svh); display: flex; flex-direction: column; justify-content: center; color: #fff; background: radial-gradient(110% 90% at 78% 42%, #dfe8f1 0%, var(--cristalino) 60%); color: var(--oceano); overflow: hidden; padding-top: calc(42px + 96px); }
+  .hero { position: relative; min-height: min(1000px, calc(100svh - 42px)); display: flex; flex-direction: column; justify-content: center; color: #fff; background: radial-gradient(110% 90% at 78% 42%, #dfe8f1 0%, var(--cristalino) 60%); color: var(--oceano); overflow: hidden; padding-top: calc(42px + 96px); }
   .hero__cont { position: relative; z-index: 2; flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 96px); align-items: center; padding-block: clamp(24px, 4vw, 64px); }
   .hero__h1 { margin-bottom: 20px; }
   .hero__lema { font-size: clamp(64px, 9.6vw, 180px); margin: 0; }
@@ -211,9 +211,11 @@ const tel = site.telefonos[0];
   .hero__lema em { color: var(--oceano); }
   .hero__linea { border-color: rgba(18, 64, 87, 0.3); }
   .hero__mirada { width: 100%; max-width: 760px; justify-self: end; }
-  .hero__bajar { position: absolute; left: 50%; bottom: clamp(20px, 3vw, 40px); z-index: 2; transform: translateX(-50%); width: 26px; height: 42px; border-radius: 999px; border: 1.5px solid rgba(18, 64, 87, 0.45); display: block; }
-  .hero__bajar span { position: absolute; left: 50%; top: 9px; width: 4px; height: 8px; margin-left: -2px; border-radius: 4px; background: var(--oceano); animation: bajar 1.8s cubic-bezier(0.6, 0, 0.4, 1) infinite; }
-  @keyframes bajar { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(12px); opacity: 0; } 100% { opacity: 0; } }
+  /* Indicador de scroll como en la web del Puerto: línea que cae y «Descubre» */
+  .hero__bajar { position: absolute; left: 50%; bottom: clamp(20px, 2.6vw, 36px); z-index: 2; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 12px; font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--oceano); opacity: 0.8; }
+  .hero__bajar span { width: 1px; height: 56px; background: linear-gradient(rgba(18, 64, 87, 0), var(--oceano)); position: relative; overflow: hidden; }
+  .hero__bajar span::after { content: ''; position: absolute; left: 0; top: -40%; width: 1px; height: 40%; background: var(--oceano); animation: bajar 2s ease-in-out infinite; }
+  @keyframes bajar { to { top: 100%; } }
 
   /* Por qué */
   .razones__h2 { max-width: 18ch; margin-bottom: clamp(40px, 4vw, 64px); }
