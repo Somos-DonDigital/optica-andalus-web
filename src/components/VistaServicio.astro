@@ -81,8 +81,9 @@ const otros = servicios.filter((o) => o.id !== id);
   .sv__que { display: grid; grid-template-columns: minmax(0, 0.4fr) minmax(0, 1fr); gap: 32px; }
   .sv__grande { font-size: clamp(26px, 2.7vw, 46px); line-height: 1.2; letter-spacing: -0.03em; font-weight: 500; }
   .sv__pasos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .sv__paso { background: #fff; border-radius: var(--r-l); padding: clamp(28px, 3vw, 44px); display: flex; flex-direction: column; gap: 14px; }
-  .sv__n { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: #fff; font-weight: 600; font-size: 15px; margin-bottom: clamp(40px, 5vw, 72px); }
+  .sv__pasos { gap: 0 clamp(24px, 3vw, 56px); }
+  .sv__paso { border-top: 1px solid var(--oceano); padding-top: 22px; display: flex; flex-direction: column; gap: 12px; }
+  .sv__n { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: var(--tinta-2); margin-bottom: clamp(20px, 2.4vw, 40px); }
   .sv__paso p { color: var(--tinta-2); }
   .sv__cuando { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 80px; align-items: end; }
   .sv__otros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
@@ -94,6 +95,6 @@ const otros = servicios.filter((o) => o.id !== id);
   .sv__otro-f { position: absolute; right: 24px; top: 24px; transition: transform 0.5s var(--ease); }
   .sv__otro:hover .sv__otro-f { transform: rotate(-45deg); }
   @media (max-width: 1100px) { .sv__otros { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 900px) { .sv__que, .sv__cuando, .sv__pasos { grid-template-columns: 1fr; } .sv__paso { min-height: 0; } .sv__n { margin-bottom: 12px; } }
+  @media (max-width: 900px) { .sv__que, .sv__cuando, .sv__pasos { grid-template-columns: 1fr; } .sv__paso { min-height: 0; } .sv__paso { padding-bottom: 24px; } }
   @media (max-width: 560px) { .sv__otros { grid-template-columns: 1fr; } .sv__otro { min-height: 0; } .sv__otro-n { margin-bottom: 20px; } }
 </style>

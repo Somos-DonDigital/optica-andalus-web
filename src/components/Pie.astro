@@ -2,6 +2,7 @@
 /** Pie: contacto, servicios, horario de citas, datos sanitarios e idioma. */
 import Marca from './Marca.astro';
 import { site } from '../data/site';
+import { EXTRA } from '../data/textos-extra';
 import { servicios } from '../data/servicios';
 import { CODIGOS, IDIOMAS, UI, alternativas, enlace, type Idioma, type Pagina } from '../data/i18n';
 interface Props { idioma: Idioma; pagina: Pagina }
@@ -9,11 +10,12 @@ const { idioma, pagina } = Astro.props;
 const ui = UI[idioma];
 const alt = alternativas(pagina);
 const s = site.sanitario;
+const lema = EXTRA[idioma].lema;
 ---
 <footer class="pie sobre-oscuro">
   <div class="wrap">
-    <div class="pie__marca">
-      <Marca v="horizontal" class="pie__logo" titulo={site.nombre} />
+    <div class="pie__cabeza">
+      <p class="pie__lema">{lema[0]} <em>{lema[1]}</em></p>
       <a class="btn btn--cristalino" href={site.citas} target="_blank" rel="noopener">{ui.pideCita}</a>
     </div>
     <div class="pie__cols">
@@ -46,6 +48,9 @@ const s = site.sanitario;
         </dl>
       </div>
     </div>
+    <a class="pie__gigante" href={enlace('inicio', idioma)} aria-label={site.nombre}>
+      <Marca v="horizontal" class="pie__logo" />
+    </a>
     <div class="pie__legal">
       <p>{ui.sanitario(s.nica, s.clasificacion, s.fecha)} · {ui.titular}: {site.titular}</p>
       <div class="pie__der">
@@ -65,8 +70,11 @@ const s = site.sanitario;
 
 <style>
   .pie { background: var(--oceano-hondo); color: var(--cristalino); padding-block: clamp(64px, 8vw, 120px) 32px; position: relative; z-index: 0; }
-  .pie__marca { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; padding-bottom: clamp(48px, 6vw, 88px); border-bottom: 1px solid rgba(199, 214, 229, 0.16); color: #fff; }
-  .pie :global(.pie__logo) { width: min(100%, 720px); height: auto; }
+  .pie__cabeza { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; padding-bottom: clamp(40px, 5vw, 64px); border-bottom: 1px solid rgba(199, 214, 229, 0.16); }
+  .pie__lema { font-size: clamp(30px, 3.2vw, 52px); font-weight: 600; letter-spacing: -0.035em; color: #fff; line-height: 1; }
+  .pie__lema em { font-style: normal; font-weight: 200; color: var(--cristalino); }
+  .pie__gigante { display: block; color: #fff; padding-block: clamp(24px, 4vw, 64px) clamp(28px, 3vw, 48px); }
+  .pie :global(.pie__logo) { width: 100%; height: auto; display: block; }
   .pie__cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; padding-block: clamp(40px, 5vw, 72px); font-size: 16px; }
   .pie__cols ul { display: grid; gap: 10px; }
   .pie__cols a:hover { color: #fff; }

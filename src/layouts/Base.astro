@@ -15,7 +15,7 @@ import { servicios } from '../data/servicios';
 import { url } from '../lib/url';
 
 interface Props { titulo?: string; tituloCompleto?: string; descripcion: string; idioma: Idioma; pagina: Pagina; clara?: boolean; imagen?: string; faq?: { q: string; a: string }[] }
-const { titulo, tituloCompleto, descripcion, idioma, pagina, clara = false, imagen = 'img/fachada.jpg', faq } = Astro.props;
+const { titulo, tituloCompleto, descripcion, idioma, pagina, clara = false, imagen = 'img/caja-pruebas.jpg', faq } = Astro.props;
 const alt = alternativas(pagina);
 const completo = tituloCompleto ?? (titulo ? `${titulo} · ${site.nombre}` : `${site.nombre} · Barbate`);
 const inicioUrl = new URL(alt.es, Astro.site).href;
@@ -26,7 +26,7 @@ const negocio = {
   '@id': inicioUrl + '#optica',
   name: site.nombre,
   url: inicioUrl,
-  image: new URL(url('img/fachada.jpg'), Astro.site).href,
+  image: new URL(url('img/caja-pruebas.jpg'), Astro.site).href,
   logo: new URL(url('favicon.svg'), Astro.site).href,
   telephone: '+34' + site.telefonos[0].texto.replace(/\s/g, ''),
   email: site.email,

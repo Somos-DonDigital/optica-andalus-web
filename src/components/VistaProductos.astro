@@ -28,10 +28,6 @@ const claros = ['cristalino', 'arena', 'aguamarina'];
             <span class="num pr__n">0{i + 1}</span>
             <h2 class="h2">{p.textos[idioma].t}</h2>
             <p class="lead">{p.textos[idioma].p}</p>
-            <div class="acciones">
-              <a class="btn btn--oceano" href={enlace('contacto', idioma)}>{ui.contacto} <Icono n="flecha" t={18} grosor={2} /></a>
-              <a class="btn btn--linea" href={tel.href}><Icono n="telefono" t={18} /> <span class="num">{tel.texto}</span></a>
-            </div>
           </div>
         </article>
       ))}
