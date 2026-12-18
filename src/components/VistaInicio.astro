@@ -62,7 +62,7 @@ const tel = site.telefonos[0];
       <ol class="razones__lista">
         {x.razones.items.map((r, i) => (
           <li class="razon" data-r>
-            <span class="razon__n num">0{i + 1}</span>
+            <span class="razon__n num">0{i + 1}.</span>
             <h3 class="razon__t">{r.t}</h3>
             <p>{r.p}</p>
           </li>
@@ -87,7 +87,7 @@ const tel = site.telefonos[0];
           return (
             <li data-r>
               <a class="lista__fila" href={enlace(`servicio:${s.id}`, idioma)} style={`--c: var(--${s.color})`}>
-                <span class="lista__n num">0{i + 1}</span>
+                <span class="lista__n num">0{i + 1}.</span>
                 <span class="lista__nombre">{x.nombre}</span>
                 <span class="lista__corto">{x.corto}</span>
                 <span class="lista__flecha" aria-hidden="true"><Icono n="flecha" t={22} /></span>
@@ -124,10 +124,11 @@ const tel = site.telefonos[0];
   </section>
 
   <!-- CITA ONLINE: escaparate de la aplicación de citas (composición centrada, móvil protagonista) -->
-  <section class="sec cita" aria-labelledby="cita-t">
+  <section class="sec cita esquinas" aria-labelledby="cita-t">
+    <span class="esquinas__e esquinas__e--ti">óptica</span><span class="esquinas__e esquinas__e--td">andalus</span>
     <div class="wrap cita__cabeza">
       <p class="eb" data-r>{t.cita.eb}</p>
-      <h2 id="cita-t" class="h2 cita__h2" data-r>{t.cita.h2[0]} <em>{t.cita.h2[1]}</em></h2>
+      <h2 id="cita-t" class="h2 cartel cita__h2" data-r>{t.cita.h2[0]}<br />{t.cita.h2[1]}</h2>
       <p class="lead cita__lead" data-r>{x.razones.items[1].p}</p>
       <div class="acciones cita__acc" data-r>
         <a class="btn btn--oceano" href={site.citas} target="_blank" rel="noopener">{ui.pideCita} <Icono n="flecha" t={18} grosor={2} /></a>
@@ -224,7 +225,7 @@ const tel = site.telefonos[0];
   .hero__linea { border-color: rgba(18, 64, 87, 0.3); }
   .hero__mirada { width: 100%; max-width: 760px; justify-self: end; }
   /* Indicador de scroll como en la web del Puerto: línea que cae y «Descubre» */
-  .hero__bajar { position: absolute; left: 50%; bottom: clamp(20px, 2.6vw, 36px); z-index: 2; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 12px; font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--oceano); opacity: 0.8; }
+  .hero__bajar { position: absolute; left: 50%; bottom: clamp(20px, 2.6vw, 36px); z-index: 2; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 12px; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--oceano); opacity: 0.8; }
   .hero__bajar span { width: 1px; height: 56px; background: linear-gradient(rgba(18, 64, 87, 0), var(--oceano)); position: relative; overflow: hidden; }
   .hero__bajar span::after { content: ''; position: absolute; left: 0; top: -40%; width: 1px; height: 40%; background: var(--oceano); animation: bajar 2s ease-in-out infinite; }
   @keyframes bajar { to { top: 100%; } }
@@ -285,8 +286,7 @@ const tel = site.telefonos[0];
   /* Cita online */
   .cita { position: relative; overflow: hidden; padding-bottom: 0; background: radial-gradient(90% 70% at 50% 85%, #dfe8f1 0%, var(--cristalino) 70%); }
   .cita__cabeza { display: flex; flex-direction: column; align-items: center; text-align: center; }
-  .cita__h2 { font-size: clamp(40px, 5.6vw, 96px); }
-  .cita__h2 em { color: var(--oceano); }
+  .cita__h2 { font-size: clamp(36px, 5.6vw, 96px); color: var(--oceano); }
   .cita__lead { margin-top: 20px; color: var(--oceano); }
   .cita__acc { justify-content: center; margin-top: 32px; }
   .cita__tel { border-color: rgba(18, 64, 87, 0.3); }

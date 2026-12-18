@@ -38,7 +38,7 @@ const otros = servicios.filter((o) => o.id !== id);
       <ol class="sv__pasos">
         {x.pasos.map((p, n) => (
           <li class="sv__paso" data-r style={`--c: var(--${s.color})`}>
-            <span class="sv__n num">0{n + 1}</span>
+            <span class="sv__n num">0{n + 1}.</span>
             <h2 class="h3">{p.t}</h2>
             <p>{p.p}</p>
           </li>
@@ -62,7 +62,7 @@ const otros = servicios.filter((o) => o.id !== id);
           const n = servicios.indexOf(o) + 1;
           return (
             <a class="sv__otro" href={enlace(`servicio:${o.id}`, idioma)} data-r style={`--c: var(--${o.color})`}>
-              <span class="num sv__otro-n">0{n}</span>
+              <span class="num sv__otro-n">0{n}.</span>
               <span class="h3">{o.textos[idioma].nombre}</span>
               <span class="sv__otro-c">{o.textos[idioma].corto}</span>
               <span class="sv__otro-f"><Icono n="flecha" /></span>

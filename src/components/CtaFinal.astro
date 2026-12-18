@@ -1,5 +1,9 @@
 ---
-/** Cierre de página: siempre con forma de contactar (cita online + teléfono). */
+/**
+ * Cierre de página: el A4 del mostrador llevado a la web.
+ * Esquinas «óptica · andalus», titular en mayúsculas, símbolo, dos pasos numerados
+ * (cita online y teléfono) y «¡Nos vemos pronto!».
+ */
 import Icono from './Icono.astro';
 import Marca from './Marca.astro';
 import { site } from '../data/site';
@@ -8,24 +12,48 @@ import { UI, type Idioma } from '../data/i18n';
 interface Props { idioma: Idioma }
 const { idioma } = Astro.props;
 const ui = UI[idioma];
-const [a, b] = TEXTOS[idioma].cta.t;
+const t = TEXTOS[idioma];
+const [a, b] = t.cta.t;
 const tel = site.telefonos[0];
+const nosVemos = t.inicio.cinta[3];
 ---
-<section class="cta sec sec--cristalino">
+<section class="cta sec sec--cristalino esquinas">
+  <span class="esquinas__e esquinas__e--ti">óptica</span><span class="esquinas__e esquinas__e--td">andalus</span>
+  <span class="esquinas__e esquinas__e--bi">óptica</span><span class="esquinas__e esquinas__e--bd">andalus</span>
   <div class="wrap cta__cont">
+    <h2 class="h2 cartel cta__t" data-r>{a} {b}</h2>
     <Marca v="iso" class="cta__iso" dibuja />
-    <h2 class="h2" data-r>{a} <em>{b}</em></h2>
-    <div class="acciones cta__acc" data-r>
-      <a class="btn btn--oceano" href={site.citas} target="_blank" rel="noopener">{ui.pideCita} <Icono n="flecha" t={18} grosor={2} /></a>
-      <span class="cta__tel">{ui.llamanos} <a class="lnk num" href={tel.href}>{tel.texto}</a></span>
-    </div>
+    <ol class="cta__pasos">
+      <li data-r>
+        <span class="cta__n num">01.</span>
+        <a class="cta__enlace" href={site.citas} target="_blank" rel="noopener">{t.inicio.widgetCita.t}.</a>
+        <span class="cta__flecha" aria-hidden="true">↓</span>
+        <a class="btn btn--oceano" href={site.citas} target="_blank" rel="noopener">{ui.pideCita} <Icono n="flecha" t={18} grosor={2} /></a>
+        <small>{t.inicio.widgetCita.p}</small>
+      </li>
+      <li data-r>
+        <span class="cta__n num">02.</span>
+        <a class="cta__enlace" href={tel.href}>{t.inicio.widgetTel}.</a>
+        <span class="cta__flecha" aria-hidden="true">↓</span>
+        <a class="btn btn--linea cta__tel" href={tel.href}><Icono n="telefono" t={18} /> <span class="num">{tel.texto}</span></a>
+        <small class="num">{site.telefonos.map((x) => x.texto).join(' · ')}</small>
+      </li>
+    </ol>
+    <p class="cta__fin" data-r>{nosVemos}</p>
   </div>
 </section>
 <style>
-  .cta__cont { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 28px; }
+  .cta { padding-block: clamp(96px, 10vw, 160px); }
+  .cta__cont { display: flex; flex-direction: column; align-items: center; text-align: center; gap: clamp(28px, 3vw, 44px); }
+  .cta__t { font-size: clamp(36px, 5.4vw, 92px); max-width: 14ch; color: var(--oceano); }
   .cta :global(.cta__iso) { width: clamp(120px, 12vw, 190px); height: auto; color: var(--oceano); }
-  .cta .h2 em { color: var(--oceano); }
-  .cta__acc { justify-content: center; gap: 20px 24px; }
-  .cta__tel { color: var(--tinta-2); font-weight: 500; }
-  .cta__tel .lnk { color: var(--oceano); margin-left: 4px; }
+  .cta__pasos { display: grid; grid-template-columns: repeat(2, minmax(0, 300px)); gap: clamp(32px, 6vw, 96px); }
+  .cta__pasos li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .cta__n { position: absolute; left: 0; top: 2px; font-size: 13px; color: var(--oceano); }
+  .cta__enlace { font-size: 19px; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; padding-inline: 32px; }
+  .cta__flecha { font-size: 18px; line-height: 1; }
+  .cta__tel { border-color: rgba(18, 64, 87, 0.3); }
+  .cta small { font-size: 13px; color: #3d5868; }
+  .cta__fin { font-size: clamp(28px, 3.2vw, 48px); font-weight: 300; letter-spacing: -0.02em; color: var(--oceano); }
+  @media (max-width: 700px) { .cta__pasos { grid-template-columns: 1fr; } .esquinas__e--bi, .esquinas__e--bd { display: none; } }
 </style>

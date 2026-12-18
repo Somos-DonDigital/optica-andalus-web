@@ -87,7 +87,7 @@ const tel = site.telefonos[0];
         <p class="eb">{ui.servicios}</p>
         {servicios.map((s, i) => (
           <a href={enlace(`servicio:${s.id}`, idioma)} style={`--i:${i + 3}`} aria-current={pagina === `servicio:${s.id}` ? 'page' : undefined}>
-            <span class="num">0{i + 1}</span>{s.textos[idioma].nombre}
+            <span class="num">0{i + 1}.</span>{s.textos[idioma].nombre}
           </a>
         ))}
       </nav>
