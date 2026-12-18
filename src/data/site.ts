@@ -14,8 +14,6 @@ export const site = {
   email: 'andalusoptica@hotmail.com',
   /** Sistema de citas propio (DonDigital). */
   citas: 'https://citas.opticaandalus.com',
-  /** Coordenadas aproximadas de Barbate para la barra superior. */
-  coordenadas: { es: '36°11′ N · 5°55′ O', otro: '36°11′ N · 5°55′ W' },
   rutas: {
     google: 'https://www.google.com/maps/search/?api=1&query=%C3%93ptica+Andalus,+C%2F+P%C3%ADo+XII+13,+11160+Barbate,+C%C3%A1diz',
     apple: 'https://maps.apple.com/?q=%C3%93ptica+Andalus&address=C%2F+P%C3%ADo+XII+13,+11160+Barbate,+C%C3%A1diz',
