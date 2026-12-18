@@ -12,7 +12,10 @@ const motivos = ['Primera revisión', 'Revisión periódica', 'Noto que veo peor
 const semana = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
 // Un mes de ejemplo que empieza en lunes: 1-31, fines de semana sin citas
 const dias = Array.from({ length: 35 }, (_, i) => i + 1).map((n) => ({ n: n <= 31 ? n : 0, finde: n % 7 === 6 || n % 7 === 0 }));
-const horas = ['09:30', '10:00', '10:30', '11:00', '11:30', '12:00', '17:00', '17:30', '18:00'];
+// Las franjas reales de la app (lunes a jueves): 11:00–13:00 y 18:00–19:30
+const horas = ['11:00', '11:30', '12:00', '12:30', '18:00', '18:30', '19:00'];
+// Datos de ejemplo, ficticios, que se «escriben» en el paso 3
+const campos = [['Nombre', 'Carmen'], ['Apellidos', 'Ruiz Pérez'], ['Teléfono', '600 123 456'], ['Correo electrónico', 'carmen@ejemplo.es']];
 ---
 <div class="movil" aria-hidden="true" data-movil>
   <div class="movil__marco">
@@ -50,6 +53,17 @@ const horas = ['09:30', '10:00', '10:30', '11:00', '11:30', '12:00', '17:00', '1
           </div>
           <p class="app__sub app__sub--horas">Elija hora</p>
           <div class="app__horas">{horas.map((h) => <span class="app__hora" data-hora={h}>{h}</span>)}</div>
+        </div>
+
+        <!-- Paso 3: sus datos (como en la app real) -->
+        <div class="app__tarjeta app__tarjeta--blanca" data-datos>
+          <div class="app__fila"><p class="app__sub">Sus datos</p><span class="app__cambiar">Cambiar día u hora</span></div>
+          <p class="app__elegido">Jueves 18 · 11:30 h · 30 min</p>
+          {campos.map(([l, v]) => (
+            <div class="app__campo" data-campo><span>{l}</span><i data-escribe={v}></i></div>
+          ))}
+          <div class="app__check" data-check><span class="app__caja"></span>He leído y acepto la política de privacidad.</div>
+          <p class="app__nota">Le enviamos la confirmación por correo, con un enlace para anularla si lo necesita.</p>
           <span class="app__boton" data-confirmar>Confirmar cita</span>
         </div>
       </div>
@@ -59,7 +73,8 @@ const horas = ['09:30', '10:00', '10:30', '11:00', '11:30', '12:00', '17:00', '1
         <b>¡Cita confirmada!</b>
         <dl class="app__resumen">
           <div><dt>Servicio</dt><dd>Revisión de la vista<br />Revisión periódica</dd></div>
-          <div><dt>Fecha</dt><dd>Jueves 18 · 10:30</dd></div>
+          <div><dt>Fecha</dt><dd>Jueves 18 · 11:30</dd></div>
+          <div><dt>A nombre de</dt><dd>Carmen Ruiz Pérez</dd></div>
           <div><dt>Le atenderá</dt><dd>Almudena Mesa</dd></div>
         </dl>
         <small>Le hemos enviado los detalles por correo.</small>
@@ -118,6 +133,19 @@ const horas = ['09:30', '10:00', '10:30', '11:00', '11:30', '12:00', '17:00', '1
   .app__horas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
   .app__hora { text-align: center; padding: 7px 0; border: 1px solid var(--linea); border-radius: 10px; font-weight: 500; font-size: 12px; transition: background 0.3s, color 0.3s, border-color 0.3s; }
   .app__hora.is-on { background: var(--oceano); color: #fff; border-color: var(--oceano); }
+  .app__cambiar { font-size: 11px; color: var(--tinta-2); text-decoration: underline; }
+  .app__elegido { font-size: 12px; color: var(--tinta-2); margin: -4px 0 10px; }
+  .app__campo { border: 1px solid var(--linea); border-radius: 12px; padding: 6px 10px 7px; margin-bottom: 6px; background: #fff; transition: border-color 0.25s, box-shadow 0.25s; }
+  .app__campo span { display: block; font-size: 10.5px; color: var(--tinta-2); }
+  .app__campo i { display: block; min-height: 17px; font-style: normal; font-size: 13px; color: var(--oceano); }
+  .app__campo.is-foco { border-color: var(--oceano); box-shadow: 0 0 0 3px rgba(18, 64, 87, 0.12); }
+  .app__campo.is-foco i::after { content: ''; display: inline-block; width: 1.5px; height: 14px; margin-left: 1px; vertical-align: -2px; background: var(--oceano); animation: app-cursor 0.9s steps(1) infinite; }
+  @keyframes app-cursor { 50% { opacity: 0; } }
+  .app__check { display: flex; align-items: center; gap: 8px; font-size: 11.5px; margin-top: 10px; }
+  .app__caja { flex: none; width: 16px; height: 16px; border-radius: 4px; border: 1.5px solid #9bb0c2; display: grid; place-items: center; transition: background 0.25s, border-color 0.25s; }
+  .app__check.is-on .app__caja { background: var(--oceano); border-color: var(--oceano); }
+  .app__check.is-on .app__caja::after { content: ''; width: 7px; height: 4px; border: solid #fff; border-width: 0 0 2px 2px; transform: translateY(-1px) rotate(-45deg); }
+  .app__nota { font-size: 10.5px; color: var(--tinta-2); margin-top: 10px; line-height: 1.35; }
   .app__boton { display: block; margin-top: 14px; text-align: center; padding: 12px; border-radius: 999px; background: var(--oceano); color: #fff; font-weight: 600; transition: transform 0.2s; }
   .app__boton.is-press { transform: scale(0.96); }
 
@@ -147,13 +175,17 @@ const horas = ['09:30', '10:00', '10:30', '11:00', '11:30', '12:00', '17:00', '1
     const ok = movil.querySelector<HTMLElement>('[data-ok]')!;
     const motivo = movil.querySelector<HTMLElement>('[data-motivo="1"]')!;
     const dia = movil.querySelector<HTMLElement>('[data-dia="18"]')!;
-    const hora = movil.querySelector<HTMLElement>('[data-hora="10:30"]')!;
+    const hora = movil.querySelector<HTMLElement>('[data-hora="11:30"]')!;
+    const datos = movil.querySelector<HTMLElement>('[data-datos]')!;
+    const camposEl = [...movil.querySelectorAll<HTMLElement>('[data-campo]')];
+    const check = movil.querySelector<HTMLElement>('[data-check]')!;
     const boton = movil.querySelector<HTMLElement>('[data-confirmar]')!;
     const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const reiniciar = () => {
       movil.dispatchEvent(new CustomEvent('paso-cita', { detail: 0, bubbles: true }));
-      [motivo, dia, hora].forEach((e) => e.classList.remove('is-on'));
+      [motivo, dia, hora, check].forEach((e) => e.classList.remove('is-on'));
+      camposEl.forEach((c) => { c.classList.remove('is-foco'); c.querySelector('i')!.textContent = ''; });
       gsap.set(scroll, { y: 0 });
       gsap.set(ok, { autoAlpha: 0 });
       gsap.set(dedo, { autoAlpha: 0 });
@@ -177,7 +209,7 @@ const horas = ['09:30', '10:00', '10:30', '11:00', '11:30', '12:00', '17:00', '1
 
     const paso = (n: number) => () => movil.dispatchEvent(new CustomEvent('paso-cita', { detail: n, bubbles: true }));
 
-    if (quieto) { [motivo, dia, hora].forEach((e) => e.classList.add('is-on')); return; }
+    if (quieto) { [motivo, dia, hora, check].forEach((e) => e.classList.add('is-on')); camposEl.forEach((c) => (c.querySelector('i')!.textContent = c.querySelector('i')!.dataset.escribe!)); return; }
 
     const subir = () => -(scroll.scrollHeight - pantalla.offsetHeight + 20);
     const tl = gsap.timeline({ repeat: -1, paused: true });
@@ -185,8 +217,20 @@ const horas = ['09:30', '10:00', '10:30', '11:00', '11:30', '12:00', '17:00', '1
     toque(tl, motivo, () => motivo.classList.add('is-on'), 1.6);
     tl.add(paso(1)).to(scroll, { y: () => Math.max(subir(), -470), duration: 1.4, ease: 'power3.inOut' });
     toque(tl, dia, () => dia.classList.add('is-on'), 1.4);
-    tl.to(scroll, { y: subir, duration: 1, ease: 'power3.inOut' });
-    toque(tl, hora, () => hora.classList.add('is-on'), 1.6);
+    tl.to(scroll, { y: () => Math.max(subir(), -(datos.offsetTop - 330)), duration: 1, ease: 'power3.inOut' });
+    toque(tl, hora, () => hora.classList.add('is-on'), 1.2);
+    // Paso 3: sus datos. Sube hasta el formulario y se rellena campo a campo
+    tl.to(scroll, { y: () => Math.max(subir(), -(datos.offsetTop - 100)), duration: 1.2, ease: 'power3.inOut' });
+    toque(tl, camposEl[0], () => {}, 0.1);
+    camposEl.forEach((c, i) => {
+      const caja = c.querySelector('i')!, texto = caja.dataset.escribe!, o = { n: 0 };
+      tl.add(() => { camposEl.forEach((x) => x.classList.remove('is-foco')); c.classList.add('is-foco'); o.n = 0; })
+        .to(o, { n: texto.length, duration: texto.length * 0.07, ease: 'none', onUpdate: () => (caja.textContent = texto.slice(0, Math.round(o.n))) })
+        .to({}, { duration: i === camposEl.length - 1 ? 0.5 : 0.35 });
+    });
+    tl.add(() => camposEl.forEach((x) => x.classList.remove('is-foco')));
+    toque(tl, check, () => check.classList.add('is-on'), 0.8);
+    tl.to(scroll, { y: subir, duration: 0.8, ease: 'power3.inOut' });
     toque(tl, boton, () => { boton.classList.add('is-press'); setTimeout(() => boton.classList.remove('is-press'), 220); }, 0.3);
     // Confirmación: se queda el tiempo suficiente para leerla
     tl.add(paso(2))
@@ -194,7 +238,7 @@ const horas = ['09:30', '10:00', '10:30', '11:00', '11:30', '12:00', '17:00', '1
       .fromTo(ok.children, { y: 16, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.1, duration: 0.6, ease: 'expo.out' }, '<')
       .to({}, { duration: 6 })
       // Por debajo de la confirmación se deja todo como al principio y luego se desvanece con calma
-      .add(() => { [motivo, dia, hora].forEach((e) => e.classList.remove('is-on')); gsap.set(scroll, { y: 0 }); })
+      .add(reiniciar)
       .to(ok, { autoAlpha: 0, duration: 0.9, ease: 'power2.inOut' })
       .to({}, { duration: 1 });
 
