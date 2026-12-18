@@ -135,7 +135,7 @@ const tel = site.telefonos[0];
         <a class="btn btn--oceano" href={site.citas} target="_blank" rel="noopener">{ui.pideCita} <Icono n="flecha" t={18} grosor={2} /></a>
         <a class="btn btn--linea cita__tel" href={tel.href}><Icono n="telefono" t={18} /> <span class="num">{tel.texto}</span></a>
       </div>
-      <p class="cita__horario" data-r><span>{ui.horarioCitas}:</span> {ui.horario.slice(0, 2).map(([d, h]) => <span class="cita__franja">{d}, {h.toLowerCase()}</span>)}</p>
+      <p class="cita__horario" data-r><span>{ui.horarioCitas}:</span> {ui.horario.slice(0, 2).map(([d, h]) => <span class="cita__franja">{d}, {h}</span>)}</p>
     </div>
     <div class="cita__escena" data-cita-escena>
       <div class="cita__movil" data-cita-movil><MovilCitas /></div>
