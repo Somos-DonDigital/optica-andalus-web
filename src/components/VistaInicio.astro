@@ -32,17 +32,17 @@ const detalles = [
   { img: 'img/estuche-clic.jpg' },
 ];
 ---
-<Base tituloCompleto={x.tituloInicio} descripcion={TEXTOS[idioma].meta.inicio} idioma={idioma} pagina="inicio" faq={x.faq}>
+<Base tituloCompleto={x.tituloInicio} descripcion={TEXTOS[idioma].meta.inicio} idioma={idioma} pagina="inicio" faq={x.faq} clara>
   <!-- HERO: el símbolo «ó–a» mira al visitante -->
-  <section class="hero sobre-oscuro">
+  <section class="hero">
     <div class="wrap hero__cont">
       <div class="hero__texto">
         <h1 class="eb hero__h1" data-a="aparece">{x.h1}</h1>
         <p class="h1 hero__lema" aria-hidden="false"><span class="ln"><span data-a="linea">{x.lema[0]}</span></span><span class="ln"><span data-a="linea"><em>{x.lema[1]}</em></span></span></p>
         <p class="hero__p" data-a="aparece">{t.p}</p>
         <div class="acciones" data-a="aparece">
-          <a class="btn btn--cristalino" href={site.citas} target="_blank" rel="noopener">{ui.pideCita} <Icono n="flecha" t={18} grosor={2} /></a>
-          <a class="btn btn--cristal" href="#servicios">{t.verServicios}</a>
+          <a class="btn btn--oceano" href={site.citas} target="_blank" rel="noopener">{ui.pideCita} <Icono n="flecha" t={18} grosor={2} /></a>
+          <a class="btn btn--linea hero__linea" href="#servicios">{t.verServicios}</a>
         </div>
       </div>
       <div class="hero__mirada"><Mirada /></div>
@@ -255,24 +255,27 @@ const detalles = [
 
 <style>
   /* Hero: océano hondo y el símbolo que mira */
-  .hero { position: relative; min-height: min(980px, 100svh); display: flex; flex-direction: column; justify-content: space-between; color: #fff; background: radial-gradient(120% 90% at 78% 40%, #164a64 0%, var(--oceano-hondo) 62%); overflow: hidden; padding-top: calc(42px + 96px); }
+  .hero { position: relative; min-height: min(980px, 100svh); display: flex; flex-direction: column; justify-content: space-between; color: #fff; background: radial-gradient(110% 90% at 78% 42%, #dfe8f1 0%, var(--cristalino) 60%); color: var(--oceano); overflow: hidden; padding-top: calc(42px + 96px); }
   .hero__cont { position: relative; z-index: 2; flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 96px); align-items: center; padding-block: clamp(24px, 4vw, 64px); }
   .hero__h1 { margin-bottom: 20px; }
   .hero__lema { font-size: clamp(64px, 9.6vw, 180px); margin: 0; }
   .hero__lema em { font-weight: 200; }
-  .hero__p { margin: 32px 0; font-size: clamp(18px, 1.35vw, 21px); line-height: 1.55; max-width: 44ch; color: rgba(255, 255, 255, 0.88); }
+  .hero__p { margin: 32px 0; font-size: clamp(18px, 1.35vw, 21px); line-height: 1.55; max-width: 44ch; color: var(--oceano); opacity: 0.85; }
+  .hero .eb { color: var(--oceano); opacity: 0.75; }
+  .hero__lema em { color: var(--oceano); }
+  .hero__linea { border-color: rgba(18, 64, 87, 0.3); }
   .hero__mirada { width: 100%; max-width: 760px; justify-self: end; }
   .hero__pie { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding-bottom: clamp(28px, 3vw, 48px); }
   .hero__bajar { display: flex; flex-direction: column; align-items: center; gap: 12px; font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.8; }
-  .hero__bajar span { width: 1px; height: 56px; background: linear-gradient(rgba(255, 255, 255, 0), #fff); position: relative; overflow: hidden; }
-  .hero__bajar span::after { content: ''; position: absolute; left: 0; top: -40%; width: 1px; height: 40%; background: #fff; animation: bajar 2s ease-in-out infinite; }
+  .hero__bajar span { width: 1px; height: 56px; background: linear-gradient(rgba(18, 64, 87, 0), var(--oceano)); position: relative; overflow: hidden; }
+  .hero__bajar span::after { content: ''; position: absolute; left: 0; top: -40%; width: 1px; height: 40%; background: var(--oceano); animation: bajar 2s ease-in-out infinite; }
   @keyframes bajar { to { top: 100%; } }
   .hero__widgets { display: grid; grid-template-columns: repeat(3, minmax(0, 340px)); gap: 12px; }
-  .hero__w { display: flex; gap: 14px; align-items: center; background: rgba(199, 214, 229, 0.06); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(199, 214, 229, 0.18); border-radius: 22px; padding: 10px 18px 10px 10px; transition: background 0.3s, transform 0.4s var(--ease); }
-  .hero__w:hover { background: rgba(199, 214, 229, 0.14); transform: translateY(-2px); }
-  .hero__w-icono { flex: 0 0 52px; height: 52px; border-radius: 15px; background: var(--cristalino); color: var(--oceano); display: grid; place-items: center; }
-  .hero__w-t { flex: 1; display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: var(--sobre-oscuro-2); line-height: 1.35; }
-  .hero__w-t b { font-size: 16px; color: #fff; }
+  .hero__w { display: flex; gap: 14px; align-items: center; background: rgba(255, 255, 255, 0.5); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.7); border-radius: 22px; padding: 10px 18px 10px 10px; transition: background 0.3s, transform 0.4s var(--ease); }
+  .hero__w:hover { background: #fff; transform: translateY(-2px); }
+  .hero__w-icono { flex: 0 0 52px; height: 52px; border-radius: 15px; background: var(--oceano); color: #fff; display: grid; place-items: center; }
+  .hero__w-t { flex: 1; display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: var(--tinta-2); line-height: 1.35; }
+  .hero__w-t b { font-size: 16px; color: var(--oceano); }
 
   /* Por qué */
   .razones__h2 { max-width: 18ch; margin-bottom: clamp(40px, 4vw, 64px); }
@@ -370,7 +373,8 @@ const detalles = [
   @media (max-width: 900px) {
     .hero { padding-top: calc(42px + 80px); }
     .hero__cont { grid-template-columns: 1fr; gap: 8px; }
-    .hero__mirada { order: -1; max-width: 340px; justify-self: start; margin-left: -2%; }
+    .hero__linea { border-color: rgba(18, 64, 87, 0.3); }
+  .hero__mirada { order: -1; max-width: 340px; justify-self: start; margin-left: -2%; }
     .hero__widgets { grid-template-columns: 1fr; width: 100%; }
     .barbate__cont { grid-template-columns: 1fr; }
     .barbate__texto { position: static; }
