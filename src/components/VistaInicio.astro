@@ -8,7 +8,6 @@ import Icono from './Icono.astro';
 import Marca from './Marca.astro';
 import CtaFinal from './CtaFinal.astro';
 import Mirada from './Mirada.astro';
-import Dibujo from './Dibujo.astro';
 import { EXTRA, PRODUCTOS } from '../data/textos-extra';
 import { site } from '../data/site';
 import { servicios } from '../data/servicios';
@@ -153,8 +152,8 @@ const detalles = [
       <div class="prods">
         {PRODUCTOS.map((p) => (
           <a class:list={['prod', { 'prod--claro': claros.includes(p.color) }]} href={enlace('productos', idioma) + '#' + p.id} style={`--c: var(--${p.color})`} data-r>
-            <Dibujo d={p.dibujo} class="prod__svg" />
-            <span class="prod__t"><span class="h3">{p.textos[idioma].t}</span><Icono n="diagonal" /></span>
+            <img class="prod__img" src={url(`img/productos/${p.id}.jpg`)} alt={p.textos[idioma].t} loading="lazy" />
+            <span class="prod__t"><span class="h3">{p.textos[idioma].t}</span><span class="prod__f"><Icono n="diagonal" /></span></span>
           </a>
         ))}
       </div>
@@ -286,11 +285,13 @@ const detalles = [
 
   /* Productos */
   .prods { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-  .prod { position: relative; aspect-ratio: 3 / 3.6; border-radius: var(--r-l); background: var(--c); color: #fff; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(20px, 2vw, 32px); overflow: hidden; }
+  .prod { position: relative; aspect-ratio: 4 / 5; border-radius: var(--r-l); background: var(--c); color: #fff; overflow: hidden; isolation: isolate; }
   .prod--claro { color: var(--oceano); }
-  .prod :global(.prod__svg) { width: 78%; height: auto; margin: auto; transition: transform 0.8s var(--ease); }
-  .prod:hover :global(.prod__svg) { transform: scale(1.08) rotate(-4deg); }
-  .prod__t { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+  .prod__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; transition: transform 1.2s var(--ease); }
+  .prod:hover .prod__img { transform: scale(1.06); }
+  .prod__t { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: clamp(20px, 2vw, 30px); }
+  .prod__f { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, 0.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: var(--oceano); transition: transform 0.5s var(--ease), background 0.3s; }
+  .prod:hover .prod__f { transform: rotate(45deg); background: #fff; }
 
   /* Barbate y preguntas */
   .barbate__cont { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 140px); align-items: start; }
@@ -386,7 +387,7 @@ const detalles = [
   }
   @media (max-width: 560px) {
     .razones__lista, .prods { grid-template-columns: 1fr; }
-    .prod { aspect-ratio: 16 / 11; }
+    .prod { aspect-ratio: 4 / 4.4; }
     .lista__fila { grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 14px; }
     .lista__flecha { width: 44px; height: 44px; }
     .hero__texto .acciones .btn { flex: 1 1 auto; }

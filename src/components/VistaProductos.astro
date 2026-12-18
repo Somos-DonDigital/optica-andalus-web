@@ -3,11 +3,11 @@
 import Base from '../layouts/Base.astro';
 import CabezaPagina from './CabezaPagina.astro';
 import CtaFinal from './CtaFinal.astro';
-import Dibujo from './Dibujo.astro';
 import Icono from './Icono.astro';
 import { site } from '../data/site';
 import { EXTRA, PRODUCTOS } from '../data/textos-extra';
 import { UI, enlace, type Idioma } from '../data/i18n';
+import { url } from '../lib/url';
 interface Props { idioma: Idioma }
 const { idioma } = Astro.props;
 const x = EXTRA[idioma].productos;
@@ -21,8 +21,8 @@ const claros = ['cristalino', 'arena', 'aguamarina'];
     <div class="wrap pr">
       {PRODUCTOS.map((p, i) => (
         <article class:list={['pr__item', { 'pr__item--inv': i % 2 }]} id={p.id} data-r>
-          <div class:list={['pr__dibujo', { 'pr__dibujo--claro': claros.includes(p.color) }]} style={`--c: var(--${p.color})`}>
-            <Dibujo d={p.dibujo} class="pr__svg" />
+          <div class="pr__foto" style={`--c: var(--${p.color})`} data-a="foto">
+            <img src={url(`img/productos/${p.id}.jpg`)} alt={p.textos[idioma].t} loading="lazy" />
           </div>
           <div class="pr__texto">
             <span class="num pr__n">0{i + 1}</span>
@@ -43,14 +43,12 @@ const claros = ['cristalino', 'arena', 'aguamarina'];
 <style>
   .pr { display: grid; gap: clamp(56px, 7vw, 120px); }
   .pr__item { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 120px); align-items: center; }
-  .pr__item--inv .pr__dibujo { order: 2; }
-  .pr__dibujo { aspect-ratio: 4 / 3; border-radius: var(--r-l); background: var(--c); color: #fff; display: grid; place-items: center; overflow: hidden; }
-  .pr__dibujo--claro { color: var(--oceano); }
-  .pr__dibujo :global(.pr__svg) { width: 62%; height: auto; transition: transform 0.8s var(--ease); }
-  .pr__item:hover :global(.pr__svg) { transform: scale(1.06) rotate(-3deg); }
+  .pr__item--inv .pr__foto { order: 2; }
+  .pr__foto { aspect-ratio: 4 / 5; max-height: 760px; width: 100%; border-radius: var(--r-l); background: var(--c); overflow: hidden; }
+  .pr__foto img { width: 100%; height: 100%; object-fit: cover; }
   .pr__texto { display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
   .pr__n { font-size: 14px; font-weight: 600; color: var(--tinta-2); }
   .pr__pregunta { text-align: center; font-size: clamp(18px, 1.4vw, 22px); color: var(--tinta-2); }
   .pr__pregunta .lnk { color: var(--oceano); margin-left: 6px; }
-  @media (max-width: 900px) { .pr__item { grid-template-columns: 1fr; } .pr__item--inv .pr__dibujo { order: 0; } }
+  @media (max-width: 900px) { .pr__item { grid-template-columns: 1fr; } .pr__item--inv .pr__foto { order: 0; } }
 </style>
