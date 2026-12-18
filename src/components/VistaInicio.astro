@@ -218,7 +218,11 @@ const tel = site.telefonos[0];
   .hero { position: relative; min-height: min(1000px, calc(100svh - 42px)); display: flex; flex-direction: column; justify-content: center; color: #fff; background: radial-gradient(110% 90% at 78% 42%, #dfe8f1 0%, var(--cristalino) 60%); color: var(--oceano); overflow: hidden; padding-top: calc(42px + 96px); }
   .hero__cont { position: relative; z-index: 2; flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 96px); align-items: center; padding-block: clamp(24px, 4vw, 64px); }
   .hero__h1 { margin-bottom: 20px; }
-  .hero__lema { font-size: clamp(60px, 9.6vw, 180px); line-height: 0.95; letter-spacing: -0.035em; margin: 0; }
+  /* «Verás / qué bien.» siempre en dos líneas: cada línea sin cortes y el cuerpo
+     limitado al ancho de la columna (la línea más larga mide ≈4,4 veces el cuerpo) */
+  .hero__texto { container-type: inline-size; }
+  .hero__lema .ln { white-space: nowrap; }
+  .hero__lema { font-size: min(clamp(56px, 9.6vw, 180px), 22cqi); line-height: 0.95; letter-spacing: -0.035em; margin: 0; }
   .hero__lema em { font-weight: 400; letter-spacing: -0.015em; }
   .hero__p { margin: 28px 0 32px; font-size: clamp(17px, 1.35vw, 21px); line-height: 1.55; max-width: 44ch; color: var(--oceano); }
   .hero .eb { color: var(--oceano); opacity: 0.75; }
