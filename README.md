@@ -35,6 +35,7 @@ Producción: `SITE_URL=https://opticaandalus.com BASE_PATH=/ STAGING=false npm r
 
 ## Imágenes
 - `familia-optica.jpg`: Gustavo Fring, Pexels (foto 5621833), licencia Pexels: uso comercial libre, sin atribución obligatoria.
+- `servicios/*.jpg`: fotos de Pexels (licencia Pexels: uso comercial libre, sin atribución obligatoria). Examen visual 6749729, tonometría 6749706 y biomicroscopía 6749697 (misma sesión), lentes de contacto 5843338, retinografía 5752277, carnet de conducir 28336659. Provisionales hasta tener las fotos de la sesión en la óptica.
 - `almudena.jpg`: retrato de Almudena del sistema de citas.
 - Bodegones de producto e instrumental: generados con Figma AI (provisionales hasta la grabación en la óptica).
 - La sección «Cita online» muestra una maqueta animada del sistema de citas real (`MovilCitas.astro`).
