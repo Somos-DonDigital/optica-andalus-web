@@ -1,4 +1,5 @@
 ---
+import Foto from './Foto.astro';
 /** Productos: las cuatro familias de la óptica. Las marcas se añadirán cuando la óptica las facilite. */
 import Base from '../layouts/Base.astro';
 import CabezaPagina from './CabezaPagina.astro';
@@ -22,7 +23,7 @@ const claros = ['cristalino', 'arena', 'aguamarina'];
       {PRODUCTOS.map((p, i) => (
         <article class:list={['pr__item', { 'pr__item--inv': i % 2 }]} id={p.id} data-r>
           <div class="pr__foto" style={`--c: var(--${p.color})`} data-a="foto">
-            <img src={url(`img/productos/${p.id}.jpg`)} alt={p.textos[idioma].t} loading="lazy" />
+            <Foto base={`img/productos/${p.id}`} anchos={[800, 1024]} sizes="(max-width: 900px) 100vw, 50vw" ancho={1024} alto={1280} alt={p.textos[idioma].t} />
           </div>
           <div class="pr__texto">
             <span class="num pr__n">0{i + 1}.</span>
@@ -41,7 +42,7 @@ const claros = ['cristalino', 'arena', 'aguamarina'];
   .pr__item { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 120px); align-items: center; }
   .pr__item--inv .pr__foto { order: 2; }
   .pr__foto { aspect-ratio: 4 / 5; max-height: 760px; width: 100%; border-radius: 0; background: var(--c); overflow: hidden; }
-  .pr__foto img { width: 100%; height: 100%; object-fit: cover; }
+  .pr__foto :global(img) { width: 100%; height: 100%; object-fit: cover; }
   .pr__texto { display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
   .pr__n { font-size: 14px; font-weight: 400; color: var(--tinta-2); }
   .pr__pregunta { text-align: center; font-size: clamp(18px, 1.4vw, 22px); color: var(--tinta-2); }

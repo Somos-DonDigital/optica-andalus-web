@@ -8,6 +8,7 @@ import { site } from '../data/site';
 import { servicios } from '../data/servicios';
 import { UI, enlace, type Idioma } from '../data/i18n';
 import { url } from '../lib/url';
+import Foto from './Foto.astro';
 import { SV_EXTRA, SV_UI } from '../data/servicios-extra';
 
 interface Props { idioma: Idioma; id: string }
@@ -47,7 +48,7 @@ const meta = (() => {
 
   <!-- Foto del servicio a todo el ancho, que se abre al hacer scroll (como en la portada) -->
   <div class="sv__img" data-a="recorte">
-    <img src={url(`img/servicios/${id}-2000.jpg`)} srcset={[1280, 2000, 3200].map((w) => `${url(`img/servicios/${id}-${w}.jpg`)} ${w}w`).join(', ')} sizes="100vw" width="3200" height="2133" alt={`${x.nombre} · Óptica Andalus, Barbate`} loading="lazy" decoding="async" data-paralaje="6" />
+    <Foto base={`img/servicios/${id}`} anchos={[1280, 2000, 3200]} sizes="100vw" ancho={3200} alto={2133} alt={`${x.nombre} · Óptica Andalus, Barbate`} data-paralaje="6" />
   </div>
 
   <!-- CÓMO ES: los pasos -->
@@ -158,7 +159,7 @@ const meta = (() => {
 
 <style>
   .sv__img { height: min(86vh, 54vw); min-height: 380px; overflow: hidden; background: var(--cristalino); }
-  .sv__img img { width: 100%; height: 116%; margin-top: -8%; object-fit: cover; object-position: 50% 35%; }
+  .sv__img :global(img) { width: 100%; height: 116%; margin-top: -8%; object-fit: cover; object-position: 50% 35%; }
   @media (max-width: 900px) { .sv__img { height: 62vh; } }
   .sv__acc { margin-top: 36px; }
   .sv__que { display: grid; grid-template-columns: minmax(0, 0.4fr) minmax(0, 1fr); gap: 32px; }

@@ -1,4 +1,5 @@
 ---
+import Foto from './Foto.astro';
 /**
  * Portada: hero con el símbolo que mira → presentación → servicios →
  * cita online → detalles de marca → visita → cierre con contacto.
@@ -19,6 +20,8 @@ import { url } from '../lib/url';
 interface Props { idioma: Idioma }
 const { idioma } = Astro.props;
 const t = TEXTOS[idioma].inicio;
+/** Botón para parar la demostración animada de la app de citas */
+const PAUSA = { es: ['Pausar la demostración', 'Reanudar la demostración'], en: ['Pause the demo', 'Play the demo'], fr: ['Mettre la démo en pause', 'Reprendre la démo'], de: ['Demo anhalten', 'Demo fortsetzen'] };
 const x = EXTRA[idioma];
 const claros = ['cristalino', 'arena', 'aguamarina'];
 // Frase del manifiesto: titular (fuerte) + presentación (suave), palabra a palabra
@@ -57,7 +60,7 @@ const tel = site.telefonos[0];
       <a class="lnk manifiesto__lnk" href={enlace('nosotros', idioma)} data-r>{t.intro.cta} <Icono n="flecha" t={16} grosor={2} /></a>
     </div>
     <div class="manifiesto__img" data-a="recorte">
-      <img src={url('img/familia-optica.jpg')} alt="" loading="lazy" data-paralaje="6" />
+      <Foto base="img/familia-optica" anchos={[800, 1600, 2400]} sizes="100vw" ancho={2600} alto={1733} alt="" data-paralaje="6" />
     </div>
     <div class="wrap">
       <ol class="razones__lista">
@@ -116,7 +119,7 @@ const tel = site.telefonos[0];
       <div class="prods">
         {PRODUCTOS.map((p) => (
           <a class:list={['prod', { 'prod--claro': claros.includes(p.color) }]} href={enlace('productos', idioma) + '#' + p.id} style={`--c: var(--${p.color})`} data-r>
-            <img class="prod__img" src={url(`img/productos/${p.id}.jpg`)} alt={p.textos[idioma].t} loading="lazy" />
+            <Foto class="prod__img" base={`img/productos/${p.id}`} anchos={[800, 1024]} sizes="(max-width: 900px) 78vw, 25vw" ancho={1024} alto={1280} alt={p.textos[idioma].t} />
             <span class="prod__t"><span class="h3">{p.textos[idioma].t}</span><span class="prod__f"><Icono n="diagonal" /></span></span>
           </a>
         ))}
@@ -139,6 +142,7 @@ const tel = site.telefonos[0];
     </div>
     <div class="cita__escena" data-cita-escena>
       <div class="cita__movil" data-cita-movil><MovilCitas /></div>
+      <button class="btn btn--linea btn--s cita__pausa" type="button" data-pausa-cita hidden data-pausar={PAUSA[idioma][0]} data-reanudar={PAUSA[idioma][1]}>{PAUSA[idioma][0]}</button>
       <div class="cita__aviso cita__aviso--izq" data-flota="-1">
         <img src={url('img/almudena.jpg')} alt="" width="44" height="44" />
         <span><b>Le atenderá Almudena</b><small>Óptica-optometrista · Col. 13.004</small></span>
@@ -203,12 +207,25 @@ const tel = site.telefonos[0];
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.querySelectorAll<HTMLElement>('[data-cita-escena]').forEach((esc) => {
       const movil = esc.querySelector('[data-cita-movil]');
+      const flotan: gsap.core.Tween[] = [];
       gsap.fromTo(movil, { y: innerWidth < 900 ? 60 : 140 }, { y: 0, ease: 'none', scrollTrigger: { trigger: esc, start: 'top bottom', end: 'center center', scrub: true } });
       esc.querySelectorAll<HTMLElement>('[data-flota]').forEach((a, i) => {
         const dir = Number(a.dataset.flota);
         gsap.fromTo(a, { y: 120, opacity: 0, x: dir * -40 }, { y: 0, opacity: 1, x: 0, ease: 'none', scrollTrigger: { trigger: esc, start: 'top 85%', end: 'top 30%', scrub: true } });
-        gsap.to(a, { yPercent: dir * 10, duration: 3 + i, ease: 'sine.inOut', repeat: -1, yoyo: true });
+        flotan.push(gsap.to(a, { yPercent: dir * 10, duration: 3 + i, ease: 'sine.inOut', repeat: -1, yoyo: true }));
       });
+      // Pausar / reanudar toda la animación de la escena
+      const boton = esc.querySelector<HTMLButtonElement>('[data-pausa-cita]');
+      if (boton) {
+        boton.hidden = false;
+        let pausada = false;
+        boton.addEventListener('click', () => {
+          pausada = !pausada;
+          boton.textContent = pausada ? boton.dataset.reanudar! : boton.dataset.pausar!;
+          flotan.forEach((tw) => (pausada ? tw.pause() : tw.resume()));
+          document.dispatchEvent(new CustomEvent('cita-pausa', { detail: pausada }));
+        });
+      }
     });
   }
 </script>
@@ -232,7 +249,8 @@ const tel = site.telefonos[0];
   /* Indicador de scroll como en la web del Puerto: línea que cae y «Descubre» */
   .hero__bajar { position: absolute; left: 50%; bottom: clamp(20px, 2.6vw, 36px); z-index: 2; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 12px; font-size: 13px; font-weight: 400; color: var(--oceano); opacity: 0.8; }
   .hero__bajar span { width: 1px; height: 56px; background: linear-gradient(rgba(18, 64, 87, 0), var(--oceano)); position: relative; overflow: hidden; }
-  .hero__bajar span::after { content: ''; position: absolute; left: 0; top: -40%; width: 1px; height: 40%; background: var(--oceano); animation: bajar 2s ease-in-out infinite; }
+  @media (prefers-reduced-motion: no-preference) { .hero__bajar span::after { animation: bajar 2s ease-in-out 5; } }
+  .hero__bajar span::after { content: ''; position: absolute; left: 0; top: -40%; width: 1px; height: 40%; background: var(--oceano);  }
   @keyframes bajar { to { top: 100%; } }
 
   /* Manifiesto */
@@ -243,7 +261,7 @@ const tel = site.telefonos[0];
   html.anim .mp { opacity: 0.18; }
   .manifiesto__lnk { margin-top: clamp(28px, 2.6vw, 40px); }
   .manifiesto__img { margin-top: clamp(56px, 6vw, 104px); height: min(92vh, 56vw); min-height: 420px; overflow: hidden; background: var(--cristalino); }
-  .manifiesto__img img { width: 100%; height: 116%; margin-top: -8%; object-fit: cover; object-position: 62% 30%; }
+  .manifiesto__img :global(img) { width: 100%; height: 116%; margin-top: -8%; object-fit: cover; object-position: 62% 30%; }
   .razones__lista { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(24px, 3vw, 56px); margin-top: clamp(48px, 5vw, 80px); }
   .razon { display: flex; flex-direction: column; gap: 8px; }
   .razon__n { font-size: 14px; font-weight: 400; color: var(--tinta-2); margin-bottom: 6px; }
@@ -254,8 +272,8 @@ const tel = site.telefonos[0];
   .prods { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
   .prod { position: relative; aspect-ratio: 4 / 5; border-radius: 0; background: var(--c); color: #fff; overflow: hidden; isolation: isolate; }
   .prod--claro { color: var(--oceano); }
-  .prod__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; transition: transform 1.2s var(--ease); }
-  .prod:hover .prod__img { transform: scale(1.06); }
+  .prod :global(.prod__img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; transition: transform 1.2s var(--ease); }
+  .prod:hover :global(.prod__img) { transform: scale(1.06); }
   .prod__t { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: clamp(20px, 2vw, 30px); }
   .prod__f { flex: none; width: 44px; height: 44px; border-radius: 0; display: grid; place-items: center; background: rgba(255, 255, 255, 0.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: var(--oceano); transition: transform 0.5s var(--ease), background 0.3s; }
   .prod:hover .prod__f { transform: rotate(45deg); background: #fff; }
@@ -288,6 +306,8 @@ const tel = site.telefonos[0];
   .cita__franja + .cita__franja::before { content: ' · '; }
   /* El móvil se ve entero: así se sigue todo el recorrido (motivo, día, hora y confirmación) */
   .cita__escena { position: relative; width: min(100%, 1100px); margin: clamp(48px, 5vw, 80px) auto 0; }
+  .cita__pausa { display: flex; margin: 24px auto 0; border-color: rgba(18, 64, 87, 0.3); }
+  .cita__pausa[hidden] { display: none; }
   .cita__movil { position: relative; width: clamp(280px, 25vw, 350px); margin: 0 auto; }
   .cita__aviso { position: absolute; display: flex; align-items: center; gap: 12px; padding: 14px 18px 14px 14px; border-radius: 0; background: rgba(255, 255, 255, 0.72); backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%); border: 1px solid rgba(255, 255, 255, 0.9); box-shadow: 0 24px 50px -20px rgba(13, 51, 70, 0.35); color: var(--oceano); font-size: 14px; line-height: 1.3; white-space: nowrap; }
   .cita__aviso b { display: block; font-weight: 400; }

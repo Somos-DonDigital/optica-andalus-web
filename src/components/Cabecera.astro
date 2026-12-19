@@ -104,7 +104,9 @@ const tel = site.telefonos[0];
   .inst__cont { display: flex; justify-content: space-between; align-items: center; gap: 24px; height: 42px; }
   .inst__nav { display: flex; align-items: center; gap: 28px; }
   .inst__cita { display: inline-flex; align-items: center; gap: 8px; color: #fff; font-weight: 400; }
-  .inst__punto { width: 7px; height: 7px; border-radius: 50%; background: var(--aguamarina); box-shadow: 0 0 0 0 rgba(191, 207, 189, 0.7); animation: latido 2.4s ease-out infinite; }
+  .inst__punto { width: 7px; height: 7px; border-radius: 50%; background: var(--aguamarina); box-shadow: 0 0 0 0 rgba(191, 207, 189, 0.7);  }
+  /* El latido se repite unas veces y para (nada se mueve indefinidamente); sin él si se pide movimiento reducido */
+  @media (prefers-reduced-motion: no-preference) { .inst__punto { animation: latido 2.4s ease-out 4; } }
   @keyframes latido { 70% { box-shadow: 0 0 0 7px rgba(191, 207, 189, 0); } 100% { box-shadow: 0 0 0 0 rgba(191, 207, 189, 0); } }
   .inst__der { display: flex; gap: 24px; letter-spacing: 0.06em; font-size: 12.5px; }
   .idioma { display: inline-flex; align-items: center; gap: 2px; }

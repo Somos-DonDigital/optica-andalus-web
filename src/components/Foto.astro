@@ -1,0 +1,17 @@
+---
+/**
+ * Foto responsive: WebP con JPEG de respaldo, srcset por anchos y dimensiones fijas (sin saltos de maquetación).
+ * `base` es la ruta sin extensión (p. ej. 'img/productos/lentillas'); deben existir `${base}-${w}.webp` y `.jpg` para cada ancho.
+ * Por defecto se carga en diferido; para la imagen principal de una página usar prioridad="alta".
+ */
+import { url } from '../lib/url';
+interface Props { base: string; anchos: number[]; alt: string; sizes: string; ancho: number; alto: number; class?: string; prioridad?: 'alta'; [k: string]: unknown }
+const { base, anchos, alt, sizes, ancho, alto, class: clase, prioridad, ...resto } = Astro.props;
+const set = (ext: string) => anchos.map((w) => `${url(`${base}-${w}.${ext}`)} ${w}w`).join(', ');
+const medio = anchos[Math.min(1, anchos.length - 1)];
+---
+<picture>
+  <source type="image/webp" srcset={set('webp')} sizes={sizes} />
+  <img class={clase} src={url(`${base}-${medio}.jpg`)} srcset={set('jpg')} sizes={sizes} width={ancho} height={alto} alt={alt}
+    loading={prioridad ? 'eager' : 'lazy'} fetchpriority={prioridad ? 'high' : undefined} decoding="async" {...resto} />
+</picture>

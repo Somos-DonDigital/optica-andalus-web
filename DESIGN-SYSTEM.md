@@ -1,0 +1,80 @@
+# Sistema de diseño · Óptica Andalus (web)
+
+Reglas cerradas con Gabriel (DonDigital). Se aplican a todas las páginas y en los cuatro idiomas. Lo que no esté aquí se consulta antes de inventarlo.
+
+## 1. Fuente de verdad
+
+- **Manual de identidad v7** y **aplicaciones de marca** (cartel A4 del mostrador y directorio). La web traslada ese lenguaje; no crea uno nuevo.
+- Logotipo: isotipo «ó-a», horizontal y apilado, en SVG extraído del manual. No se redibuja ni se recolorea fuera de la paleta.
+
+## 2. Color
+
+| Token | Hex | Uso |
+|---|---|---|
+| Océano | `#124057` | Texto principal, botones, filetes de título |
+| Océano hondo | `#0d3346` | Pie, menú, barra superior |
+| Cristalino | `#C7D6E5` | Hero, secciones de cita y cierre (como el A4) |
+| Niebla | `#eef3f8` | Secciones alternas |
+| Aguamarina | `#BFCFBD` | Acento de producto (lentillas) |
+| Esmeralda | `#334D3D` | Acento puntual |
+| Arena | `#BAAB96` | Acento de producto (gafas de sol) |
+| Avellana | `#4F4036` | Acento puntual |
+
+Fondo blanco por defecto. Nada de degradados llamativos ni colores fuera de esta paleta.
+
+## 3. Tipografía
+
+- **Urbanist, solo peso Regular (400)**, como en las piezas impresas. Sin negritas ni pesos finos.
+- **Titulares grandes (h1, h2): MAYÚSCULAS**, interlineado justo (0,98–1), tracking −0,028 em. La segunda parte puede ir en un tono más suave del mismo peso.
+- **Subtítulos (h3), nombres de servicio y datos: caja baja.**
+- **Rótulos pequeños** (13–15 px): texto normal, sin mayúsculas espaciadas.
+- **Numeración con punto:** «01.», «02.»…
+- **Enlaces de texto:** subrayados, con flecha (→ o ↓).
+- Tamaños fluidos con `clamp()`; el lema «VERÁS / QUÉ BIEN.» va siempre en dos líneas.
+
+## 4. Formas
+
+- **Todo cuadrado:** fotos, tarjetas de producto, flechas, iconos y avisos.
+- **Botones en píldora** (`border-radius: 999px`).
+- **Redondeado solo en el pie** (la página «descubre» el pie con esquinas redondeadas) **y en el menú.**
+- Prohibidas las cajas o tarjetas redondeadas con fondo para ordenar contenido.
+
+## 5. Composición
+
+- **Filete océano bajo cada título de sección**, como el directorio.
+- **Filas con filete** para datos: rótulo pequeño a la izquierda y valor grande a la derecha. Es el organigrama del directorio, usado en la ficha de servicio, el contacto y los datos sanitarios.
+- **Dos columnas 0,8 fr / 1 fr**: título a la izquierda y contenido a la derecha. La columna derecha alinea con los nombres de la lista de servicios.
+- **Lista de servicios** como la «Cartera de servicios»: número a la izquierda, nombre en la segunda columna y frase corta debajo.
+- **Marcas de esquina «óptica · andalus»** en el hero, las cabeceras interiores, la sección de cita y el cierre.
+- **Cabeceras de páginas interiores centradas**, como el A4. El hero de la portada va a la izquierda con los ojos a la derecha.
+- **Cierre de cada página:** el cartel A4 (titular en mayúsculas, isotipo, «01. / 02.» y «¡Nos vemos pronto!»).
+- Siempre hay forma de contactar al final de cada sección importante: botón «Pide tu cita» y el teléfono.
+
+## 6. Fotografía
+
+- **Fotos reales, con aspecto de modelo**, luz natural y **que muestren el servicio**. La referencia es la chica con gafas en el coche.
+- **Ultranítidas:** WebP con respaldo JPEG, `srcset` (servicios 1280/2000/3200; resto 800–2400) y `width`/`height` siempre.
+- A todo el ancho, con apertura al hacer scroll. Sin ilustraciones para personas.
+- Las de stock son provisionales. La meta es sustituirlas por las de la sesión en la óptica, con los aparatos de Almudena. Para comprar se usa Adobe Stock con licencia estándar.
+
+## 7. Contenido y tono
+
+- Español de España, **de tú**, frases cortas.
+- Información de valor que resuelva dudas: qué es, cómo es, si duele, qué traer, para quién es y preguntas frecuentes.
+- Confianza: Almudena, óptica-optometrista colegiada n.º 13.004, y establecimiento sanitario autorizado desde 2007.
+- Sin diagnósticos ni promesas. Si algo debe verlo un oftalmólogo, se deriva con informe. El carnet de conducir no sustituye al centro de reconocimiento.
+- Correo: contacto@opticaandalus.com. Teléfonos: 956 43 29 01 y 665 63 76 88. Citas: citas.opticaandalus.com.
+
+## 8. Movimiento
+
+- GSAP y Lenis: apariciones suaves, recortes de foto y el pie que sale de debajo.
+- **`prefers-reduced-motion`:** sin desplazamientos, escalados ni giros; todo visible y estático.
+- **Nada se mueve solo indefinidamente:** la demostración de la app de citas tiene botón de pausa; el latido, el indicador «Descubre» y los parpadeos se repiten unas veces y paran.
+
+## 9. Calidad técnica (Modern Web Guidance)
+
+- Una sola `h1` por página, `lang` por idioma, títulos de menos de 70 caracteres y descripciones de 70 a 160.
+- Fuente latina precargada. Imágenes por debajo de la primera pantalla en `loading="lazy"`.
+- Preguntas frecuentes con `<details>` nativo, apertura animada como mejora progresiva y datos estructurados `FAQPage`.
+- Foco visible, enlace «saltar al contenido» y objetivos táctiles de 24 px o más.
+- Antes de publicar se revisan las 40 páginas, en escritorio y móvil: sin errores, enlaces rotos ni desbordes.

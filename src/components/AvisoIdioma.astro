@@ -36,7 +36,8 @@ const datos = Object.fromEntries(CODIGOS.filter((c) => c !== idioma).map((c) => 
 </div>
 
 <style>
-  .idioma-aviso { position: fixed; right: 20px; bottom: 20px; z-index: 56; width: min(440px, calc(100vw - 24px)); background: #fff; color: var(--tinta); border: 1px solid var(--linea); border-radius: 0; box-shadow: 0 24px 60px rgba(13, 51, 70, 0.22); animation: aparecer 0.5s var(--ease); }
+  @media (prefers-reduced-motion: no-preference) { .idioma-aviso { animation: aparecer 0.5s var(--ease); } }
+  .idioma-aviso { position: fixed; right: 20px; bottom: 20px; z-index: 56; width: min(440px, calc(100vw - 24px)); background: #fff; color: var(--tinta); border: 1px solid var(--linea); border-radius: 0; box-shadow: 0 24px 60px rgba(13, 51, 70, 0.22);  }
   .idioma-aviso[hidden] { display: none; }
   @keyframes aparecer { from { opacity: 0; transform: translateY(16px); } }
   .idioma-aviso__x { position: absolute; right: 14px; top: 14px; width: 40px; height: 40px; border-radius: 0; border: 1px solid var(--linea); background: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.2s; }

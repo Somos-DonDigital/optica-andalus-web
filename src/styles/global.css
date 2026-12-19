@@ -89,9 +89,11 @@ html.anim [data-a='foto'] { clip-path: inset(100% 0% 0% 0%); }
 ::view-transition-new(root) { animation: 0.5s cubic-bezier(0.16, 1, 0.3, 1) both vt-entrar; }
 @keyframes vt-salir { to { opacity: 0; } }
 @keyframes vt-entrar { from { opacity: 0; transform: translateY(14px); } }
+/* Movimiento reducido, caso por caso: se quitan desplazamientos, escalados y giros; los cambios de color se mantienen */
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .lista__fila:hover .lista__nombre, .lista__fila:hover .lista__corto, .lista__fila:hover .lista__flecha { transform: none; }
+  .lista__fila::before { transition: opacity 0.2s; transform: none; }
 }
 
 :focus-visible { outline: 3px solid var(--oceano); outline-offset: 3px; border-radius: 6px; }
@@ -119,7 +121,7 @@ html, body { background: var(--oceano-hondo); overflow-x: clip; }
 .cabeza__lateral .lead { margin-bottom: 24px; }
 
 /* 4. COMPONENTES =========================================================== */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 56px; padding: 0 28px; border-radius: 0; border: 1px solid transparent; font-weight: 400; font-size: 16px; letter-spacing: -0.005em; white-space: nowrap; cursor: pointer; transition: transform 0.35s var(--ease), background 0.25s, color 0.25s, border-color 0.25s; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 56px; padding: 0 28px; border-radius: 999px; border: 1px solid transparent; font-weight: 400; font-size: 16px; letter-spacing: -0.005em; white-space: nowrap; cursor: pointer; transition: transform 0.35s var(--ease), background 0.25s, color 0.25s, border-color 0.25s; }
 .btn:hover { transform: translateY(-2px); }
 .btn svg { flex: none; transition: transform 0.35s var(--ease); }
 .btn:hover svg { transform: translateX(3px); }
@@ -190,5 +192,13 @@ html, body { background: var(--oceano-hondo); overflow-x: clip; }
 @media (max-width: 560px) { .lista__fila { grid-template-columns: 40px minmax(0, 1fr) 44px; } .lista__corto { font-size: 15px; } .lista__flecha { width: 44px; height: 44px; } }
 .cabeza + .lista { border-top: 0; }
 
-/* Formas: todo cuadrado. Lo redondeado se reserva al pie (la página que lo descubre) y al menú. */
-.cab .btn--icono, .menu .btn, .pie .btn { border-radius: 999px; }
+picture { display: contents; }
+
+/* Formas: todo cuadrado salvo los botones (píldora), el pie (la página que lo descubre) y el menú. */
+
+/* Preguntas frecuentes: apertura animada (mejora progresiva) solo si no se pide movimiento reducido */
+.faq__item::details-content { interpolate-size: allow-keywords; overflow: clip; contain: layout; }
+.faq__item:not([open])::details-content { block-size: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .faq__item::details-content { transition: block-size 0.35s cubic-bezier(0.16, 1, 0.3, 1), content-visibility 0.35s allow-discrete; }
+}

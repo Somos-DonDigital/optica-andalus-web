@@ -1,4 +1,5 @@
 ---
+import Foto from './Foto.astro';
 /** Nosotros: la familia Mesa, el equipo (pieza «Directorio») y cómo trabajan. */
 import Base from '../layouts/Base.astro';
 import CabezaPagina from './CabezaPagina.astro';
@@ -58,7 +59,7 @@ const almudena = site.equipo[0];
       <div class="asi__cabeza">
         <p class="eb" data-r>{t.asi.eb}</p>
         <h2 class="h2" data-r>{t.asi.h2[0]} <em>{t.asi.h2[1]}</em></h2>
-        <div class="foto asi__foto" data-a="foto"><img src={url('img/foroptero.jpg')} alt="" loading="lazy" /></div>
+        <div class="foto asi__foto" data-a="foto"><Foto base="img/foroptero" anchos={[800, 1024]} sizes="(max-width: 900px) 100vw, 40vw" ancho={1024} alto={1280} alt="" /></div>
       </div>
       <ol class="asi__lista">
         {t.asi.items.map((it, i) => (

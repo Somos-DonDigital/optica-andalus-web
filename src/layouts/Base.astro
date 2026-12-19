@@ -5,6 +5,8 @@
  * noindex mientras sea versión de trabajo (STAGING ≠ 'false').
  */
 import '@fontsource-variable/urbanist/wght.css';
+// Precarga de la fuente latina (la que se ve en la primera pantalla)
+import urbanistLatin from '@fontsource-variable/urbanist/files/urbanist-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 import Cabecera from '../components/Cabecera.astro';
 import Pie from '../components/Pie.astro';
@@ -44,6 +46,7 @@ const staging = import.meta.env.STAGING !== 'false';
 <html lang={idioma}>
   <head>
     <meta charset="utf-8" />
+    <link rel="preload" href={urbanistLatin} as="font" type="font/woff2" crossorigin />
     <script is:inline>
       (function () {
         var h = document.documentElement;

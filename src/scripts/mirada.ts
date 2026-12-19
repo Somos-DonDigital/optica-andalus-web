@@ -40,11 +40,13 @@ export function iniciarMirada() {
   }
 
   // Parpadeo
+  let parpadeos = 0;
   const parpadear = () => {
     gsap.timeline()
       .to(parpados, { scaleY: 1, duration: 0.09, ease: 'power2.in' })
       .to(parpados, { scaleY: 0, duration: 0.16, ease: 'power2.out' });
-    gsap.delayedCall(2.5 + Math.random() * 3.5, parpadear);
+    // Parpadea unas pocas veces y se queda quieto: nada se mueve solo indefinidamente (WCAG 2.2.2)
+    if (++parpadeos < 4) gsap.delayedCall(2.5 + Math.random() * 3.5, parpadear);
   };
   gsap.delayedCall(1.8, parpadear);
 

@@ -242,6 +242,9 @@ const campos = [['Nombre', 'Carmen'], ['Apellidos', 'Ruiz Pérez'], ['Teléfono'
       .to(ok, { autoAlpha: 0, duration: 0.9, ease: 'power2.inOut' })
       .to({}, { duration: 1 });
 
-    ScrollTrigger.create({ trigger: movil, start: 'top 85%', end: 'bottom 10%', onToggle: (s) => (s.isActive ? tl.play() : tl.pause()) });
+    // Se reproduce solo a la vista y se puede pausar desde el botón de la sección (WCAG 2.2.2)
+    let enVista = false, pausada = false;
+    ScrollTrigger.create({ trigger: movil, start: 'top 85%', end: 'bottom 10%', onToggle: (s) => { enVista = s.isActive; if (enVista && !pausada) tl.play(); else tl.pause(); } });
+    document.addEventListener('cita-pausa', (e) => { pausada = (e as CustomEvent<boolean>).detail; if (pausada) tl.pause(); else if (enVista) tl.play(); });
   });
 </script>
