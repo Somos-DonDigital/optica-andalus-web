@@ -217,8 +217,9 @@ function historiaLogo(svg: SVGSVGElement) {
   gsap.set(puente, { svgOrigin: '75 50' });
   gsap.set(o, { svgOrigin: '30.8 88' });
   gsap.set(a, { svgOrigin: '118 88' });
-  gsap.set(cabezas, { scale: 0, transformOrigin: '50% 100%' });
-  gsap.set(brazos, { drawSVG: '0%' });
+  gsap.set(cabezas, { scale: 0, opacity: 1, transformOrigin: '50% 100%' });
+  gsap.set(brazos, { drawSVG: '0%', opacity: 1 });
+  gsap.set(svg.querySelector('[data-logo-ojos]'), { opacity: 1 });
 
   const h = gsap.timeline({ repeat: -1, repeatDelay: 4, delay: 1.5, defaults: { ease: 'power2.inOut' } })
     // 1. Abre los ojos y mira a un lado y a otro

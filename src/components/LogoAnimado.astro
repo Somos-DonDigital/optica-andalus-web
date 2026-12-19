@@ -34,15 +34,15 @@ const { class: clase } = Astro.props;
 <svg class={clase} viewBox={vb} aria-hidden="true" data-logo-pie>
   <defs>
     <clipPath id="pie-letras"><rect x="150" y="0" width="420" height="90" /></clipPath>
-    <clipPath id="pie-c-o"><ellipse cx="30.82" cy="55.3" rx="31.7" ry="33.4" /></clipPath>
-    <clipPath id="pie-c-puente"><rect x="62.1" y="36" width="26.3" height="34" /></clipPath>
-    <clipPath id="pie-c-a"><ellipse cx="118.3" cy="55.3" rx="31.7" ry="33.4" /><rect x="138" y="20" width="14" height="70" /></clipPath>
+    <clipPath id="pie-c-o"><ellipse cx="30.82" cy="55.3" rx="33.5" ry="35" /></clipPath>
+    <clipPath id="pie-c-puente"><rect x="56" y="38" width="36" height="30" /></clipPath>
+    <clipPath id="pie-c-a"><ellipse cx="118.3" cy="55.3" rx="33.5" ry="35" /><rect x="138" y="20" width="14" height="70" /></clipPath>
     <radialGradient id="pie-iris" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#334D3D" /><stop offset="48%" stop-color="#BFCFBD" /><stop offset="78%" stop-color="#C7D6E5" /><stop offset="100%" stop-color="#124057" />
     </radialGradient>
     {ojos.map((o, i) => <clipPath id={`pie-lente${i}`}><ellipse cx={o.cx} cy={o.cy} rx={o.rx} ry={o.ry} data-logo-parpado data-ry={o.ry} /></clipPath>)}
   </defs>
-  <g data-logo-ojos>
+  <g data-logo-ojos opacity="0">
     {ojos.map((o, i) => (
       <g data-logo-ojo style={`transform-origin:${o.cx}px ${o.cy}px`}>
         <g clip-path={`url(#pie-lente${i})`}>
@@ -64,14 +64,14 @@ const { class: clase } = Astro.props;
     <g data-logo-cuerpo>
       <g clip-path="url(#pie-c-puente)"><path d={cuerpoD} data-logo-puente style="transform-origin:75px 50px" /></g>
       <g data-logo-o>
-        <path data-logo-brazo d="M55 33 C 65 20, 88 17, 101 26" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" />
+        <path data-logo-brazo opacity="0" d="M55 33 C 65 20, 88 17, 101 26" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" />
         <g clip-path="url(#pie-c-o)"><path d={cuerpoD} /></g>
-        <circle data-logo-cabeza cx="30.8" cy="9.5" r="8.6" />
+        <circle data-logo-cabeza opacity="0" cx="30.8" cy="9.5" r="8.6" />
       </g>
       <g data-logo-a>
-        <path data-logo-brazo d="M94 33 C 84 20, 61 17, 48 26" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" />
+        <path data-logo-brazo opacity="0" d="M94 33 C 84 20, 61 17, 48 26" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" />
         <g clip-path="url(#pie-c-a)"><path d={cuerpoD} /></g>
-        <circle data-logo-cabeza cx="116" cy="9.5" r="8.6" />
+        <circle data-logo-cabeza opacity="0" cx="116" cy="9.5" r="8.6" />
       </g>
     </g>
     <path d={tilde.d} data-logo-tilde />
