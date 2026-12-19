@@ -9,12 +9,15 @@ import { site } from '../data/site';
 import { EXTRA, PRODUCTOS } from '../data/textos-extra';
 import { UI, enlace, type Idioma } from '../data/i18n';
 import { url } from '../lib/url';
+import { PR_UI, PR_FILAS } from '../data/productos-extra';
 interface Props { idioma: Idioma }
 const { idioma } = Astro.props;
 const x = EXTRA[idioma].productos;
 const ui = UI[idioma];
 const tel = site.telefonos[0];
 const claros = ['cristalino', 'arena', 'aguamarina', 'niebla'];
+const pu = PR_UI[idioma];
+const formulario = `${enlace('contacto', idioma)}?motivo=productos#formulario`;
 ---
 <Base titulo={`${ui.productos} ${ui.enBarbate}`} descripcion={EXTRA[idioma].metaProductos} idioma={idioma} pagina="productos" clara>
   <CabezaPagina idioma={idioma} eb={x.eb} h1={x.h1} lead={x.leadPagina} migas={[{ texto: ui.productos }]} />
@@ -29,23 +32,41 @@ const claros = ['cristalino', 'arena', 'aguamarina', 'niebla'];
             <span class="num pr__n">0{i + 1}.</span>
             <h2 class="h2">{p.textos[idioma].t}</h2>
             <p class="lead">{p.textos[idioma].p}</p>
+            <dl class="pr__ficha">
+              {PR_FILAS[p.id][idioma].map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+            </dl>
+            <div class="acciones pr__acciones">
+              <a class="btn btn--oceano" href={site.citas} target="_blank" rel="noopener">{ui.pideCita} <Icono n="flecha" t={18} grosor={2} /></a>
+              <span class="pr__o">{pu.llamanos} <a class="lnk num" href={tel.href}>{tel.texto}</a></span>
+            </div>
           </div>
         </article>
       ))}
-      <p class="pr__pregunta" data-r>{x.pregunta} <a class="lnk num" href={tel.href}>{tel.texto}</a></p>
+      <div class="pr__pregunta" data-r>
+        <p>{pu.pregunta}</p>
+        <a class="btn btn--linea" href={formulario}>{pu.escribenos} <Icono n="flecha" t={18} grosor={2} /></a>
+      </div>
     </div>
   </section>
   <CtaFinal idioma={idioma} />
 </Base>
 <style>
-  .pr { display: grid; gap: clamp(56px, 7vw, 120px); }
-  .pr__item { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 120px); align-items: center; }
+  .pr { display: grid; gap: clamp(72px, 9vw, 150px); }
+  .pr__item { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 112px); align-items: center; }
   .pr__item--inv .pr__foto { order: 2; }
-  .pr__foto { aspect-ratio: 4 / 5; max-height: 760px; width: 100%; border-radius: 0; background: var(--c); overflow: hidden; }
+  .pr__foto { aspect-ratio: 4 / 5; max-height: 680px; width: 100%; background: var(--c); overflow: hidden; }
   .pr__foto :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .pr__texto { display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
-  .pr__n { font-size: 14px; font-weight: 400; color: var(--tinta-2); }
-  .pr__pregunta { text-align: center; font-size: clamp(18px, 1.4vw, 22px); color: var(--tinta-2); }
-  .pr__pregunta .lnk { color: var(--oceano); margin-left: 6px; }
-  @media (max-width: 900px) { .pr__item { grid-template-columns: 1fr; } .pr__item--inv .pr__foto { order: 0; } }
+  .pr__texto { display: flex; flex-direction: column; gap: 20px; align-items: stretch; max-width: 560px; }
+  .pr__n { font-size: 15px; color: var(--tinta-2); }
+  /* Ficha en filas, como el directorio */
+  .pr__ficha { margin: 12px 0 0; border-top: 1px solid var(--oceano); }
+  .pr__ficha > div { display: grid; grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr); gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--linea); }
+  .pr__ficha dt { font-size: 15px; color: var(--tinta-2); padding-top: 2px; }
+  .pr__ficha dd { margin: 0; font-size: 17px; line-height: 1.45; }
+  .pr__acciones { margin-top: 16px; gap: 14px 22px; }
+  .pr__o { font-size: 15px; color: var(--tinta-2); }
+  .pr__o .lnk { color: var(--oceano); margin-left: 4px; }
+  .pr__pregunta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 28px; padding-top: clamp(40px, 5vw, 72px); border-top: 1px solid var(--linea); text-align: center; font-size: clamp(19px, 1.5vw, 24px); color: var(--oceano); }
+  @media (max-width: 900px) { .pr__item { grid-template-columns: 1fr; } .pr__item--inv .pr__foto { order: 0; } .pr__texto { max-width: none; } }
+  @media (max-width: 480px) { .pr__ficha > div { grid-template-columns: 1fr; gap: 4px; } .pr__acciones .btn { width: 100%; } }
 </style>

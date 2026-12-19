@@ -49,3 +49,8 @@ Producción: `SITE_URL=https://opticaandalus.com BASE_PATH=/ STAGING=false npm r
 - Textos legales (aviso legal, privacidad, cookies).
 - Marcas y fotos de producto (gafas, sol, lentillas) para la página de productos.
 - Confirmar con Almudena el alcance exacto de la revisión para el carnet de conducir.
+
+## Pendiente (formulario y productos)
+- Formulario de contacto: en GitHub Pages abre el correo del visitante con el mensaje redactado. Al pasar a LucusHost, poner en `site.formulario` la dirección del script de envío (PHP) para que llegue directo a contacto@opticaandalus.com.
+- Faltan las páginas legales (aviso legal, política de privacidad y cookies); el formulario ya muestra la primera capa de información de protección de datos.
+- Validar con Almudena la ficha de productos (`src/data/productos-extra.ts`): tipos de cristales y de lentillas que trabaja.

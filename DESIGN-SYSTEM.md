@@ -83,5 +83,8 @@ Fondo blanco por defecto. Colores planos: sin degradados (el hero es cristalino 
 - Fuente latina precargada. Imágenes por debajo de la primera pantalla en `loading="lazy"`.
 - Preguntas frecuentes con `<details>` nativo: chevron de estilo Google al final de la fila, a la derecha, que gira al abrir; apertura animada como mejora progresiva y datos estructurados `FAQPage`.
 - Párrafos sin guiones de partición (salvo en alemán).
+- Migas: camino de texto «Inicio / Página», nunca botones; la actual en océano.
+- Productos: cada familia con foto 4:5, número, título, entradilla, ficha en filas (directorio) y «Pide tu cita» + «o llámanos al…».
+- Formulario de contacto (página Contacto, ancla #formulario): etiquetas visibles encima, campos cuadrados con borde, motivo en botones de opción en píldora, errores solo tras interactuar (en rojo con icono y texto), casilla de privacidad con primera capa de protección de datos desplegable. Se puede precargar el motivo con ?motivo=cita|productos|lentillas|otro.
 - Foco visible, enlace «saltar al contenido» y objetivos táctiles de 24 px o más.
 - Antes de publicar se revisan las 40 páginas, en escritorio y móvil: sin errores, enlaces rotos ni desbordes.

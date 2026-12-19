@@ -16,6 +16,9 @@ export const site = {
   email: 'contacto@opticaandalus.com',
   /** Sistema de citas propio (DonDigital). */
   citas: 'https://citas.opticaandalus.com',
+  // Dirección que recibe el formulario de contacto (POST). Vacía mientras la web esté en GitHub Pages:
+  // entonces el formulario abre el correo del visitante con el mensaje ya escrito.
+  formulario: '',
   rutas: {
     google: 'https://www.google.com/maps/search/?api=1&query=%C3%93ptica+Andalus,+C%2F+P%C3%ADo+XII+13,+11160+Barbate,+C%C3%A1diz',
     apple: 'https://maps.apple.com/?q=%C3%93ptica+Andalus&address=C%2F+P%C3%ADo+XII+13,+11160+Barbate,+C%C3%A1diz',

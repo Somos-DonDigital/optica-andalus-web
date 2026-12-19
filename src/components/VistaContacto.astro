@@ -1,8 +1,9 @@
 ---
-/** Contacto: teléfono, correo, dirección, cita online y horario de citas. */
+/** Contacto: teléfono, correo, dirección, cita online, horario de citas y formulario. */
 import Base from '../layouts/Base.astro';
 import CabezaPagina from './CabezaPagina.astro';
 import Icono from './Icono.astro';
+import FormContacto from './FormContacto.astro';
 import { site } from '../data/site';
 import { TEXTOS } from '../data/textos';
 import { UI, type Idioma } from '../data/i18n';
@@ -32,6 +33,7 @@ const ui = UI[idioma];
       </dl>
     </div>
   </section>
+  <FormContacto idioma={idioma} />
 </Base>
 <style>
   .ct { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 48px clamp(40px, 6vw, 112px); align-items: start; }

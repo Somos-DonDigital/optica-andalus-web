@@ -1,0 +1,285 @@
+---
+/**
+ * Formulario de contacto (Modern Web Guidance: forms, required-field-feedback, validate-input-after-interaction).
+ * - Etiquetas visibles encima del campo, autocomplete e inputmode, errores solo tras interactuar (:user-invalid),
+ *   aria-invalid sincronizado, foco al primer error, estado anunciado con role="status".
+ * - Motivo con radios (4 opciones), precargable con ?motivo=…
+ * - Antispam: campo trampa oculto. Primera capa de información de protección de datos.
+ * - Envío: POST a site.formulario si existe; si no, abre el correo del visitante con el mensaje redactado.
+ */
+import Icono from './Icono.astro';
+import { site } from '../data/site';
+import type { Idioma } from '../data/i18n';
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+
+const D = {
+  es: {
+    eb: 'Formulario', t: ['Escríbenos.', 'Te respondemos pronto.'], p: 'Cuéntanos qué necesitas y te contestamos por teléfono o por correo, como prefieras.',
+    req: 'Los campos con * son obligatorios.',
+    nombre: 'Nombre y apellidos', tel: 'Teléfono', email: 'Correo electrónico', motivo: 'Motivo', mensaje: 'Mensaje',
+    motivos: [['cita', 'Cita o revisión'], ['productos', 'Gafas o accesorios'], ['lentillas', 'Lentes de contacto'], ['otro', 'Otra consulta']],
+    hTel: 'Para llamarte si lo prefieres.', hMsg: 'Máximo 1.000 caracteres.',
+    eNombre: 'Escribe tu nombre.', eTel: 'Escribe un teléfono válido, por ejemplo 600 123 456.', eEmail: 'Escribe un correo con el formato nombre@ejemplo.es.', eMsg: 'Escribe tu mensaje.', ePriv: 'Marca la casilla para poder responderte.',
+    priv: 'He leído la información sobre protección de datos y acepto que usen mis datos para responder a mi consulta.',
+    rgpd: [['Responsable', `${site.titular} (${site.nombre})`], ['Finalidad', 'Responder a tu consulta.'], ['Legitimación', 'Tu consentimiento.'], ['Destinatarios', 'No se ceden a terceros.'], ['Derechos', `Acceso, rectificación, supresión y demás, escribiendo a ${site.email}.`]],
+    rgpdT: 'Protección de datos', enviar: 'Enviar mensaje', enviando: 'Enviando…',
+    ok: 'Gracias. Hemos recibido tu mensaje y te responderemos pronto.', okCorreo: 'Se ha abierto tu correo con el mensaje listo. Solo tienes que pulsar Enviar.', ko: 'No se ha podido enviar. Inténtalo de nuevo o llámanos al', error: 'Error',
+    asunto: 'Consulta desde la web', o: 'o llámanos al',
+  },
+  en: {
+    eb: 'Form', t: ['Write to us.', 'We will reply soon.'], p: 'Tell us what you need and we will get back to you by phone or email, whichever you prefer.',
+    req: 'Fields marked * are required.',
+    nombre: 'Full name', tel: 'Phone', email: 'Email', motivo: 'Reason', mensaje: 'Message',
+    motivos: [['cita', 'Appointment or eye test'], ['productos', 'Glasses or accessories'], ['lentillas', 'Contact lenses'], ['otro', 'Other']],
+    hTel: 'So we can call you if you prefer.', hMsg: 'Up to 1,000 characters.',
+    eNombre: 'Enter your name.', eTel: 'Enter a valid phone number, e.g. +44 7700 900123.', eEmail: 'Enter an email in the format name@example.com.', eMsg: 'Enter your message.', ePriv: 'Tick the box so we can reply.',
+    priv: 'I have read the data protection information and agree to my data being used to answer my enquiry.',
+    rgpd: [['Controller', `${site.titular} (${site.nombre})`], ['Purpose', 'To answer your enquiry.'], ['Legal basis', 'Your consent.'], ['Recipients', 'Not shared with third parties.'], ['Rights', `Access, rectification, erasure and more, by writing to ${site.email}.`]],
+    rgpdT: 'Data protection', enviar: 'Send message', enviando: 'Sending…',
+    ok: 'Thank you. We have received your message and will reply soon.', okCorreo: 'Your email app has opened with the message ready. Just press Send.', ko: 'It could not be sent. Please try again or call us on', error: 'Error',
+    asunto: 'Enquiry from the website', o: 'or call us on',
+  },
+  fr: {
+    eb: 'Formulaire', t: ['Écrivez-nous.', 'Nous répondons vite.'], p: 'Dites-nous ce dont vous avez besoin et nous vous répondrons par téléphone ou par e-mail, comme vous préférez.',
+    req: 'Les champs marqués * sont obligatoires.',
+    nombre: 'Nom et prénom', tel: 'Téléphone', email: 'E-mail', motivo: 'Motif', mensaje: 'Message',
+    motivos: [['cita', 'Rendez-vous ou examen'], ['productos', 'Lunettes ou accessoires'], ['lentillas', 'Lentilles de contact'], ['otro', 'Autre demande']],
+    hTel: 'Pour vous appeler si vous préférez.', hMsg: '1 000 caractères maximum.',
+    eNombre: 'Indiquez votre nom.', eTel: 'Indiquez un numéro valide, par ex. +33 6 12 34 56 78.', eEmail: 'Indiquez un e-mail au format nom@exemple.fr.', eMsg: 'Écrivez votre message.', ePriv: 'Cochez la case pour que nous puissions répondre.',
+    priv: 'J’ai lu les informations sur la protection des données et j’accepte leur utilisation pour répondre à ma demande.',
+    rgpd: [['Responsable', `${site.titular} (${site.nombre})`], ['Finalité', 'Répondre à votre demande.'], ['Base légale', 'Votre consentement.'], ['Destinataires', 'Aucune cession à des tiers.'], ['Droits', `Accès, rectification, effacement, etc., en écrivant à ${site.email}.`]],
+    rgpdT: 'Protection des données', enviar: 'Envoyer le message', enviando: 'Envoi…',
+    ok: 'Merci. Nous avons bien reçu votre message et vous répondrons vite.', okCorreo: 'Votre messagerie s’est ouverte avec le message prêt. Il suffit d’appuyer sur Envoyer.', ko: 'L’envoi a échoué. Réessayez ou appelez-nous au', error: 'Erreur',
+    asunto: 'Demande depuis le site', o: 'ou appelez-nous au',
+  },
+  de: {
+    eb: 'Formular', t: ['Schreiben Sie uns.', 'Wir antworten bald.'], p: 'Sagen Sie uns, was Sie brauchen – wir melden uns per Telefon oder E-Mail, wie Sie möchten.',
+    req: 'Mit * markierte Felder sind Pflichtfelder.',
+    nombre: 'Vor- und Nachname', tel: 'Telefon', email: 'E-Mail', motivo: 'Anliegen', mensaje: 'Nachricht',
+    motivos: [['cita', 'Termin oder Sehtest'], ['productos', 'Brillen oder Zubehör'], ['lentillas', 'Kontaktlinsen'], ['otro', 'Sonstiges']],
+    hTel: 'Damit wir Sie anrufen können, wenn Sie möchten.', hMsg: 'Höchstens 1.000 Zeichen.',
+    eNombre: 'Geben Sie Ihren Namen ein.', eTel: 'Geben Sie eine gültige Nummer ein, z. B. +49 151 23456789.', eEmail: 'Geben Sie eine E-Mail im Format name@beispiel.de ein.', eMsg: 'Schreiben Sie Ihre Nachricht.', ePriv: 'Kreuzen Sie das Feld an, damit wir antworten können.',
+    priv: 'Ich habe die Datenschutzhinweise gelesen und bin einverstanden, dass meine Daten zur Beantwortung meiner Anfrage verwendet werden.',
+    rgpd: [['Verantwortlich', `${site.titular} (${site.nombre})`], ['Zweck', 'Beantwortung Ihrer Anfrage.'], ['Rechtsgrundlage', 'Ihre Einwilligung.'], ['Empfänger', 'Keine Weitergabe an Dritte.'], ['Rechte', `Auskunft, Berichtigung, Löschung u. a. per E-Mail an ${site.email}.`]],
+    rgpdT: 'Datenschutz', enviar: 'Nachricht senden', enviando: 'Wird gesendet…',
+    ok: 'Danke. Wir haben Ihre Nachricht erhalten und antworten bald.', okCorreo: 'Ihr E-Mail-Programm wurde mit der fertigen Nachricht geöffnet. Drücken Sie einfach auf Senden.', ko: 'Senden nicht möglich. Bitte erneut versuchen oder rufen Sie uns an:', error: 'Fehler',
+    asunto: 'Anfrage über die Website', o: 'oder rufen Sie uns an:',
+  },
+}[idioma];
+const tel = site.telefonos[0];
+const accion = site.formulario || `mailto:${site.email}`;
+---
+<section class="sec sec--niebla fc" id="formulario" aria-labelledby="fc-titulo">
+  <div class="wrap fc__grid">
+    <div class="fc__intro" data-r>
+      <p class="eb">{D.eb}</p>
+      <h2 class="h2" id="fc-titulo">{D.t[0]}<br /><em>{D.t[1]}</em></h2>
+      <p class="lead">{D.p}</p>
+      <p class="fc__llama">{D.o} <a class="lnk num" href={tel.href}>{tel.texto}</a></p>
+    </div>
+
+    <form class="fc__form" action={accion} method="post" enctype={site.formulario ? undefined : 'text/plain'} novalidate={false}
+      data-form-contacto data-endpoint={site.formulario} data-email={site.email} data-asunto={D.asunto}
+      data-enviando={D.enviando} data-ok={D.ok} data-ok-correo={D.okCorreo} data-ko={`${D.ko} ${tel.texto}.`}
+      aria-describedby="fc-req" data-r>
+      <p id="fc-req" class="fc__req">{D.req}</p>
+
+      <div class="fc__campo">
+        <label for="fc-nombre">{D.nombre} <span aria-hidden="true">*</span></label>
+        <input id="fc-nombre" name="nombre" type="text" autocomplete="name" required maxlength="100" enterkeyhint="next" data-error="fc-e-nombre" />
+        <p id="fc-e-nombre" class="fc__error"><span role="img" aria-label={D.error}>!</span> {D.eNombre}</p>
+      </div>
+
+      <div class="fc__dos">
+        <div class="fc__campo">
+          <label for="fc-tel">{D.tel}</label>
+          <input id="fc-tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" pattern="[+0-9 ()\-]{9,20}" enterkeyhint="next" data-error="fc-e-tel" />
+          <p id="fc-e-tel" class="fc__error"><span role="img" aria-label={D.error}>!</span> {D.eTel}</p>
+        </div>
+        <div class="fc__campo">
+          <label for="fc-email">{D.email} <span aria-hidden="true">*</span></label>
+          <input id="fc-email" name="email" type="email" autocomplete="email" required maxlength="120" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" data-error="fc-e-email" />
+          <p id="fc-e-email" class="fc__error"><span role="img" aria-label={D.error}>!</span> {D.eEmail}</p>
+        </div>
+      </div>
+
+      <fieldset class="fc__motivos">
+        <legend>{D.motivo}</legend>
+        <div class="fc__opciones">
+          {D.motivos.map(([v, t], i) => (
+            <label class="fc__op"><input type="radio" name="motivo" value={v} checked={i === 0} /> <span>{t}</span></label>
+          ))}
+        </div>
+      </fieldset>
+
+      <div class="fc__campo">
+        <label for="fc-msg">{D.mensaje} <span aria-hidden="true">*</span></label>
+        <span id="fc-h-msg" class="fc__ayuda">{D.hMsg}</span>
+        <textarea id="fc-msg" name="mensaje" rows="5" required maxlength="1000" aria-describedby="fc-h-msg" data-error="fc-e-msg"></textarea>
+        <p id="fc-e-msg" class="fc__error"><span role="img" aria-label={D.error}>!</span> {D.eMsg}</p>
+      </div>
+
+      <!-- Campo trampa para robots: oculto a personas y a lectores de pantalla -->
+      <div class="fc__trampa" aria-hidden="true">
+        <label for="fc-web">Web</label>
+        <input id="fc-web" name="web" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <details class="fc__rgpd">
+        <summary>{D.rgpdT}</summary>
+        <dl>{D.rgpd.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      </details>
+
+      <div class="fc__check">
+        <input id="fc-priv" name="privacidad" type="checkbox" value="si" required data-error="fc-e-priv" />
+        <label for="fc-priv">{D.priv} <span aria-hidden="true">*</span></label>
+        <p id="fc-e-priv" class="fc__error"><span role="img" aria-label={D.error}>!</span> {D.ePriv}</p>
+      </div>
+
+      <div class="fc__pie">
+        <button class="btn btn--oceano" type="submit">{D.enviar} <Icono n="flecha" t={18} grosor={2} /></button>
+        <p class="fc__estado" role="status" data-estado></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
+  .fc__grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 48px clamp(40px, 6vw, 112px); align-items: start; }
+  .fc__intro { display: flex; flex-direction: column; gap: 20px; }
+  .fc__intro .h2 { font-size: clamp(30px, 3.6vw, 60px); }
+  .fc__llama { color: var(--tinta-2); font-size: 16px; }
+  .fc__llama .lnk { color: var(--oceano); margin-left: 4px; }
+
+  .fc__form { display: flex; flex-direction: column; gap: 26px; border-top: 1px solid var(--oceano); padding-top: 28px; }
+  .fc__req { font-size: 14px; color: var(--tinta-2); }
+  .fc__dos { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 24px; }
+  .fc__campo { display: flex; flex-direction: column; gap: 6px; }
+  .fc__campo > label, .fc__motivos legend { font-size: 15px; color: var(--oceano); }
+  .fc__ayuda { font-size: 13px; color: var(--tinta-2); }
+  .fc__form input:not([type="radio"], [type="checkbox"]), .fc__form textarea {
+    font: inherit; font-size: max(1rem, 1em); color: var(--oceano); width: 100%; min-height: 52px; padding: 13px 16px;
+    background: #fff; border: 1px solid #7e93a3; border-radius: 0; transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .fc__form textarea { resize: vertical; min-height: 150px; line-height: 1.5; }
+  .fc__form input:hover, .fc__form textarea:hover { border-color: var(--oceano); }
+  .fc__form :is(input, textarea):focus-visible { outline: 2px solid var(--oceano); outline-offset: 2px; border-color: var(--oceano); }
+
+  /* Errores solo tras interactuar o al intentar enviar */
+  .fc__error { display: none; align-items: center; gap: 8px; font-size: 14px; color: #b3261e; }
+  .fc__error span { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #b3261e; color: #fff; font-size: 12px; flex: none; }
+  .fc__form :is(input, textarea):user-invalid { border-color: #b3261e; background: #fdf1f0; }
+  .fc__form :is(input, textarea):user-invalid ~ .fc__error { display: flex; }
+
+  .fc__motivos { border: 0; margin: 0; padding: 0; }
+  .fc__motivos legend { padding: 0; margin-bottom: 10px; }
+  .fc__opciones { display: flex; flex-wrap: wrap; gap: 10px; }
+  .fc__op { position: relative; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px 0 16px; border: 1px solid #7e93a3; border-radius: 999px; background: #fff; cursor: pointer; font-size: 15px; transition: border-color 0.2s, background 0.2s, color 0.2s; }
+  .fc__op input { accent-color: var(--oceano); width: 18px; height: 18px; margin: 0; }
+  .fc__op:hover { border-color: var(--oceano); }
+  .fc__op:has(input:checked) { background: var(--oceano); border-color: var(--oceano); color: #fff; }
+  .fc__op:has(input:checked) input { accent-color: #fff; }
+  .fc__op:has(input:focus-visible) { outline: 2px solid var(--oceano); outline-offset: 3px; }
+
+  .fc__trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  .fc__rgpd { border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
+  .fc__rgpd summary { cursor: pointer; padding: 14px 0; font-size: 15px; color: var(--oceano); list-style-position: inside; }
+  .fc__rgpd dl { margin: 0 0 14px; font-size: 14px; }
+  .fc__rgpd dl > div { display: grid; grid-template-columns: minmax(0, 0.35fr) minmax(0, 1fr); gap: 16px; padding: 6px 0; }
+  .fc__rgpd dt { color: var(--tinta-2); }
+  .fc__rgpd dd { margin: 0; }
+
+  .fc__check { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; align-items: start; font-size: 15px; line-height: 1.45; }
+  .fc__check input { accent-color: var(--oceano); width: 22px; height: 22px; margin: 1px 0 0; }
+  .fc__check label { cursor: pointer; }
+  .fc__check .fc__error { grid-column: 1 / -1; }
+  .fc__check input:user-invalid ~ .fc__error { display: flex; }
+
+  .fc__pie { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+  .fc__estado { font-size: 15px; color: var(--oceano); }
+  .fc__estado:empty { display: none; }
+
+  @media (max-width: 900px) { .fc__grid { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .fc__dos { grid-template-columns: 1fr; } .fc__pie .btn { width: 100%; } }
+</style>
+
+<script>
+  // Visually-hidden announcer + aria-invalid en sincronía con :user-invalid (Modern Web Guidance)
+  const form = document.querySelector<HTMLFormElement>('[data-form-contacto]');
+  if (form) {
+    const estado = form.querySelector<HTMLElement>('[data-estado]')!;
+    const boton = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const campos = () => [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea')].filter((c) => c.name !== 'web');
+
+    // Motivo precargado desde la URL (?motivo=productos)
+    const motivo = new URLSearchParams(location.search).get('motivo');
+    if (motivo) form.querySelector<HTMLInputElement>(`input[name="motivo"][value="${CSS.escape(motivo)}"]`)?.click();
+
+    const anuncio = document.createElement('div');
+    anuncio.setAttribute('aria-live', 'polite');
+    anuncio.className = 'visualmente-oculto';
+    document.body.append(anuncio);
+    let tAnuncio: number | undefined;
+
+    const enlazaError = (el: HTMLElement, visible: boolean) => {
+      const id = el.dataset.error; if (!id) return;
+      const ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter((x) => x && x !== id);
+      if (visible) ids.push(id);
+      ids.length ? el.setAttribute('aria-describedby', ids.join(' ')) : el.removeAttribute('aria-describedby');
+    };
+    const anunciados = new WeakSet<Element>();
+    const sincroniza = (el: Element, anunciar = false) => {
+      if (!(el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) || !el.dataset.error) return;
+      let mal = false;
+      try { mal = el.matches(':user-invalid'); } catch { mal = !el.validity.valid && el.dataset.tocado === '1'; }
+      el.setAttribute('aria-invalid', String(mal));
+      enlazaError(el, mal);
+      if (mal && anunciar && !anunciados.has(el)) {
+        anunciados.add(el);
+        const txt = document.getElementById(el.dataset.error)?.textContent?.trim() || '';
+        clearTimeout(tAnuncio); anuncio.textContent = '';
+        tAnuncio = window.setTimeout(() => { anuncio.textContent = `${el.labels?.[0]?.textContent?.replace('*', '').trim() || ''}: ${txt}`; }, 500);
+      }
+      if (!mal) anunciados.delete(el);
+    };
+    campos().forEach((c) => sincroniza(c));
+    form.addEventListener('blur', (e) => { (e.target as HTMLElement).dataset.tocado = '1'; sincroniza(e.target as Element, true); }, true);
+    form.addEventListener('input', (e) => sincroniza(e.target as Element));
+    form.addEventListener('change', (e) => sincroniza(e.target as Element, true));
+    form.addEventListener('invalid', (e) => { anunciados.add(e.target as Element); (e.target as HTMLElement).dataset.tocado = '1'; sincroniza(e.target as Element); }, true);
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); campos().find((c) => !c.validity.valid)?.focus(); return; }
+      const datos = new FormData(form);
+      if (datos.get('web')) return; // robot
+      const endpoint = form.dataset.endpoint;
+      boton.disabled = true; estado.textContent = form.dataset.enviando || '';
+      try {
+        if (endpoint) {
+          const r = await fetch(endpoint, { method: 'POST', body: datos, headers: { Accept: 'application/json' } });
+          if (!r.ok) throw new Error(String(r.status));
+          estado.textContent = form.dataset.ok || '';
+          form.reset();
+        } else {
+          // Sin servidor (GitHub Pages): abre el correo del visitante con todo redactado
+          const motivoTxt = (form.querySelector<HTMLInputElement>('input[name="motivo"]:checked')?.nextElementSibling?.textContent || '').trim();
+          const cuerpo = [
+            `${datos.get('nombre')}`,
+            datos.get('telefono') ? `Tel.: ${datos.get('telefono')}` : '',
+            `${datos.get('email')}`,
+            `${motivoTxt}`, '', `${datos.get('mensaje')}`,
+          ].filter((l, i, a) => l !== '' || a[i - 1] !== '').join('\n');
+          location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(`${form.dataset.asunto} · ${motivoTxt}`)}&body=${encodeURIComponent(cuerpo)}`;
+          estado.textContent = form.dataset.okCorreo || '';
+        }
+      } catch {
+        estado.textContent = form.dataset.ko || '';
+      } finally {
+        boton.disabled = false;
+      }
+    });
+  }
+</script>

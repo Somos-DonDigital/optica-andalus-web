@@ -1,5 +1,5 @@
 ---
-/** Cabecera de página interior: fondo cristalino, migas en píldoras y titular en mayúsculas como el A4 y marcas de esquina. */
+/** Cabecera de página interior: fondo cristalino, migas como camino de texto (Inicio / Página) y titular en mayúsculas como el A4 y marcas de esquina. */
 import { UI, enlace, type Idioma } from '../data/i18n';
 interface Props { idioma: Idioma; eb: string; h1: readonly [string, string] | string[]; lead?: string; migas?: { texto: string; href?: string }[] }
 const { idioma, eb, h1, lead, migas = [] } = Astro.props;
@@ -9,8 +9,10 @@ const ui = UI[idioma];
   <span class="esquinas__e esquinas__e--bi">óptica</span><span class="esquinas__e esquinas__e--bd">andalus</span>
   <div class="wrap cp__cont">
     <nav class="migas" aria-label={ui.migas} data-a="aparece">
-      <a href={enlace('inicio', idioma)}>{ui.inicio}</a>
-      {migas.map((m) => (m.href ? <a href={m.href}>{m.texto}</a> : <span aria-current="page">{m.texto}</span>))}
+      <ol>
+        <li><a href={enlace('inicio', idioma)}>{ui.inicio}</a></li>
+        {migas.map((m) => <li>{m.href ? <a href={m.href}>{m.texto}</a> : <a href={Astro.url.pathname} aria-current="page">{m.texto}</a>}</li>)}
+      </ol>
     </nav>
     <p class="eb" data-a="aparece">{eb}</p>
     <h1 class="h1"><span class="ln"><span data-a="linea">{h1[0]}</span></span><span class="ln"><span data-a="linea"><em>{h1[1]}</em></span></span></h1>
