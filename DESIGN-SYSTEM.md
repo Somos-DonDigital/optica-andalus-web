@@ -36,8 +36,8 @@ Fondo blanco por defecto. Colores planos: sin degradados (el hero es cristalino 
 
 ## 4. Formas
 
-- **Todo cuadrado:** fotos, tarjetas de producto, flechas, iconos y avisos.
-- **Botones en píldora** (`border-radius: 999px`).
+- **Todo cuadrado:** fotos, tarjetas de producto, iconos y avisos.
+- **Botones en píldora** (`border-radius: 999px`) y **botones de icono redondos** (flechas de servicios y productos), como el del menú.
 - **Redondeado solo en el pie** (la página «descubre» el pie con esquinas redondeadas) **y en el menú.**
 - Prohibidas las cajas o tarjetas redondeadas con fondo para ordenar contenido.
 
@@ -81,7 +81,7 @@ Fondo blanco por defecto. Colores planos: sin degradados (el hero es cristalino 
 
 - Una sola `h1` por página, `lang` por idioma, títulos de menos de 70 caracteres y descripciones de 70 a 160.
 - Fuente latina precargada. Imágenes por debajo de la primera pantalla en `loading="lazy"`.
-- Preguntas frecuentes con `<details>` nativo: el signo «+» va junto a la pregunta y se convierte en «×» al abrir; apertura animada como mejora progresiva y datos estructurados `FAQPage`.
+- Preguntas frecuentes con `<details>` nativo: chevron de estilo Google al final de la fila, a la derecha, que gira al abrir; apertura animada como mejora progresiva y datos estructurados `FAQPage`.
 - Párrafos sin guiones de partición (salvo en alemán).
 - Foco visible, enlace «saltar al contenido» y objetivos táctiles de 24 px o más.
 - Antes de publicar se revisan las 40 páginas, en escritorio y móvil: sin errores, enlaces rotos ni desbordes.

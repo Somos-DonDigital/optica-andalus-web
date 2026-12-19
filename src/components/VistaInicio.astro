@@ -172,7 +172,7 @@ const tel = site.telefonos[0];
       <div class="faq">
         {x.faq.map((f) => (
           <details class="faq__item" data-r>
-            <summary><span>{f.q}</span><span class="faq__mas" aria-hidden="true"></span></summary>
+            <summary><span>{f.q}</span><svg class="faq__chev" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
             <p>{f.a}</p>
           </details>
         ))}
@@ -282,7 +282,7 @@ const tel = site.telefonos[0];
   .prod :global(.prod__img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; transition: transform 1.2s var(--ease); }
   .prod:hover :global(.prod__img) { transform: scale(1.06); }
   .prod__t { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: clamp(20px, 2vw, 30px); }
-  .prod__f { flex: none; width: 44px; height: 44px; border-radius: 0; display: grid; place-items: center; background: rgba(255, 255, 255, 0.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: var(--oceano); transition: transform 0.5s var(--ease), background 0.3s; }
+  .prod__f { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, 0.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: var(--oceano); transition: transform 0.5s var(--ease), background 0.3s; }
   .prod:hover .prod__f { transform: rotate(45deg); background: #fff; }
 
   /* Barbate y preguntas */

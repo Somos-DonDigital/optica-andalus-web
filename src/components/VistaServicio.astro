@@ -127,7 +127,7 @@ const meta = (() => {
       <div class="faq">
         {e.faq.map((f) => (
           <details class="faq__item" data-r>
-            <summary><span>{f.q}</span><span class="faq__mas" aria-hidden="true"></span></summary>
+            <summary><span>{f.q}</span><svg class="faq__chev" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
             <p>{f.a}</p>
           </details>
         ))}
