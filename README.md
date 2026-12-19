@@ -41,6 +41,8 @@ Producción: `SITE_URL=https://opticaandalus.com BASE_PATH=/ STAGING=false npm r
 - La sección «Cita online» muestra una maqueta animada del sistema de citas real (`MovilCitas.astro`).
 
 ## Pendiente
+
+- Validar con Almudena la información de cada servicio (`src/data/servicios-extra.ts`): duración, preparación, preguntas frecuentes y criterios de derivación al oftalmólogo. En especial: si la tonometría es de aire o de contacto y si la retinografía se hace sin dilatar.
 - Fotos y vídeos reales de la óptica y del equipo (se graban cuando estén rótulo, mostrador y stands). Ahora se usan los montajes de las aplicaciones.
 - Validar con Almudena los textos de los servicios y las traducciones.
 - Horario de apertura de la tienda (solo figura el horario de citas).

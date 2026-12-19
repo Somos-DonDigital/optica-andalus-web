@@ -8,6 +8,7 @@ import { site } from '../data/site';
 import { servicios } from '../data/servicios';
 import { UI, enlace, type Idioma } from '../data/i18n';
 import { url } from '../lib/url';
+import { SV_EXTRA, SV_UI } from '../data/servicios-extra';
 
 interface Props { idioma: Idioma; id: string }
 const { idioma, id } = Astro.props;
@@ -17,9 +18,11 @@ const x = s.textos[idioma];
 const ui = UI[idioma];
 const tel = site.telefonos[0];
 const otros = servicios.filter((o) => o.id !== id);
-// Titular a dos tonos: nombre del servicio + frase corta
+const e = SV_EXTRA[id][idioma];
+const u = SV_UI[idioma];
+const c = u.confianza;
 ---
-<Base titulo={`${x.nombre} ${ui.enBarbate}`} descripcion={`${x.nombre} ${ui.enBarbate}. ${x.lead}`} idioma={idioma} pagina={`servicio:${id}`} imagen={`img/servicios/${id}-1280.jpg`} clara>
+<Base titulo={`${x.nombre} ${ui.enBarbate}`} descripcion={`${x.nombre} ${ui.enBarbate}. ${x.lead}`} idioma={idioma} pagina={`servicio:${id}`} imagen={`img/servicios/${id}-1280.jpg`} faq={e.faq} clara>
   <CabezaPagina idioma={idioma} eb={`${String(i + 1).padStart(2, '0')} / ${String(servicios.length).padStart(2, '0')} · ${ui.servicios}`} h1={[x.nombre, x.corto]} lead={x.lead} migas={[{ texto: ui.servicios, href: enlace('inicio', idioma) + '#servicios' }, { texto: x.nombre }]}>
     <div class="acciones sv__acc" data-a="aparece">
       <a class="btn btn--oceano" href={site.citas} target="_blank" rel="noopener">{ui.pideCita} <Icono n="flecha" t={18} grosor={2} /></a>
@@ -39,11 +42,12 @@ const otros = servicios.filter((o) => o.id !== id);
     <img src={url(`img/servicios/${id}-2000.jpg`)} srcset={[1280, 2000, 3200].map((w) => `${url(`img/servicios/${id}-${w}.jpg`)} ${w}w`).join(', ')} sizes="100vw" width="3200" height="2133" alt={`${x.nombre} · Óptica Andalus, Barbate`} loading="lazy" decoding="async" data-paralaje="6" />
   </div>
 
+  <!-- CÓMO ES: los pasos -->
   <section class="sec sec--niebla">
     <div class="wrap">
       <ol class="sv__pasos">
         {x.pasos.map((p, n) => (
-          <li class="sv__paso" data-r style={`--c: var(--${s.color})`}>
+          <li class="sv__paso" data-r>
             <span class="sv__n num">0{n + 1}.</span>
             <h2 class="h3">{p.t}</h2>
             <p>{p.p}</p>
@@ -53,29 +57,91 @@ const otros = servicios.filter((o) => o.id !== id);
     </div>
   </section>
 
+  <!-- LO QUE CONVIENE SABER: ficha al estilo de la pieza «Directorio» -->
   <section class="sec">
-    <div class="wrap sv__cuando">
-      <h2 class="h2" data-r>{x.cuando.t}</h2>
-      <p class="lead" data-r>{x.cuando.p}</p>
+    <div class="wrap sv__dos">
+      <div>
+        <p class="eb" data-r>{u.fichaEb}</p>
+        <h2 class="h2" data-r>{u.fichaT}</h2>
+      </div>
+      <dl class="sv__ficha">
+        {e.ficha.map(([k, v]) => <div data-r><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
     </div>
   </section>
 
+  <!-- ¿ES PARA USTED? -->
+  <section class="sec sec--niebla">
+    <div class="wrap sv__dos">
+      <div>
+        <p class="eb" data-r>{u.senalesEb}</p>
+        <h2 class="h2" data-r>{x.cuando.t}</h2>
+        <p class="lead sv__lead" data-r>{x.cuando.p}</p>
+      </div>
+      <ul class="sv__senales">
+        {e.senales.map((t) => <li data-r><span class="sv__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>{t}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- CONFIANZA: Almudena -->
+  <section class="sec sec--cristalino sv__conf">
+    <div class="wrap sv__dos">
+      <div>
+        <p class="eb" data-r>{c.eb}</p>
+        <h2 class="h2" data-r>{c.t}</h2>
+        <div class="sv__firma" data-r>
+          <img src={url('img/almudena.jpg')} alt={c.firma} width="72" height="72" loading="lazy" />
+          <span><b>{c.firma}</b><small>{c.cargo}</small></span>
+        </div>
+      </div>
+      <div>
+        <p class="lead sv__conf-p" data-r>{c.p}</p>
+        <ul class="sv__puntos">
+          {c.puntos.map((t, n) => <li data-r><span class="num">0{n + 1}.</span>{t}</li>)}
+        </ul>
+        <div class="acciones sv__conf-acc" data-r>
+          <a class="btn btn--oceano" href={site.citas} target="_blank" rel="noopener">{ui.pideCita} <Icono n="flecha" t={18} grosor={2} /></a>
+          <a class="btn btn--linea sv__tel" href={tel.href}><Icono n="telefono" t={18} /> <span class="num">{tel.texto}</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREGUNTAS FRECUENTES (también en datos estructurados FAQPage) -->
+  <section class="sec">
+    <div class="wrap sv__dos">
+      <div>
+        <p class="eb" data-r>{u.faqEb}</p>
+        <h2 class="h2" data-r>{u.faqT}</h2>
+      </div>
+      <div class="faq">
+        {e.faq.map((f) => (
+          <details class="faq__item" data-r>
+            <summary><span>{f.q}</span><span class="faq__mas" aria-hidden="true"></span></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- OTROS SERVICIOS: la misma lista de la portada -->
   <section class="sec sec--niebla">
     <div class="wrap">
-      <p class="eb" data-r>{ui.otrosServicios}</p>
-      <div class="sv__otros">
-        {otros.map((o) => {
-          const n = servicios.indexOf(o) + 1;
-          return (
-            <a class="sv__otro" href={enlace(`servicio:${o.id}`, idioma)} data-r style={`--c: var(--${o.color})`}>
-              <span class="num sv__otro-n">0{n}.</span>
-              <span class="h3">{o.textos[idioma].nombre}</span>
-              <span class="sv__otro-c">{o.textos[idioma].corto}</span>
-              <span class="sv__otro-f"><Icono n="flecha" /></span>
+      <p class="eb sv__otros-eb" data-r>{u.otros}</p>
+      <ol class="lista">
+        {otros.map((o) => (
+          <li data-r>
+            <a class="lista__fila" href={enlace(`servicio:${o.id}`, idioma)} style={`--c: var(--${o.color})`}>
+              <span class="lista__n num">0{servicios.indexOf(o) + 1}.</span>
+              <span class="lista__nombre">{o.textos[idioma].nombre}</span>
+              <span class="lista__corto">{o.textos[idioma].corto}</span>
+              <span class="lista__flecha" aria-hidden="true"><Icono n="flecha" t={22} /></span>
             </a>
-          );
-        })}
-      </div>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
@@ -94,16 +160,31 @@ const otros = servicios.filter((o) => o.id !== id);
   .sv__paso { border-top: 1px solid var(--oceano); padding-top: 22px; display: flex; flex-direction: column; gap: 12px; }
   .sv__n { font-size: 14px; font-weight: 400; color: var(--tinta-2); margin-bottom: clamp(20px, 2.4vw, 40px); }
   .sv__paso p { color: var(--tinta-2); }
-  .sv__cuando { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 80px; align-items: end; }
-  .sv__otros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-  .sv__otro { position: relative; background: #fff; border-radius: var(--r-l); padding: 28px; display: flex; flex-direction: column; gap: 10px; min-height: 260px; transition: transform 0.5s var(--ease), background 0.3s, color 0.3s; }
-  .sv__otro:hover { transform: translateY(-6px); background: var(--c); color: #fff; }
-  .sv__otro-n { font-size: 13px; font-weight: 400; color: var(--tinta-2); margin-bottom: auto; }
-  .sv__otro-c { color: var(--tinta-2); font-size: 15px; }
-  .sv__otro:hover .sv__otro-n, .sv__otro:hover .sv__otro-c { color: rgba(255, 255, 255, 0.75); }
-  .sv__otro-f { position: absolute; right: 24px; top: 24px; transition: transform 0.5s var(--ease); }
-  .sv__otro:hover .sv__otro-f { transform: rotate(-45deg); }
-  @media (max-width: 1100px) { .sv__otros { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 900px) { .sv__que, .sv__cuando, .sv__pasos { grid-template-columns: 1fr; } .sv__paso { min-height: 0; } .sv__paso { padding-bottom: 24px; } }
-  @media (max-width: 560px) { .sv__otros { grid-template-columns: 1fr; } .sv__otro { min-height: 0; } .sv__otro-n { margin-bottom: 20px; } }
+  .sv__dos { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 40px clamp(40px, 6vw, 112px); align-items: start; }
+  .sv__lead { margin-top: 24px; }
+  /* Ficha como el organigrama del directorio: rótulo pequeño a la izquierda, valor a la derecha */
+  .sv__ficha { border-top: 1px solid var(--oceano); margin: 0; }
+  .sv__ficha div { display: grid; grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr); gap: 20px; padding: 22px 0; border-bottom: 1px solid var(--linea); }
+  .sv__ficha dt { font-size: 15px; color: var(--tinta-2); padding-top: 3px; }
+  .sv__ficha dd { margin: 0; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.4; letter-spacing: -0.01em; }
+  .sv__senales { border-top: 1px solid var(--oceano); }
+  .sv__senales li { display: flex; gap: 16px; align-items: flex-start; padding: 22px 0; border-bottom: 1px solid var(--linea); font-size: clamp(18px, 1.5vw, 22px); line-height: 1.4; }
+  .sv__check { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--oceano); display: grid; place-items: center; color: var(--oceano); margin-top: -2px; }
+  .sv__check svg { width: 16px; height: 16px; }
+  .sv__conf { color: var(--oceano); }
+  .sv__conf .h2 { hyphens: manual; -webkit-hyphens: manual; }
+  .sv__dos .h2 { font-size: clamp(30px, 3.6vw, 60px); }
+  .sv__otros-eb { margin-bottom: 24px; }
+  .sv__firma { display: flex; align-items: center; gap: 16px; margin-top: 36px; }
+  .sv__firma img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; }
+  .sv__firma b { display: block; font-weight: 400; font-size: 19px; }
+  .sv__firma small { font-size: 14px; color: #3d5868; }
+  .sv__conf-p { color: var(--oceano); max-width: none; }
+  .sv__puntos { margin-top: 28px; border-top: 1px solid var(--oceano); }
+  .sv__puntos li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 12px; padding: 18px 0; border-bottom: 1px solid rgba(18, 64, 87, 0.25); font-size: 18px; line-height: 1.45; }
+  .sv__puntos .num { font-size: 14px; padding-top: 3px; }
+  .sv__conf-acc { margin-top: 32px; }
+  .sv__tel { border-color: rgba(18, 64, 87, 0.3); }
+  @media (max-width: 900px) { .sv__dos { grid-template-columns: 1fr; } .sv__pasos { grid-template-columns: 1fr; gap: 28px; } .sv__que { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .sv__ficha div { grid-template-columns: 1fr; gap: 4px; } }
 </style>
