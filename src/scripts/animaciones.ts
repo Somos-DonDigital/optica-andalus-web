@@ -153,6 +153,21 @@ export function iniciarAnimaciones() {
   );
 
   /* ── Pie: aparece por debajo de la página (sube más despacio y se asienta) ── */
+  // Logo del pie: el símbolo se descubre, la tilde cae y las letras suben una a una (una vez, al verlo)
+  const logoPie = document.querySelector<SVGSVGElement>('[data-logo-pie]');
+  if (logoPie) {
+    const cuerpo = logoPie.querySelectorAll('[data-logo-cuerpo]');
+    const tilde = logoPie.querySelector('[data-logo-tilde]');
+    const letras = logoPie.querySelectorAll('[data-logo-letra]');
+    gsap.set(cuerpo, { clipPath: 'inset(0% 100% 0% 0%)' });
+    gsap.set(tilde, { y: -40, opacity: 0 });
+    gsap.set(letras, { y: 70 });
+    gsap.timeline({ scrollTrigger: { trigger: logoPie, start: 'top 92%', once: true } })
+      .to(cuerpo, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'expo.inOut' })
+      .to(tilde, { y: 0, opacity: 1, duration: 0.8, ease: 'back.out(3)' }, '-=0.35')
+      .to(letras, { y: 0, duration: 0.9, ease: 'expo.out', stagger: 0.045 }, '-=0.9');
+  }
+
   const pie = document.querySelector<HTMLElement>('[data-pie]');
   if (pie) {
     // El pie sale de debajo de la página. El desplazamiento se limita a la altura de pantalla y termina

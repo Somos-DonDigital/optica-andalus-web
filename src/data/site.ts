@@ -7,6 +7,8 @@ export const site = {
   titular: 'Rafael Mesa Lara',
   dominio: 'opticaandalus.com',
   direccion: { linea: 'C/ Pío XII, 13', cp: '11160', localidad: 'Barbate', provincia: 'Cádiz' },
+  // WhatsApp de la óptica (móvil de la tienda; pendiente de confirmar con Almudena)
+  whatsapp: 'https://wa.me/34665637688',
   telefonos: [
     { texto: '956 43 29 01', href: 'tel:+34956432901' },
     { texto: '665 63 76 88', href: 'tel:+34665637688' },

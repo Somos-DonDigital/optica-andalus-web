@@ -1,0 +1,35 @@
+---
+/**
+ * Logotipo horizontal del pie, separado en piezas para animarlo con GSAP (src/scripts/animaciones.ts):
+ * el cuerpo del símbolo «o–a» se descubre de izquierda a derecha, la tilde cae con un pequeño rebote
+ * y las letras de «óptica andalus» suben una a una desde su línea base.
+ * Las piezas salen del mismo trazado del manual (src/lib/logo.svg): no se redibuja nada.
+ */
+import logo from '../lib/logo.svg?raw';
+const vb = logo.match(/viewBox="([^"]+)"/)![1];
+const d = logo.match(/ d="([^"]+)"/)![1];
+type Sub = { d: string; b: [number, number, number, number] };
+const subs: Sub[] = d.split('M').filter((x) => x.trim()).map((x) => {
+  const n = (('M' + x).match(/-?\d+\.?\d*/g) || []).map(Number);
+  const xs = n.filter((_, i) => i % 2 === 0), ys = n.filter((_, i) => i % 2 === 1);
+  return { d: 'M' + x, b: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] };
+});
+// Un trazado que cabe dentro de otro es su hueco (letras con ojo): van juntos en la misma pieza
+const dentro = (a: Sub, b: Sub) => a !== b && a.b[0] >= b.b[0] && a.b[1] >= b.b[1] && a.b[2] <= b.b[2] && a.b[3] <= b.b[3];
+const piezas = subs.filter((s) => !subs.some((o) => dentro(s, o))).map((p) => ({ ...p, d: [p.d, ...subs.filter((s) => dentro(s, p)).map((s) => s.d)].join('') }));
+const FIN_ISO = 150; // el símbolo ocupa x < 150; las letras empiezan en x ≈ 174
+const iso = piezas.filter((p) => p.b[2] <= FIN_ISO);
+const tilde = iso.reduce((a, b) => (a.b[3] < b.b[3] ? a : b));
+const cuerpo = iso.filter((p) => p !== tilde);
+const letras = piezas.filter((p) => p.b[0] > FIN_ISO).sort((a, b) => a.b[0] - b.b[0]);
+interface Props { class?: string }
+const { class: clase } = Astro.props;
+---
+<svg class={clase} viewBox={vb} aria-hidden="true" data-logo-pie>
+  <defs><clipPath id="pie-letras"><rect x="150" y="0" width="420" height="90" /></clipPath></defs>
+  <g fill="currentColor" fill-rule="evenodd">
+    {cuerpo.map((p) => <path d={p.d} data-logo-cuerpo />)}
+    <path d={tilde.d} data-logo-tilde />
+    <g clip-path="url(#pie-letras)">{letras.map((p) => <path d={p.d} data-logo-letra />)}</g>
+  </g>
+</svg>

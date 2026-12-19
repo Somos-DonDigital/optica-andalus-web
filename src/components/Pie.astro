@@ -1,6 +1,7 @@
 ---
 /** Pie: contacto, servicios, horario de citas, datos sanitarios e idioma. */
 import Marca from './Marca.astro';
+import LogoAnimado from './LogoAnimado.astro';
 import { site } from '../data/site';
 import { EXTRA } from '../data/textos-extra';
 import { servicios } from '../data/servicios';
@@ -49,7 +50,7 @@ const lema = EXTRA[idioma].lema;
       </div>
     </div>
     <a class="pie__gigante" href={enlace('inicio', idioma)} aria-label={site.nombre}>
-      <Marca v="horizontal" class="pie__logo" />
+      <LogoAnimado class="pie__logo" />
     </a>
     <div class="pie__legal">
       <p>{ui.sanitario(s.nica, s.clasificacion, s.fecha)} · {ui.titular}: {site.titular}</p>

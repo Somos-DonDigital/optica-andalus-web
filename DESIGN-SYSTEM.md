@@ -6,6 +6,8 @@ Reglas cerradas con Gabriel (DonDigital). Se aplican a todas las páginas y en l
 
 - **Manual de identidad v7** y **aplicaciones de marca** (cartel A4 del mostrador y directorio). La web traslada ese lenguaje; no crea uno nuevo.
 - Logotipo: isotipo «ó-a», horizontal y apilado, en SVG extraído del manual. No se redibuja ni se recolorea fuera de la paleta.
+- Aplicaciones (estuche, gamuza…): isotipo con www.opticaandalus.com debajo, como en el manual (estuche en cristalino, gamuza en océano).
+- Los ojos del hero son el isotipo en plano: blanco en las lentes, iris aguamarina con filete océano, pupila océano hondo y un brillo blanco. Sin degradados.
 
 ## 2. Color
 
@@ -20,7 +22,7 @@ Reglas cerradas con Gabriel (DonDigital). Se aplican a todas las páginas y en l
 | Arena | `#BAAB96` | Acento de producto (gafas de sol) |
 | Avellana | `#4F4036` | Acento puntual |
 
-Fondo blanco por defecto. Nada de degradados llamativos ni colores fuera de esta paleta.
+Fondo blanco por defecto. Colores planos: sin degradados (el hero es cristalino liso) y nada fuera de esta paleta.
 
 ## 3. Tipografía
 
@@ -49,6 +51,9 @@ Fondo blanco por defecto. Nada de degradados llamativos ni colores fuera de esta
 - **Cabeceras de páginas interiores centradas**, como el A4. El hero de la portada va a la izquierda con los ojos a la derecha.
 - **Cierre de cada página:** el cartel A4 (titular en mayúsculas, isotipo, «01. / 02.» y «¡Nos vemos pronto!»).
 - Siempre hay forma de contactar al final de cada sección importante: botón «Pide tu cita» y el teléfono.
+- En móvil y tableta, barra fija abajo (cuadrada, con filete) con WhatsApp, «Pide tu cita» y Llamar. Aparece tras la primera pantalla y se aparta al llegar al pie.
+- Un solo título por sección: nunca dos titulares grandes seguidos.
+- La cabecera de cada sección usa las mismas columnas que su contenido: el texto lateral arranca donde arrancan los nombres de la lista.
 
 ## 6. Fotografía
 
@@ -68,6 +73,7 @@ Fondo blanco por defecto. Nada de degradados llamativos ni colores fuera de esta
 ## 8. Movimiento
 
 - GSAP y Lenis: apariciones suaves, recortes de foto y el pie que sale de debajo.
+- Logo del pie animado una vez, al verlo: el símbolo se descubre, la tilde cae con un pequeño rebote y las letras suben una a una.
 - **`prefers-reduced-motion`:** sin desplazamientos, escalados ni giros; todo visible y estático.
 - **Nada se mueve solo indefinidamente:** la demostración de la app de citas tiene botón de pausa; el latido, el indicador «Descubre» y los parpadeos se repiten unas veces y paran.
 
@@ -75,6 +81,7 @@ Fondo blanco por defecto. Nada de degradados llamativos ni colores fuera de esta
 
 - Una sola `h1` por página, `lang` por idioma, títulos de menos de 70 caracteres y descripciones de 70 a 160.
 - Fuente latina precargada. Imágenes por debajo de la primera pantalla en `loading="lazy"`.
-- Preguntas frecuentes con `<details>` nativo, apertura animada como mejora progresiva y datos estructurados `FAQPage`.
+- Preguntas frecuentes con `<details>` nativo: el signo «+» va junto a la pregunta y se convierte en «×» al abrir; apertura animada como mejora progresiva y datos estructurados `FAQPage`.
+- Párrafos sin guiones de partición (salvo en alemán).
 - Foco visible, enlace «saltar al contenido» y objetivos táctiles de 24 px o más.
 - Antes de publicar se revisan las 40 páginas, en escritorio y móvil: sin errores, enlaces rotos ni desbordes.

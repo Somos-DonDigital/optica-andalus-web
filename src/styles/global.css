@@ -43,7 +43,10 @@ img, svg, video { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 button, input { font: inherit; color: inherit; }
 h1, h2, h3, h4 { margin: 0; font-weight: inherit; text-wrap: balance; overflow-wrap: break-word; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 10 4 4; }
-p { margin: 0; text-wrap: pretty; overflow-wrap: break-word; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 8 3 3; }
+/* Párrafos sin guiones de partición (se leen mejor); en alemán sí, por sus palabras compuestas */
+p { margin: 0; text-wrap: pretty; overflow-wrap: break-word; }
+:lang(de) p { -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 10 4 4; }
+.cabeza__lateral .lead { hyphens: manual; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* Sistema tipográfico de las aplicaciones de marca (A4 del mostrador y directorio):
@@ -115,9 +118,11 @@ html, body { background: var(--oceano-hondo); overflow-x: clip; }
 .sec--cristalino { background: var(--cristalino); }
 .sec--oceano { background: var(--oceano); color: #fff; }
 .sec--pegada { padding-top: 0; }
-.cabeza { display: flex; flex-wrap: wrap; gap: 28px 64px; justify-content: space-between; align-items: flex-end; margin-bottom: clamp(40px, 4vw, 64px); padding-bottom: clamp(24px, 2.4vw, 36px); border-bottom: 1px solid var(--oceano); }
-.cabeza__titulo { flex: 1 1 520px; max-width: 980px; }
-.cabeza__lateral { flex: 0 1 420px; }
+.cabeza { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) 56px; column-gap: clamp(40px, 6vw, 112px); row-gap: 28px; align-items: end; margin-bottom: clamp(40px, 4vw, 64px); padding-bottom: clamp(24px, 2.4vw, 36px); border-bottom: 1px solid var(--oceano); }
+/* Mismas columnas que la lista de servicios: el texto lateral arranca donde arrancan los nombres */
+.cabeza__titulo { grid-column: 1; }
+.cabeza__lateral { grid-column: 2 / -1; max-width: 560px; }
+@media (max-width: 900px) { .cabeza { grid-template-columns: 1fr; } .cabeza__titulo, .cabeza__lateral { grid-column: 1; } }
 .cabeza__lateral .lead { margin-bottom: 24px; }
 
 /* 4. COMPONENTES =========================================================== */
@@ -164,16 +169,6 @@ html, body { background: var(--oceano-hondo); overflow-x: clip; }
 @media (min-width: 901px) { .solo-movil { display: none !important; } }
 
 /* Lista de servicios y preguntas frecuentes: compartidas por la portada y las páginas de servicio */
-.faq__item { border-bottom: 1px solid var(--linea); }
-.faq h3 { padding-bottom: 8px; border-bottom: 1px solid var(--linea); margin-bottom: 0; }
-.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px 0; font-size: clamp(18px, 1.4vw, 22px); font-weight: 400; letter-spacing: -0.015em; }
-.faq summary::-webkit-details-marker { display: none; }
-.faq__mas { position: relative; flex: 0 0 36px; height: 36px; border-radius: 0; border: 1px solid var(--linea); transition: transform 0.4s var(--ease), background 0.3s; }
-.faq__mas::before, .faq__mas::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.5px; background: currentColor; transform: translate(-50%, -50%); }
-.faq__mas::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform 0.4s var(--ease); }
-.faq__item[open] .faq__mas { background: var(--oceano); color: #fff; border-color: var(--oceano); }
-.faq__item[open] .faq__mas::after { transform: translate(-50%, -50%) rotate(0deg); }
-.faq__item p { padding: 0 56px 24px 0; color: var(--tinta-2); font-size: 17px; }
 
 /* Lista de servicios como la «Cartera de servicios» del directorio: número a la izquierda,
    nombre en una segunda columna (alineada con la columna derecha de las secciones) y la frase corta debajo */
@@ -197,8 +192,22 @@ picture { display: contents; }
 /* Formas: todo cuadrado salvo los botones (píldora), el pie (la página que lo descubre) y el menú. */
 
 /* Preguntas frecuentes: apertura animada (mejora progresiva) solo si no se pide movimiento reducido */
+/* Apertura animada (mejora progresiva) */
 .faq__item::details-content { interpolate-size: allow-keywords; overflow: clip; contain: layout; }
 .faq__item:not([open])::details-content { block-size: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .faq__item::details-content { transition: block-size 0.35s cubic-bezier(0.16, 1, 0.3, 1), content-visibility 0.35s allow-discrete; }
 }
+
+/* Preguntas frecuentes: el signo va junto a la pregunta (no al otro extremo) y se convierte en × al abrir */
+.faq__item { border-bottom: 1px solid var(--linea); }
+.faq__item:first-child { border-top: 1px solid var(--oceano); }
+.faq summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: 18px; padding: 24px 0; font-size: clamp(18px, 1.4vw, 22px); font-weight: 400; letter-spacing: -0.015em; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary:hover { color: var(--tinta-2); }
+.faq__mas { order: -1; position: relative; flex: 0 0 16px; height: 16px; top: 2px; color: var(--oceano); }
+.faq__mas::before, .faq__mas::after { content: ''; position: absolute; left: 0; top: 50%; width: 16px; height: 1.5px; background: currentColor; }
+.faq__mas::after { rotate: 90deg; }
+.faq__item[open] .faq__mas { rotate: 45deg; }
+@media (prefers-reduced-motion: no-preference) { .faq__mas { transition: rotate 0.35s var(--ease); } }
+.faq__item p { padding: 0 0 26px 34px; color: var(--tinta-2); font-size: 17px; max-width: 62ch; }

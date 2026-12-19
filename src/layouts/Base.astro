@@ -10,6 +10,7 @@ import urbanistLatin from '@fontsource-variable/urbanist/files/urbanist-latin-wg
 import '../styles/global.css';
 import Cabecera from '../components/Cabecera.astro';
 import Pie from '../components/Pie.astro';
+import BarraMovil from '../components/BarraMovil.astro';
 import AvisoIdioma from '../components/AvisoIdioma.astro';
 import { CODIGOS, IDIOMAS, UI, alternativas, type Idioma, type Pagina } from '../data/i18n';
 import { site } from '../data/site';
@@ -81,6 +82,7 @@ const staging = import.meta.env.STAGING !== 'false';
     <main id="contenido" class="pagina" tabindex="-1"><slot /></main>
     <Pie idioma={idioma} pagina={pagina} />
     <AvisoIdioma idioma={idioma} alternativas={alt} />
+    <BarraMovil idioma={idioma} />
     <script>
       import { iniciarUI } from '../scripts/ui';
       import { iniciarAnimaciones } from '../scripts/animaciones';

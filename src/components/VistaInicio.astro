@@ -21,6 +21,13 @@ interface Props { idioma: Idioma }
 const { idioma } = Astro.props;
 const t = TEXTOS[idioma].inicio;
 /** Botón para parar la demostración animada de la app de citas */
+/** Título de la sección de preguntas frecuentes y ayuda final */
+const PREG = {
+  es: ['Lo que más', 'nos preguntan.', '¿No encuentras tu duda? Llámanos al'],
+  en: ['What people', 'ask us most.', 'Can’t find your question? Call us on'],
+  fr: ['Ce qu’on nous', 'demande le plus.', 'Votre question n’y est pas ? Appelez-nous au'],
+  de: ['Was man uns', 'am häufigsten fragt.', 'Ihre Frage ist nicht dabei? Rufen Sie uns an:'],
+};
 const PAUSA = { es: ['Pausar la demostración', 'Reanudar la demostración'], en: ['Pause the demo', 'Play the demo'], fr: ['Mettre la démo en pause', 'Reprendre la démo'], de: ['Demo anhalten', 'Demo fortsetzen'] };
 const x = EXTRA[idioma];
 const claros = ['cristalino', 'arena', 'aguamarina'];
@@ -158,12 +165,11 @@ const tel = site.telefonos[0];
   <section class="sec barbate" aria-labelledby="barbate-t">
     <div class="wrap barbate__cont">
       <div class="barbate__texto">
-        <p class="eb" data-r>{x.barbate.eb}</p>
-        <h2 id="barbate-t" class="h2" data-r>{x.barbate.h2[0]} <em>{x.barbate.h2[1]}</em></h2>
-        <p class="lead" data-r>{x.barbate.p}</p>
+        <p class="eb" data-r>{ui.preguntas}</p>
+        <h2 id="barbate-t" class="h2" data-r>{PREG[idioma][0]} <em>{PREG[idioma][1]}</em></h2>
+        <p class="barbate__ayuda" data-r>{PREG[idioma][2]} <a class="ul num" href={site.telefonos[0].href}>{site.telefonos[0].texto}</a></p>
       </div>
       <div class="faq">
-        <h3 class="eb" data-r>{ui.preguntas}</h3>
         {x.faq.map((f) => (
           <details class="faq__item" data-r>
             <summary><span>{f.q}</span><span class="faq__mas" aria-hidden="true"></span></summary>
@@ -180,6 +186,7 @@ const tel = site.telefonos[0];
       <div class="visita__texto">
         <p class="eb" data-r>{t.visita.eb}</p>
         <h2 id="visita-t" class="h2" data-r>{t.visita.h2[0]} <em>{t.visita.h2[1]}</em></h2>
+        <p class="lead visita__lead" data-r>{x.barbate.p}</p>
         <div class="acciones" data-r>
           <a class="btn btn--oceano" href={site.rutas.google} target="_blank" rel="noopener">{ui.comoLlegar} <Icono n="diagonal" t={18} grosor={2} /></a>
           <a class="btn btn--linea" href={enlace('contacto', idioma)}>{ui.contacto}</a>
@@ -232,7 +239,7 @@ const tel = site.telefonos[0];
 
 <style>
   /* Hero: océano hondo y el símbolo que mira */
-  .hero { position: relative; min-height: min(1000px, calc(100svh - 42px)); display: flex; flex-direction: column; justify-content: center; color: #fff; background: radial-gradient(110% 90% at 78% 42%, #dfe8f1 0%, var(--cristalino) 60%); color: var(--oceano); overflow: hidden; padding-top: calc(42px + 96px); }
+  .hero { position: relative; min-height: min(1000px, calc(100svh - 42px)); display: flex; flex-direction: column; justify-content: center; color: #fff; background: var(--cristalino); color: var(--oceano); overflow: hidden; padding-top: calc(42px + 96px); }
   .hero__cont { position: relative; z-index: 2; flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 96px); align-items: center; padding-block: clamp(24px, 4vw, 64px); }
   .hero__h1 { margin-bottom: 20px; }
   /* «Verás / qué bien.» siempre en dos líneas: cada línea sin cortes y el cuerpo
@@ -282,16 +289,8 @@ const tel = site.telefonos[0];
   .barbate__cont { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 140px); align-items: start; }
   .barbate__texto { display: flex; flex-direction: column; gap: 28px; position: sticky; top: 120px; }
   .barbate__texto .eb, .barbate__texto .h2 { margin-bottom: 0; }
-  .faq__item { border-bottom: 1px solid var(--linea); }
-  .faq h3 { padding-bottom: 8px; border-bottom: 1px solid var(--linea); margin-bottom: 0; }
-  .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px 0; font-size: clamp(18px, 1.4vw, 22px); font-weight: 400; letter-spacing: -0.015em; }
-  .faq summary::-webkit-details-marker { display: none; }
-  .faq__mas { position: relative; flex: 0 0 36px; height: 36px; border-radius: 0; border: 1px solid var(--linea); transition: transform 0.4s var(--ease), background 0.3s; }
-  .faq__mas::before, .faq__mas::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.5px; background: currentColor; transform: translate(-50%, -50%); }
-  .faq__mas::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform 0.4s var(--ease); }
-  .faq__item[open] .faq__mas { background: var(--oceano); color: #fff; border-color: var(--oceano); }
-  .faq__item[open] .faq__mas::after { transform: translate(-50%, -50%) rotate(0deg); }
-  .faq__item p { padding: 0 56px 24px 0; color: var(--tinta-2); font-size: 17px; }
+  .barbate__ayuda { color: var(--tinta-2); font-size: 17px; }
+  .visita__lead { margin: 20px 0 32px; }
 
   /* Lista de servicios */
 
