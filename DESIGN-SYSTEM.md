@@ -73,7 +73,7 @@ Fondo blanco por defecto. Colores planos: sin degradados (el hero es cristalino 
 ## 8. Movimiento
 
 - GSAP y Lenis: apariciones suaves, recortes de foto y el pie que sale de debajo.
-- Logo del pie: entrada al verlo (el símbolo se descubre, la tilde cae y las letras suben una a una) y luego movimiento continuo de firma: cada ~3,5 s la tilde salta, el símbolo acusa el golpe y las letras hacen una ola. Solo corre con el pie a la vista.
+- Logo del pie: entrada al verlo (el símbolo se descubre, la tilde cae y las letras suben) y después una pequeña historia en bucle, cada ~4 s de pausa: le salen ojos (los del hero) y mira; se le caen las gafas y fuerza la vista; las gafas vuelven y ve bien; los dos aros se abrazan y la tilde se hace corazón; todo vuelve al logo. Las piezas son el trazado del manual partido con recortes, sin redibujar. Solo corre con el pie a la vista.
 - **`prefers-reduced-motion`:** sin desplazamientos, escalados ni giros; todo visible y estático.
 - **Nada se mueve solo indefinidamente** (excepción: el logo del pie, que es de firma y para fuera de pantalla): la demostración de la app de citas tiene botón de pausa; el latido, el indicador «Descubre» y los parpadeos se repiten unas veces y paran.
 
