@@ -21,8 +21,16 @@ const otros = servicios.filter((o) => o.id !== id);
 const e = SV_EXTRA[id][idioma];
 const u = SV_UI[idioma];
 const c = u.confianza;
+// Meta descripción de 155 caracteres como máximo: nombre + primera frase; si no cabe, se corta por palabras
+const meta = (() => {
+  const largo = `${x.nombre} ${ui.enBarbate}. ${x.lead}`;
+  if (largo.length <= 158) return largo;
+  const corta = `${x.nombre} ${ui.enBarbate}. ${x.lead.split(/(?<=\.)\s/)[0]}`;
+  if (corta.length <= 158 && corta.length >= 110) return corta;
+  return largo.slice(0, 154).replace(/\s+\S*$/, '') + '…';
+})();
 ---
-<Base titulo={`${x.nombre} ${ui.enBarbate}`} descripcion={`${x.nombre} ${ui.enBarbate}. ${x.lead}`} idioma={idioma} pagina={`servicio:${id}`} imagen={`img/servicios/${id}-1280.jpg`} faq={e.faq} clara>
+<Base titulo={`${x.nombre} ${ui.enBarbate}`} descripcion={meta} idioma={idioma} pagina={`servicio:${id}`} imagen={`img/servicios/${id}-1280.jpg`} faq={e.faq} clara>
   <CabezaPagina idioma={idioma} eb={`${String(i + 1).padStart(2, '0')} / ${String(servicios.length).padStart(2, '0')} · ${ui.servicios}`} h1={[x.nombre, x.corto]} lead={x.lead} migas={[{ texto: ui.servicios, href: enlace('inicio', idioma) + '#servicios' }, { texto: x.nombre }]}>
     <div class="acciones sv__acc" data-a="aparece">
       <a class="btn btn--oceano" href={site.citas} target="_blank" rel="noopener">{ui.pideCita} <Icono n="flecha" t={18} grosor={2} /></a>

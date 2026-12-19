@@ -14,58 +14,37 @@ const ui = UI[idioma];
 <Base titulo={ui.contacto} descripcion={TEXTOS[idioma].meta.contacto} idioma={idioma} pagina="contacto" clara>
   <CabezaPagina idioma={idioma} eb={t.eb} h1={t.h1} lead={t.lead} migas={[{ texto: ui.contacto }]} />
 
+  <!-- Contacto en el lenguaje del directorio: cita online a la izquierda, datos en filas con filete a la derecha -->
   <section class="sec">
     <div class="wrap ct">
-      <a class="ct__tarjeta ct__tarjeta--cita sobre-oscuro" href={site.citas} target="_blank" rel="noopener" data-r>
-        <span class="ct__icono"><Icono n="calendario" t={26} /></span>
-        <span class="h2">{t.cita.t}</span>
-        <span class="ct__p">{t.cita.p}</span>
-        <span class="btn btn--cristalino">{ui.pideCita} <Icono n="flecha" t={18} grosor={2} /></span>
-      </a>
-      <div class="ct__tarjeta" data-r>
-        <span class="ct__icono"><Icono n="telefono" t={24} /></span>
-        <p class="eb">{t.llama}</p>
-        {site.telefonos.map((x) => <a class="ct__dato num ul" href={x.href}>{x.texto}</a>)}
+      <div class="ct__cita" data-r>
+        <p class="eb">{ui.citaOnline}</p>
+        <h2 class="h2">{t.cita.t}</h2>
+        <p class="lead ct__p">{t.cita.p}</p>
+        <a class="btn btn--oceano" href={site.citas} target="_blank" rel="noopener">{ui.pideCita} <Icono n="flecha" t={18} grosor={2} /></a>
       </div>
-      <div class="ct__tarjeta" data-r>
-        <span class="ct__icono"><Icono n="correo" t={24} /></span>
-        <p class="eb">{t.escribe}</p>
-        <a class="ct__dato ct__dato--s ul" href={`mailto:${site.email}`}>{site.email}</a>
-      </div>
-      <div class="ct__tarjeta" data-r>
-        <span class="ct__icono"><Icono n="mapa" t={24} /></span>
-        <p class="eb">{t.visita}</p>
-        <address class="ct__dato ct__dato--s">{site.direccion.linea}<br />{site.direccion.cp} {site.direccion.localidad} ({site.direccion.provincia})</address>
-        <div class="acciones">
-          <a class="btn btn--oceano btn--s" href={site.rutas.google} target="_blank" rel="noopener">Google Maps <Icono n="diagonal" t={16} grosor={2} /></a>
-          <a class="btn btn--linea btn--s" href={site.rutas.apple} target="_blank" rel="noopener">Apple Maps</a>
-        </div>
-      </div>
-      <div class="ct__tarjeta ct__tarjeta--horario" data-r>
-        <p class="eb">{ui.horarioCitas}</p>
-        <dl>{ui.horario.map(([d, h]) => <div><dt>{d}</dt><dd>{h}</dd></div>)}</dl>
-      </div>
+      <dl class="ct__datos">
+        <div data-r><dt>{t.llama}</dt><dd>{site.telefonos.map((x) => <a class="ul num" href={x.href}>{x.texto}</a>)}</dd></div>
+        <div data-r><dt>{t.escribe}</dt><dd><a class="ul" href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+        <div data-r><dt>{t.visita}</dt><dd><address>{site.direccion.linea}<br />{site.direccion.cp} {site.direccion.localidad} ({site.direccion.provincia})</address>
+          <span class="ct__mapas"><a class="lnk" href={site.rutas.google} target="_blank" rel="noopener">Google Maps <Icono n="diagonal" t={14} grosor={2} /></a><a class="lnk" href={site.rutas.apple} target="_blank" rel="noopener">Apple Maps <Icono n="diagonal" t={14} grosor={2} /></a></span></dd></div>
+        <div data-r><dt>{ui.horarioCitas}</dt><dd>{ui.horario.map(([d, h]) => <span class="ct__h"><span>{d}</span><small>{h}</small></span>)}</dd></div>
+      </dl>
     </div>
   </section>
-
 </Base>
 <style>
-  .ct { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .ct__tarjeta { background: var(--niebla); border-radius: var(--r-l); padding: clamp(28px, 3vw, 44px); display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-  .ct__tarjeta .eb { margin: 0; }
-  .ct__icono { width: 56px; height: 56px; border-radius: 50%; background: #fff; display: grid; place-items: center; margin-bottom: 24px; }
-  .ct__tarjeta--cita { grid-row: span 2; background: var(--oceano); color: #fff; justify-content: flex-end; gap: 20px; min-height: 420px; transition: background 0.3s; }
-  .ct__tarjeta--cita:hover { background: var(--oceano-hondo); }
-  .ct__tarjeta--cita .ct__icono { background: var(--cristalino); color: var(--oceano); margin-bottom: auto; }
-  .ct__p { color: var(--sobre-oscuro-2); font-size: 18px; }
-  .ct__dato { font-size: clamp(24px, 2vw, 32px); font-weight: 400; letter-spacing: -0.02em; font-style: normal; line-height: 1.25; }
-  .ct__dato--s { font-size: clamp(18px, 1.4vw, 22px); word-break: break-word; }
-  .ct__tarjeta .acciones { margin-top: 12px; }
-  .ct__tarjeta--horario dl { margin: 8px 0 0; display: grid; gap: 12px; }
-  .ct__tarjeta--horario dt { font-weight: 400; }
-  .ct__tarjeta--horario dd { margin: 0; color: var(--tinta-2); }
-  .sec--pegada { padding-top: 0; }
-  .ct__foto { aspect-ratio: 1930 / 815; }
-  @media (max-width: 1000px) { .ct { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ct__tarjeta--cita { grid-column: 1 / -1; grid-row: auto; min-height: 320px; } }
-  @media (max-width: 600px) { .ct { grid-template-columns: 1fr; } .ct__foto { aspect-ratio: 4 / 3; } }
+  .ct { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 48px clamp(40px, 6vw, 112px); align-items: start; }
+  .ct__cita .h2 { font-size: clamp(30px, 3.6vw, 60px); }
+  .ct__p { margin: 20px 0 32px; }
+  .ct__datos { margin: 0; border-top: 1px solid var(--oceano); }
+  .ct__datos > div { display: grid; grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr); gap: 20px; padding: 24px 0; border-bottom: 1px solid var(--linea); }
+  .ct__datos dt { font-size: 15px; color: var(--tinta-2); padding-top: 4px; }
+  .ct__datos dd { margin: 0; display: flex; flex-direction: column; gap: 6px; font-size: clamp(19px, 1.6vw, 24px); line-height: 1.35; letter-spacing: -0.01em; }
+  .ct__datos address { font-style: normal; }
+  .ct__mapas { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 10px; font-size: 15px; }
+  .ct__h { display: flex; flex-direction: column; margin-bottom: 8px; }
+  .ct__h small { font-size: 15px; color: var(--tinta-2); }
+  @media (max-width: 900px) { .ct { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .ct__datos > div { grid-template-columns: 1fr; gap: 6px; } }
 </style>

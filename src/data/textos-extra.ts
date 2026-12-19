@@ -8,7 +8,7 @@ export interface Pregunta { q: string; a: string }
 
 export const EXTRA = {
   es: {
-    tituloInicio: 'Óptica en Barbate · Óptica Andalus | Revisión de la vista, gafas y lentillas',
+    tituloInicio: 'Óptica en Barbate · Vista, gafas y lentillas | Óptica Andalus',
     h1: 'Óptica en Barbate',
     lema: ['Verás', 'qué bien.'],
     razones: {
@@ -46,7 +46,7 @@ export const EXTRA = {
     metaProductos: 'Gafas graduadas, gafas de sol, lentes de contacto y accesorios en Barbate. Ven a Óptica Andalus, C/ Pío XII, 13.',
   },
   en: {
-    tituloInicio: 'Optician in Barbate · Óptica Andalus | Eye tests, glasses and contact lenses',
+    tituloInicio: 'Optician in Barbate · Eye tests and glasses | Óptica Andalus',
     h1: 'Optician in Barbate',
     lema: ['See the', 'difference.'],
     razones: {
@@ -84,7 +84,7 @@ export const EXTRA = {
     metaProductos: 'Prescription glasses, sunglasses, contact lenses and accessories in Barbate. Visit Óptica Andalus, C/ Pío XII, 13.',
   },
   fr: {
-    tituloInicio: 'Opticien à Barbate · Óptica Andalus | Examen de la vue, lunettes et lentilles',
+    tituloInicio: 'Opticien à Barbate · Vue, lunettes, lentilles | Óptica Andalus',
     h1: 'Opticien à Barbate',
     lema: ['Vous allez', 'bien voir.'],
     razones: {
@@ -122,7 +122,7 @@ export const EXTRA = {
     metaProductos: 'Lunettes de vue, lunettes de soleil, lentilles de contact et accessoires à Barbate. Óptica Andalus, C/ Pío XII, 13.',
   },
   de: {
-    tituloInicio: 'Optiker in Barbate · Óptica Andalus | Sehtest, Brillen und Kontaktlinsen',
+    tituloInicio: 'Optiker in Barbate · Sehtest und Brillen | Óptica Andalus',
     h1: 'Optiker in Barbate',
     lema: ['Sie werden', 'staunen.'],
     razones: {

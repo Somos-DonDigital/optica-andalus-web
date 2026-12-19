@@ -155,7 +155,9 @@ export function iniciarAnimaciones() {
   /* ── Pie: aparece por debajo de la página (sube más despacio y se asienta) ── */
   const pie = document.querySelector<HTMLElement>('[data-pie]');
   if (pie) {
-    gsap.fromTo(pie, { yPercent: -22 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: pie, start: 'top bottom', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true } });
+    // El pie sale de debajo de la página. El desplazamiento se limita a la altura de pantalla y termina
+    // cuando su parte de arriba está a la vista: así en móvil (pie muy alto) la cabecera del pie no queda oculta.
+    gsap.fromTo(pie, { y: () => -Math.min(pie.offsetHeight * 0.22, innerHeight * 0.3) }, { y: 0, ease: 'none', scrollTrigger: { trigger: pie, start: 'top bottom', end: 'top 35%', scrub: true, invalidateOnRefresh: true } });
   }
 
   /* ── Medidas siempre al día ───────────────────────────────────────── */
