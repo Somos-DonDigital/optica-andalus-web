@@ -165,7 +165,17 @@ export function iniciarAnimaciones() {
     gsap.timeline({ scrollTrigger: { trigger: logoPie, start: 'top 92%', once: true } })
       .to(cuerpo, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'expo.inOut' })
       .to(tilde, { y: 0, opacity: 1, duration: 0.8, ease: 'back.out(3)' }, '-=0.35')
-      .to(letras, { y: 0, duration: 0.9, ease: 'expo.out', stagger: 0.045 }, '-=0.9');
+      .to(letras, { y: 0, duration: 0.9, ease: 'expo.out', stagger: 0.045 }, '-=0.9')
+      .add(() => {
+        // Después, movimiento continuo: la tilde salta, el símbolo acusa el golpe y las letras hacen una ola.
+        // Solo corre con el pie a la vista (y nunca con movimiento reducido: este archivo no se ejecuta entonces).
+        const bucle = gsap.timeline({ repeat: -1, repeatDelay: 2.4 })
+          .to(tilde, { y: -18, rotation: -10, transformOrigin: '50% 100%', duration: 0.38, ease: 'power2.out' })
+          .to(tilde, { y: 0, rotation: 0, duration: 0.7, ease: 'bounce.out' })
+          .to(cuerpo, { scaleY: 0.955, transformOrigin: '50% 100%', duration: 0.12, ease: 'power1.out', yoyo: true, repeat: 1 }, '-=0.62')
+          .to(letras, { y: -9, duration: 0.26, ease: 'sine.out', stagger: { each: 0.035, yoyo: true, repeat: 1 } }, '-=0.6');
+        ScrollTrigger.create({ trigger: logoPie, start: 'top bottom', end: 'bottom top', onToggle: (st) => (st.isActive ? bucle.play() : bucle.pause()) });
+      });
   }
 
   const pie = document.querySelector<HTMLElement>('[data-pie]');
