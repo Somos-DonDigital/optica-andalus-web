@@ -19,7 +19,7 @@ const tel = site.telefonos[0];
 const otros = servicios.filter((o) => o.id !== id);
 // Titular a dos tonos: nombre del servicio + frase corta
 ---
-<Base titulo={`${x.nombre} ${ui.enBarbate}`} descripcion={`${x.nombre} ${ui.enBarbate}. ${x.lead}`} idioma={idioma} pagina={`servicio:${id}`} imagen={`img/servicios/${id}.jpg`} clara>
+<Base titulo={`${x.nombre} ${ui.enBarbate}`} descripcion={`${x.nombre} ${ui.enBarbate}. ${x.lead}`} idioma={idioma} pagina={`servicio:${id}`} imagen={`img/servicios/${id}-1280.jpg`} clara>
   <CabezaPagina idioma={idioma} eb={`${String(i + 1).padStart(2, '0')} / ${String(servicios.length).padStart(2, '0')} · ${ui.servicios}`} h1={[x.nombre, x.corto]} lead={x.lead} migas={[{ texto: ui.servicios, href: enlace('inicio', idioma) + '#servicios' }, { texto: x.nombre }]}>
     <div class="acciones sv__acc" data-a="aparece">
       <a class="btn btn--oceano" href={site.citas} target="_blank" rel="noopener">{ui.pideCita} <Icono n="flecha" t={18} grosor={2} /></a>
@@ -36,7 +36,7 @@ const otros = servicios.filter((o) => o.id !== id);
 
   <!-- Foto del servicio a todo el ancho, que se abre al hacer scroll (como en la portada) -->
   <div class="sv__img" data-a="recorte">
-    <img src={url(`img/servicios/${id}.jpg`)} alt={`${x.nombre} · Óptica Andalus, Barbate`} loading="lazy" decoding="async" data-paralaje="6" />
+    <img src={url(`img/servicios/${id}-2000.jpg`)} srcset={[1280, 2000, 3200].map((w) => `${url(`img/servicios/${id}-${w}.jpg`)} ${w}w`).join(', ')} sizes="100vw" width="3200" height="2133" alt={`${x.nombre} · Óptica Andalus, Barbate`} loading="lazy" decoding="async" data-paralaje="6" />
   </div>
 
   <section class="sec sec--niebla">
