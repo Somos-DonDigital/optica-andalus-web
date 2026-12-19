@@ -5,23 +5,40 @@
 function cabecera() {
   const cab = document.querySelector<HTMLElement>('[data-cab]');
   if (!cab) return;
+  // Pasado el hero, la cabecera pasa a píldora fija: se esconde al bajar y entra al subir.
+  // Al volver arriba, la píldora sale hacia arriba y la cabecera normal aparece con un fundido (sin saltos).
   const limite = () => (window.innerWidth > 900 ? 260 : 160);
-  let pendiente = false;
+  let pendiente = false, ultimoY = window.scrollY, saliendo = 0;
+  const sinTrans = (f: () => void) => { cab.classList.add('cab--sin-trans'); f(); void cab.offsetHeight; cab.classList.remove('cab--sin-trans'); };
   const actualizar = () => {
     pendiente = false;
-    const y = window.scrollY;
+    const y = window.scrollY, dy = y - ultimoY;
+    ultimoY = y;
     const fija = cab.classList.contains('cab--fija');
-    if (!fija && y > limite()) {
-      cab.classList.add('cab--sin-trans', 'cab--fija', 'cab--oculta');
-      void cab.offsetHeight;
-      cab.classList.remove('cab--sin-trans');
-      requestAnimationFrame(() => cab.classList.remove('cab--oculta'));
-    } else if (fija && y <= 4) {
-      cab.classList.remove('cab--fija', 'cab--oculta');
+    if (!fija) {
+      // Entra ya fija pero escondida: solo se verá al subir
+      if (y > limite()) sinTrans(() => cab.classList.add('cab--fija', 'cab--oculta'));
+      return;
     }
+    if (y <= limite()) {
+      if (saliendo) return;
+      cab.classList.add('cab--oculta');
+      saliendo = window.setTimeout(() => {
+        saliendo = 0;
+        if (window.scrollY > limite()) return;
+        sinTrans(() => cab.classList.remove('cab--fija', 'cab--oculta'));
+        cab.classList.add('cab--aparece');
+        void cab.offsetHeight;
+        cab.classList.remove('cab--aparece');
+      }, cab.classList.contains('cab--oculta') ? 0 : 380);
+      return;
+    }
+    if (saliendo) { clearTimeout(saliendo); saliendo = 0; }
+    if (dy > 4) cab.classList.add('cab--oculta');
+    else if (dy < -4) cab.classList.remove('cab--oculta');
   };
   addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(actualizar); } }, { passive: true });
-  actualizar();
+  if (window.scrollY > limite()) sinTrans(() => cab.classList.add('cab--fija'));
 }
 
 function menu() {

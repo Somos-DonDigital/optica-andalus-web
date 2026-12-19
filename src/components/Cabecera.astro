@@ -114,7 +114,7 @@ const tel = site.telefonos[0];
   .idioma b { color: #fff; }
   .idioma span { opacity: 0.4; }
 
-  .cab { position: absolute; top: 42px; left: 0; right: 0; z-index: 30; color: #fff; }
+  .cab { position: absolute; top: 42px; left: 0; right: 0; z-index: 30; color: #fff; transition: opacity 0.45s ease; }
   .cab--clara { color: var(--oceano); }
   .cab__cont { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 96px; transition: height 0.4s var(--ease); }
   .cab__logo { display: block; flex: none; }
@@ -131,8 +131,10 @@ const tel = site.telefonos[0];
   .cab--clara .cab__menu:hover { background: var(--oceano); color: #fff; }
 
   /* Al fijarse, la cabecera se recoge en una píldora flotante, más corta y centrada */
-  :global(.cab.cab--fija) { position: fixed; top: 12px; left: 0; right: 0; margin-inline: auto; width: min(980px, calc(100% - 24px)); border-radius: 999px; background: rgba(255, 255, 255, 0.86); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); color: var(--oceano); box-shadow: 0 0 0 1px var(--linea), 0 10px 30px -18px rgba(13, 51, 70, 0.35); transform: translateY(0); transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s; will-change: transform; }
-  :global(.cab.cab--fija.cab--oculta) { transform: translateY(calc(-100% - 20px)); box-shadow: none; transition-duration: 0.4s; transition-timing-function: cubic-bezier(0.4, 0, 1, 1); }
+  :global(.cab.cab--fija) { position: fixed; top: 12px; left: 0; right: 0; margin-inline: auto; width: min(980px, calc(100% - 24px)); border-radius: 999px; background: rgba(255, 255, 255, 0.86); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); color: var(--oceano); box-shadow: 0 0 0 1px var(--linea), 0 10px 30px -18px rgba(13, 51, 70, 0.35); transform: translateY(0); opacity: 1; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease; will-change: transform; }
+  :global(.cab.cab--fija.cab--oculta) { transform: translateY(calc(-100% - 24px)); opacity: 0; transition: transform 0.38s cubic-bezier(0.4, 0, 1, 1), opacity 0.3s ease 0.08s; }
+  :global(.cab.cab--aparece) { opacity: 0; transition: none; }
+  @media (prefers-reduced-motion: reduce) { :global(.cab.cab--fija), :global(.cab.cab--fija.cab--oculta) { transition: opacity 0.2s ease; transform: none; } :global(.cab.cab--fija.cab--oculta) { visibility: hidden; } }
   :global(.cab.cab--sin-trans) { transition: none !important; }
   :global(.cab--fija) .cab__cont { height: 60px; max-width: none; padding-inline: 26px 8px; }
   :global(.cab--fija) :global(.cab__marca) { height: 28px; }
