@@ -7,7 +7,7 @@ Reglas cerradas con Gabriel (DonDigital). Se aplican a todas las páginas y en l
 - **Manual de identidad v7** y **aplicaciones de marca** (cartel A4 del mostrador y directorio). La web traslada ese lenguaje; no crea uno nuevo.
 - Logotipo: isotipo «ó-a», horizontal y apilado, en SVG extraído del manual. No se redibuja ni se recolorea fuera de la paleta.
 - Aplicaciones (estuche, gamuza…): isotipo con www.opticaandalus.com debajo, como en el manual (estuche en cristalino, gamuza en océano).
-- Los ojos del hero son el isotipo en plano: blanco en las lentes, iris aguamarina con filete océano, pupila océano hondo y un brillo blanco. Sin degradados.
+- Los ojos del hero: isotipo con ojos blancos e iris realista (degradado y rayas), que siguen el cursor. Gabriel los prefiere así; es la única excepción a los colores planos.
 
 ## 2. Color
 
@@ -22,7 +22,7 @@ Reglas cerradas con Gabriel (DonDigital). Se aplican a todas las páginas y en l
 | Arena | `#BAAB96` | Acento de producto (gafas de sol) |
 | Avellana | `#4F4036` | Acento puntual |
 
-Fondo blanco por defecto. Colores planos: sin degradados (el hero es cristalino liso) y nada fuera de esta paleta.
+Fondo blanco por defecto. Colores planos: sin degradados (el hero es cristalino liso; solo el iris de los ojos lleva degradado) y nada fuera de esta paleta.
 
 ## 3. Tipografía
 
