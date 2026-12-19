@@ -20,8 +20,10 @@ const ui = UI[idioma];
 </section>
 <style>
   .cp { position: relative; overflow: hidden; background: var(--cristalino); color: var(--oceano); padding-top: calc(42px + 96px + clamp(40px, 6vw, 96px)); padding-bottom: clamp(56px, 7vw, 112px); }
-  .cp__cont { position: relative; }
-  .cp .h1 { font-size: clamp(38px, 6.4vw, 116px); max-width: 18ch; }
-  .cp__lead { margin-top: clamp(24px, 3vw, 40px); color: var(--oceano); opacity: 0.85; }
+  .cp__cont { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .cp :global(.migas) { justify-content: center; }
+  .cp :global(.acciones) { justify-content: center; }
+  .cp .h1 { font-size: clamp(38px, 6.4vw, 116px); max-width: 18ch; margin-inline: auto; }
+  .cp__lead { margin: clamp(24px, 3vw, 40px) auto 0; color: var(--oceano); opacity: 0.85; }
   @media (max-width: 900px) { .cp { padding-top: calc(42px + 80px + 32px); } }
 </style>

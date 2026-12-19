@@ -152,7 +152,8 @@ html, body { background: var(--oceano-hondo); overflow-x: clip; }
 .foto img { width: 100%; height: 100%; object-fit: cover; }
 
 /* Migas de pan */
-.migas { display: flex; gap: 8px; font-size: 14px; font-weight: 600; margin-bottom: 28px; overflow-x: auto; scrollbar-width: none; white-space: nowrap; mask-image: linear-gradient(90deg, #000 85%, transparent); }
+.migas { display: flex; gap: 8px; font-size: 14px; font-weight: 400; margin-bottom: 28px; overflow-x: auto; scrollbar-width: none; white-space: nowrap; max-width: 100%; }
+@media (max-width: 700px) { .migas { mask-image: linear-gradient(90deg, #000 85%, transparent); justify-content: flex-start !important; } }
 .migas::-webkit-scrollbar { display: none; }
 .migas a, .migas span { flex: none; padding: 8px 14px; border-radius: 999px; background: rgba(18, 64, 87, 0.08); }
 .migas a:hover { background: rgba(18, 64, 87, 0.16); }
@@ -171,21 +172,20 @@ html, body { background: var(--oceano-hondo); overflow-x: clip; }
 .faq__item[open] .faq__mas { background: var(--oceano); color: #fff; border-color: var(--oceano); }
 .faq__item[open] .faq__mas::after { transform: translate(-50%, -50%) rotate(0deg); }
 .faq__item p { padding: 0 56px 24px 0; color: var(--tinta-2); font-size: 17px; }
+
+/* Lista de servicios como la «Cartera de servicios» del directorio: número a la izquierda,
+   nombre en una segunda columna (alineada con la columna derecha de las secciones) y la frase corta debajo */
 .lista { border-top: 1px solid var(--linea); }
 .lista li { border-bottom: 1px solid var(--linea); }
-.lista__fila { position: relative; display: grid; grid-template-columns: 90px minmax(0, 1.2fr) minmax(0, 1fr) 56px; align-items: center; gap: 24px; padding: clamp(24px, 2.6vw, 40px) 0; isolation: isolate; }
+.lista__fila { position: relative; display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) 56px; grid-template-areas: 'n nombre f' 'n corto f'; align-items: center; column-gap: clamp(40px, 6vw, 112px); row-gap: 8px; padding: clamp(24px, 2.6vw, 40px) 0; isolation: isolate; }
 .lista__fila::before { content: ''; position: absolute; inset: 0 calc(var(--margen) * -0.5); z-index: -1; background: #fff; border-radius: var(--r-m); transform: scaleY(0.4); opacity: 0; transition: transform 0.5s var(--ease), opacity 0.3s; }
 .lista__fila:hover::before { transform: scaleY(1); opacity: 1; }
-.lista__n { font-size: 14px; font-weight: 400; color: var(--tinta-2); padding-left: 4px; }
-.lista__nombre { font-size: clamp(24px, 2.8vw, 48px); font-weight: 400; letter-spacing: -0.028em; line-height: 1.1; transition: transform 0.5s var(--ease); }
-.lista__fila:hover .lista__nombre { transform: translateX(10px); }
-.lista__corto { color: var(--tinta-2); font-size: 18px; }
-.lista__flecha { width: 56px; height: 56px; border-radius: 50%; border: 1px solid var(--linea); display: grid; place-items: center; transition: background 0.3s, color 0.3s, border-color 0.3s, transform 0.5s var(--ease); }
+.lista__n { grid-area: n; font-size: 15px; font-weight: 400; color: var(--tinta-2); padding-left: 4px; }
+.lista__nombre { grid-area: nombre; align-self: end; font-size: clamp(24px, 2.6vw, 44px); font-weight: 400; letter-spacing: -0.028em; line-height: 1.1; transition: transform 0.5s var(--ease); }
+.lista__corto { grid-area: corto; align-self: start; color: var(--tinta-2); font-size: 17px; transition: transform 0.5s var(--ease); }
+.lista__fila:hover .lista__nombre, .lista__fila:hover .lista__corto { transform: translateX(10px); }
+.lista__flecha { grid-area: f; width: 56px; height: 56px; border-radius: 50%; border: 1px solid var(--linea); display: grid; place-items: center; transition: background 0.3s, color 0.3s, border-color 0.3s, transform 0.5s var(--ease); }
 .lista__fila:hover .lista__flecha { background: var(--c); border-color: var(--c); color: #fff; transform: rotate(-45deg); }
-.lista__fila { grid-template-columns: 64px minmax(0, 1fr) 48px; }
-.lista__corto { display: none; }
-.lista__flecha { width: 48px; height: 48px; }
-.lista__fila { grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 14px; }
-.lista__flecha { width: 44px; height: 44px; }
-@media (max-width: 900px) { .lista__fila { grid-template-columns: 64px minmax(0, 1fr) 48px; } .lista__corto { display: none; } .lista__flecha { width: 48px; height: 48px; } }
-@media (max-width: 560px) { .lista__fila { grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 14px; } .lista__flecha { width: 44px; height: 44px; } }
+@media (max-width: 900px) { .lista__fila { grid-template-columns: 56px minmax(0, 1fr) 48px; column-gap: 16px; } .lista__flecha { width: 48px; height: 48px; } }
+@media (max-width: 560px) { .lista__fila { grid-template-columns: 40px minmax(0, 1fr) 44px; } .lista__corto { font-size: 15px; } .lista__flecha { width: 44px; height: 44px; } }
+.cabeza + .lista { border-top: 0; }
