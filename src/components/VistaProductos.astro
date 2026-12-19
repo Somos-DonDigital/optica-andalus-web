@@ -14,7 +14,7 @@ const { idioma } = Astro.props;
 const x = EXTRA[idioma].productos;
 const ui = UI[idioma];
 const tel = site.telefonos[0];
-const claros = ['cristalino', 'arena', 'aguamarina'];
+const claros = ['cristalino', 'arena', 'aguamarina', 'niebla'];
 ---
 <Base titulo={`${ui.productos} ${ui.enBarbate}`} descripcion={EXTRA[idioma].metaProductos} idioma={idioma} pagina="productos" clara>
   <CabezaPagina idioma={idioma} eb={x.eb} h1={x.h1} lead={x.leadPagina} migas={[{ texto: ui.productos }]} />

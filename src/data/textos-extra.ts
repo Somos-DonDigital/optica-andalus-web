@@ -178,7 +178,7 @@ export const PRODUCTOS: { id: string; dibujo: 'gafas' | 'sol' | 'lentilla' | 'es
     en: { t: 'Contact lenses', p: 'Contact lenses and care solutions, fitted by Almudena.' },
     fr: { t: 'Lentilles de contact', p: 'Lentilles et produits d’entretien, avec l’adaptation réalisée par Almudena.' },
     de: { t: 'Kontaktlinsen', p: 'Kontaktlinsen und Pflegemittel, angepasst von Almudena.' } } },
-  { id: 'accesorios', dibujo: 'estuche', color: 'oceano', textos: {
+  { id: 'accesorios', dibujo: 'estuche', color: 'niebla', textos: {
     es: { t: 'Accesorios', p: 'Estuches, fundas y gamuzas para llevar tus gafas siempre bien cuidadas.' },
     en: { t: 'Accessories', p: 'Cases, pouches and cleaning cloths to keep your glasses in perfect shape.' },
     fr: { t: 'Accessoires', p: 'Étuis, pochettes et chiffonnettes pour garder vos lunettes en parfait état.' },
