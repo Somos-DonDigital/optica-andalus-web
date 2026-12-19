@@ -35,7 +35,7 @@ Producción: `SITE_URL=https://opticaandalus.com BASE_PATH=/ STAGING=false npm r
 
 ## Imágenes
 - `familia-optica.jpg`: Gustavo Fring, Pexels (foto 5621833), licencia Pexels: uso comercial libre, sin atribución obligatoria.
-- `servicios/*-{1280,2000,3200}.jpg`: retratos editoriales de Unsplash (licencia Unsplash: uso comercial libre, sin atribución obligatoria), servidos con srcset para que se vean nítidos en pantallas retina. Examen visual photo-1544825470-60e99eef8a70, lentes de contacto photo-1595887543484-e4a94a97abf1, tonometría photo-1486649567693-aaa9b2e59385, biomicroscopía photo-1775338845696-3d6b1f5e2124, retinografía photo-1720575791688-645c1fe5a53e, carnet de conducir photo-1576715257057-78abf64186e3. Provisionales hasta tener las fotos de la sesión en la óptica.
+- `servicios/*-{1280,2000,3200}.jpg`: retratos editoriales de Unsplash (licencia Unsplash: uso comercial libre, sin atribución obligatoria), servidos con srcset para que se vean nítidos en pantallas retina. Examen visual photo-1544825470-60e99eef8a70, lentes de contacto photo-1595887543484-e4a94a97abf1, tonometría photo-1486649567693-aaa9b2e59385, biomicroscopía photo-1775338845696-3d6b1f5e2124, retinografía photo-1552942362-50ecec295033, carnet de conducir photo-1576715257057-78abf64186e3. Provisionales hasta tener las fotos de la sesión en la óptica.
 - `almudena.jpg`: retrato de Almudena del sistema de citas.
 - Bodegones de producto e instrumental: generados con Figma AI (provisionales hasta la grabación en la óptica).
 - La sección «Cita online» muestra una maqueta animada del sistema de citas real (`MovilCitas.astro`).
