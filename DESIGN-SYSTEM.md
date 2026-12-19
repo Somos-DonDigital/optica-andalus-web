@@ -38,7 +38,7 @@ Fondo blanco por defecto. Colores planos: sin degradados (el hero es cristalino 
 
 - **Todo cuadrado:** fotos, tarjetas de producto, iconos y avisos.
 - **Botones en píldora** (`border-radius: 999px`) y **botones de icono redondos** (flechas de servicios y productos), como el del menú.
-- **Redondeado solo en el pie** (la página «descubre» el pie con esquinas redondeadas) **y en el menú.** Al bajar, la cabecera fija se recoge en una píldora flotante, más corta y centrada (máx. 980 px). Se esconde al bajar y entra deslizándose al subir; al volver arriba sale hacia arriba y la cabecera normal aparece con un fundido.
+- **Redondeado solo en el pie** (la página «descubre» el pie con esquinas redondeadas) **y en el menú.** Al bajar, la cabecera fija se recoge en una píldora flotante, más corta y centrada (máx. 980 px). Entra deslizándose justo cuando la cabecera normal sale de pantalla y se queda visible; al volver arriba sale en ese mismo punto.
 - Prohibidas las cajas o tarjetas redondeadas con fondo para ordenar contenido.
 
 ## 5. Composición
@@ -73,7 +73,7 @@ Fondo blanco por defecto. Colores planos: sin degradados (el hero es cristalino 
 ## 8. Movimiento
 
 - GSAP y Lenis: apariciones suaves, recortes de foto y el pie que sale de debajo.
-- Logo del pie: entrada al verlo (el símbolo se descubre, la tilde cae y las letras suben) y después una pequeña historia en bucle, cada ~4 s de pausa: le salen ojos (los del hero) y mira; se le caen las gafas y fuerza la vista; las gafas vuelven y ve bien; los dos aros se abrazan y la tilde se hace corazón; todo vuelve al logo. Las piezas son el trazado del manual partido con recortes, sin redibujar. Solo corre con el pie a la vista.
+- Logo del pie: entrada al verlo (el símbolo se descubre, la tilde cae y las letras suben) y después una pequeña historia en bucle, cada ~4 s de pausa: abre los ojos (los del hero) y mira; se le caen las gafas y las sigue con la mirada; fuerza la vista; las gafas vuelven y ve bien; los aros se hacen personas (cabeza y brazos por los hombros), se abrazan y la tilde se hace corazón; todo vuelve al logo. Las piezas son el trazado del manual partido con recortes, sin redibujar. Solo corre con el pie a la vista.
 - **`prefers-reduced-motion`:** sin desplazamientos, escalados ni giros; todo visible y estático.
 - **Nada se mueve solo indefinidamente** (excepción: el logo del pie, que es de firma y para fuera de pantalla): la demostración de la app de citas tiene botón de pausa; el latido, el indicador «Descubre» y los parpadeos se repiten unas veces y paran.
 

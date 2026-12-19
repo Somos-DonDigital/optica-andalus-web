@@ -63,14 +63,18 @@ const { class: clase } = Astro.props;
   <g fill="currentColor" fill-rule="evenodd">
     <g data-logo-cuerpo>
       <g clip-path="url(#pie-c-puente)"><path d={cuerpoD} data-logo-puente style="transform-origin:75px 50px" /></g>
-      <g data-logo-o style="transform-origin:30.8px 88px"><g clip-path="url(#pie-c-o)"><path d={cuerpoD} /></g></g>
-      <g data-logo-a style="transform-origin:118px 88px"><g clip-path="url(#pie-c-a)"><path d={cuerpoD} /></g></g>
+      <g data-logo-o>
+        <path data-logo-brazo d="M55 33 C 65 20, 88 17, 101 26" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" />
+        <g clip-path="url(#pie-c-o)"><path d={cuerpoD} /></g>
+        <circle data-logo-cabeza cx="30.8" cy="9.5" r="8.6" />
+      </g>
+      <g data-logo-a>
+        <path data-logo-brazo d="M94 33 C 84 20, 61 17, 48 26" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" />
+        <g clip-path="url(#pie-c-a)"><path d={cuerpoD} /></g>
+        <circle data-logo-cabeza cx="116" cy="9.5" r="8.6" />
+      </g>
     </g>
     <path d={tilde.d} data-logo-tilde />
     <g clip-path="url(#pie-letras)">{letras.map((p) => <path d={p.d} data-logo-letra />)}</g>
-  </g>
-  <g fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round">
-    <path data-logo-brazo d="M64 37 C 72 26, 84 24, 94 30" />
-    <path data-logo-brazo d="M85 74 C 77 85, 64 87, 55 80" />
   </g>
 </svg>

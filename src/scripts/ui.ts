@@ -5,19 +5,24 @@
 function cabecera() {
   const cab = document.querySelector<HTMLElement>('[data-cab]');
   if (!cab) return;
-  // Pasado el hero, la cabecera pasa a píldora fija: se esconde al bajar y entra al subir.
+  // Pasado el hero, la cabecera pasa a píldora fija: entra deslizándose desde arriba y se queda visible.
   // Al volver arriba, la píldora sale hacia arriba y la cabecera normal aparece con un fundido (sin saltos).
-  const limite = () => (window.innerWidth > 900 ? 260 : 160);
-  let pendiente = false, ultimoY = window.scrollY, saliendo = 0;
+  // Límite: justo cuando la cabecera normal sale de la pantalla (así nunca hay un tramo sin cabecera)
+  let base = cab.offsetTop + cab.offsetHeight;
+  addEventListener('resize', () => { if (!cab.classList.contains('cab--fija')) base = cab.offsetTop + cab.offsetHeight; });
+  const limite = () => base;
+  let pendiente = false, saliendo = 0;
   const sinTrans = (f: () => void) => { cab.classList.add('cab--sin-trans'); f(); void cab.offsetHeight; cab.classList.remove('cab--sin-trans'); };
   const actualizar = () => {
     pendiente = false;
-    const y = window.scrollY, dy = y - ultimoY;
-    ultimoY = y;
+    const y = window.scrollY;
     const fija = cab.classList.contains('cab--fija');
     if (!fija) {
-      // Entra ya fija pero escondida: solo se verá al subir
-      if (y > limite()) sinTrans(() => cab.classList.add('cab--fija', 'cab--oculta'));
+      // Se fija escondida (sin transición) y en el siguiente fotograma entra deslizándose
+      if (y > limite()) {
+        sinTrans(() => cab.classList.add('cab--fija', 'cab--oculta'));
+        requestAnimationFrame(() => requestAnimationFrame(() => { if (window.scrollY > limite()) cab.classList.remove('cab--oculta'); }));
+      }
       return;
     }
     if (y <= limite()) {
@@ -34,8 +39,7 @@ function cabecera() {
       return;
     }
     if (saliendo) { clearTimeout(saliendo); saliendo = 0; }
-    if (dy > 4) cab.classList.add('cab--oculta');
-    else if (dy < -4) cab.classList.remove('cab--oculta');
+    cab.classList.remove('cab--oculta');
   };
   addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(actualizar); } }, { passive: true });
   if (window.scrollY > limite()) sinTrans(() => cab.classList.add('cab--fija'));

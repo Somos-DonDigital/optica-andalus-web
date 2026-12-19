@@ -206,56 +206,67 @@ function historiaLogo(svg: SVGSVGElement) {
   const parp = q<SVGEllipseElement>('[data-logo-parpado]');
   const abre = (k: number) => ({ attr: { ry: (_: number, el: SVGEllipseElement) => Number(el.dataset.ry) * k } });
   const o = q('[data-logo-o]'), a = q('[data-logo-a]'), puente = q('[data-logo-puente]');
-  const tilde = svg.querySelector('[data-logo-tilde]')!, brazos = q('[data-logo-brazo]');
+  const tilde = svg.querySelector('[data-logo-tilde]')!, brazos = q('[data-logo-brazo]'), cabezas = q('[data-logo-cabeza]');
   const gafas = [...o, ...a, ...puente.map((p) => p.parentElement!), tilde];
   const tildeD = tilde.getAttribute('d')!;
   const corazon = 'M35.9 18 C26 11 25 3.5 30.6 1.6 C33.4 0.7 35.9 2.6 35.9 5 C35.9 2.6 38.4 0.7 41.2 1.6 C46.8 3.5 45.8 11 35.9 18 Z';
 
   gsap.set([...ojos, ...iris], { transformOrigin: '50% 50%' });
-  gsap.set(ojos, { scale: 0 });
+  gsap.set(ojos, { opacity: 0 });
+  gsap.set(parp, abre(0.03));
   gsap.set(puente, { svgOrigin: '75 50' });
   gsap.set(o, { svgOrigin: '30.8 88' });
   gsap.set(a, { svgOrigin: '118 88' });
+  gsap.set(cabezas, { scale: 0, transformOrigin: '50% 100%' });
   gsap.set(brazos, { drawSVG: '0%' });
 
   const h = gsap.timeline({ repeat: -1, repeatDelay: 4, delay: 1.5, defaults: { ease: 'power2.inOut' } })
-    // 1. Le salen ojos y mira a un lado y a otro
-    .to(ojos, { scale: 1, duration: 0.5, ease: 'back.out(2.2)', stagger: 0.08 })
-    .to(iris, { x: -6, duration: 0.35 }, '+=0.2')
+    // 1. Abre los ojos y mira a un lado y a otro
+    .to(ojos, { opacity: 1, duration: 0.12 })
+    .to(parp, { ...abre(1), duration: 0.45, ease: 'power3.out', stagger: 0.06 }, '<')
+    .to(parp, { ...abre(0.05), duration: 0.1 }, '+=0.35')
+    .to(parp, { ...abre(1), duration: 0.16 })
+    .to(iris, { x: -6, duration: 0.35 }, '+=0.15')
     .to(iris, { x: 6, duration: 0.45 }, '+=0.35')
     .to(iris, { x: 0, duration: 0.3 }, '+=0.3')
-    // 2. Se le caen las gafas
-    .to(gafas, { y: 46, rotation: 7, opacity: 0, duration: 0.55, ease: 'power2.in' }, '+=0.2')
-    // 3. No ve bien: frunce los párpados y fuerza la vista
-    .to(parp, { ...abre(0.3), duration: 0.35 }, '+=0.05')
+    // 2. Se le caen las gafas… y los ojos las siguen hacia abajo
+    .to(gafas, { y: 48, rotation: 9, opacity: 0, duration: 0.6, ease: 'power2.in' }, '+=0.2')
+    .to(iris, { y: 7, duration: 0.4, ease: 'power2.out' }, '<0.1')
+    // 3. Sin gafas no ve: frunce y fuerza la vista
+    .to(iris, { y: 0, duration: 0.3 }, '+=0.1')
+    .to(parp, { ...abre(0.3), duration: 0.35 }, '<')
     .to(iris, { scale: 0.82, duration: 0.35 }, '<')
-    .to(ojos, { scale: 1.07, duration: 0.5 }, '<')
-    .to(ojos, { x: '+=0.9', duration: 0.06, repeat: 9, yoyo: true, ease: 'none' })
-    // 4. Le caen las gafas desde arriba, en su sitio
-    .set(gafas, { y: -46, rotation: -6, opacity: 1 })
-    .to(gafas, { y: 0, rotation: 0, duration: 0.75, ease: 'bounce.out' })
-    // 5. Ahora sí ve bien: abre los ojos de par en par
-    .to(parp, { ...abre(1), duration: 0.22, ease: 'power3.out' }, '-=0.35')
+    .to(ojos, { scale: 1.08, duration: 0.5 }, '<')
+    .to(ojos, { x: '+=0.9', duration: 0.06, repeat: 11, yoyo: true, ease: 'none' })
+    // 4. Las gafas vuelven desde arriba (los ojos las miran llegar) y caen en su sitio
+    .set(gafas, { y: -48, rotation: -6, opacity: 1 })
+    .to(parp, { ...abre(0.8), duration: 0.2 })
+    .to(iris, { y: -7, scale: 1, duration: 0.25 }, '<')
+    .to(gafas, { y: 0, rotation: 0, duration: 0.8, ease: 'bounce.out' }, '<')
+    // 5. ¡Ahora sí ve bien! Ojos de par en par
+    .to(iris, { y: 0, duration: 0.2 }, '-=0.4')
+    .to(parp, { ...abre(1), duration: 0.22, ease: 'power3.out' }, '<')
     .to(ojos, { scale: 1, x: 0, duration: 0.3 }, '<')
-    .to(iris, { scale: 1.18, duration: 0.25, ease: 'back.out(3)' }, '<')
-    .to(iris, { scale: 1, duration: 0.4 }, '+=0.35')
-    // Parpadea contento y los ojos se van
-    .to(parp, { ...abre(0.04), duration: 0.12 }, '+=0.25')
-    .to(parp, { ...abre(1), duration: 0.16 })
-    .to(ojos, { scale: 0, duration: 0.35, ease: 'back.in(2)', stagger: 0.06 }, '+=0.3')
-    // 6. Los aros se hacen personas y se abrazan; la tilde se hace corazón
-    .to(puente, { scaleX: 0, duration: 0.35 }, '+=0.1')
-    .to(o, { x: 7, rotation: 4, duration: 0.65, ease: 'power3.inOut' }, '<')
-    .to(a, { x: -7, rotation: -4, duration: 0.65, ease: 'power3.inOut' }, '<')
-    .to(brazos, { drawSVG: '100%', duration: 0.45, stagger: 0.12, ease: 'power2.out' }, '-=0.15')
-    .to(tilde, { x: 38, y: -6, morphSVG: corazon, duration: 0.6, ease: 'back.out(1.6)' }, '<')
-    .to([...o, ...a], { scale: 1.035, duration: 0.3, yoyo: true, repeat: 3, ease: 'sine.inOut' }, '+=0.05')
-    .to(tilde, { scale: 1.25, transformOrigin: '50% 60%', duration: 0.3, yoyo: true, repeat: 3, ease: 'sine.inOut' }, '<')
+    .to(iris, { scale: 1.2, duration: 0.25, ease: 'back.out(3)' }, '<')
+    .to(iris, { scale: 1, duration: 0.4 }, '+=0.4')
+    // Cierra los ojos, contento
+    .to(parp, { ...abre(0.03), duration: 0.3, stagger: 0.05 }, '+=0.2')
+    .to(ojos, { opacity: 0, duration: 0.12 }, '-=0.12')
+    // 6. Los aros se hacen personas: les sale la cabeza, la tilde se hace corazón, se acercan y se abrazan
+    .to(tilde, { x: 38, y: -7, morphSVG: corazon, duration: 0.6, ease: 'back.out(1.6)' }, '+=0.1')
+    .to(cabezas, { scale: 1, duration: 0.5, ease: 'back.out(2.5)', stagger: 0.08 }, '<0.15')
+    .to(puente, { scaleX: 0, duration: 0.35 }, '<')
+    .to(o, { x: 7, rotation: 5, duration: 0.7, ease: 'power3.inOut' }, '<0.1')
+    .to(a, { x: -7, rotation: -5, duration: 0.7, ease: 'power3.inOut' }, '<')
+    .to(brazos, { drawSVG: '100%', duration: 0.45, stagger: 0.12, ease: 'power2.out' }, '-=0.25')
+    .to([...o, ...a], { scale: 1.03, duration: 0.32, yoyo: true, repeat: 3, ease: 'sine.inOut' }, '+=0.05')
+    .to(tilde, { scale: 1.25, transformOrigin: '50% 60%', duration: 0.32, yoyo: true, repeat: 3, ease: 'sine.inOut' }, '<')
     // 7. Se sueltan y todo vuelve a ser el logo
     .to(brazos, { drawSVG: '0%', duration: 0.35, stagger: 0.08 }, '+=0.3')
-    .to(tilde, { x: 0, y: 0, scale: 1, morphSVG: tildeD, duration: 0.6, ease: 'power3.inOut' }, '<')
     .to(o, { x: 0, rotation: 0, duration: 0.6, ease: 'power3.inOut' }, '<0.1')
     .to(a, { x: 0, rotation: 0, duration: 0.6, ease: 'power3.inOut' }, '<')
+    .to(cabezas, { scale: 0, duration: 0.35, ease: 'back.in(2)' }, '<0.1')
+    .to(tilde, { x: 0, y: 0, scale: 1, morphSVG: tildeD, duration: 0.6, ease: 'power3.inOut' }, '<0.15')
     .to(puente, { scaleX: 1, duration: 0.4, ease: 'power3.out' }, '-=0.3');
 
   ScrollTrigger.create({ trigger: svg, start: 'top bottom', end: 'bottom top', onToggle: (st) => (st.isActive ? h.play() : h.pause()) });
