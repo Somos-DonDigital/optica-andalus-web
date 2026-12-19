@@ -130,10 +130,14 @@ const tel = site.telefonos[0];
   .cab--clara .cab__menu { border-color: rgba(18, 64, 87, 0.25); }
   .cab--clara .cab__menu:hover { background: var(--oceano); color: #fff; }
 
-  :global(.cab.cab--fija) { position: fixed; top: 0; background: rgba(255, 255, 255, 0.9); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); color: var(--oceano); box-shadow: 0 1px 0 var(--linea); transform: translateY(0); transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s; will-change: transform; }
-  :global(.cab.cab--fija.cab--oculta) { transform: translateY(-101%); box-shadow: none; transition-duration: 0.4s; transition-timing-function: cubic-bezier(0.4, 0, 1, 1); }
+  /* Al fijarse, la cabecera se recoge en una píldora flotante, más corta y centrada */
+  :global(.cab.cab--fija) { position: fixed; top: 12px; left: 0; right: 0; margin-inline: auto; width: min(980px, calc(100% - 24px)); border-radius: 999px; background: rgba(255, 255, 255, 0.86); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); color: var(--oceano); box-shadow: 0 0 0 1px var(--linea), 0 10px 30px -18px rgba(13, 51, 70, 0.35); transform: translateY(0); transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s; will-change: transform; }
+  :global(.cab.cab--fija.cab--oculta) { transform: translateY(calc(-100% - 20px)); box-shadow: none; transition-duration: 0.4s; transition-timing-function: cubic-bezier(0.4, 0, 1, 1); }
   :global(.cab.cab--sin-trans) { transition: none !important; }
-  :global(.cab--fija) .cab__cont { height: 76px; }
+  :global(.cab--fija) .cab__cont { height: 60px; max-width: none; padding-inline: 26px 8px; }
+  :global(.cab--fija) :global(.cab__marca) { height: 28px; }
+  :global(.cab--fija) .cab__nav { font-size: 15px; gap: clamp(18px, 2vw, 30px); }
+  @media (max-width: 900px) { :global(.cab--fija) .cab__cont { height: 58px; padding-inline: 20px 7px; } :global(.cab--fija) :global(.cab__marca) { height: 24px; } }
   :global(.cab--fija) .cab__cita { background: var(--oceano); color: #fff; }
   :global(.cab--fija) .cab__menu { border-color: var(--linea); }
   :global(.cab--fija) .cab__menu:hover { background: var(--oceano); color: #fff; }

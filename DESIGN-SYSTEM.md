@@ -38,7 +38,7 @@ Fondo blanco por defecto. Colores planos: sin degradados (el hero es cristalino 
 
 - **Todo cuadrado:** fotos, tarjetas de producto, iconos y avisos.
 - **Botones en píldora** (`border-radius: 999px`) y **botones de icono redondos** (flechas de servicios y productos), como el del menú.
-- **Redondeado solo en el pie** (la página «descubre» el pie con esquinas redondeadas) **y en el menú.**
+- **Redondeado solo en el pie** (la página «descubre» el pie con esquinas redondeadas) **y en el menú.** Al bajar, la cabecera fija se recoge en una píldora flotante, más corta y centrada (máx. 980 px).
 - Prohibidas las cajas o tarjetas redondeadas con fondo para ordenar contenido.
 
 ## 5. Composición
