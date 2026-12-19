@@ -105,13 +105,13 @@ export function iniciarAnimaciones() {
   $('[data-a="foto"]').forEach((el) => {
     const img = el.querySelector('img');
     const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
-    tl.to(el, { clipPath: 'inset(0% 0% 0% 0% round 30px)', duration: 1.3, ease: ENTRADA_SALIDA });
+    tl.to(el, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.3, ease: ENTRADA_SALIDA });
     if (img) tl.fromTo(img, { scale: 1.22 }, { scale: 1, duration: 1.8 }, 0);
   });
 
   // Secciones que se abren con clip-path, ligadas al scroll
   $('[data-a="recorte"]').forEach((el) =>
-    gsap.fromTo(el, { clipPath: 'inset(8% 5% 8% 5% round 40px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: { trigger: el, start: 'top 92%', end: 'top 20%', scrub: 0.6 } }),
+    gsap.fromTo(el, { clipPath: 'inset(8% 5% 8% 5%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', scrollTrigger: { trigger: el, start: 'top 92%', end: 'top 20%', scrub: 0.6 } }),
   );
 
   /* ── Frases que se iluminan palabra a palabra al hacer scroll ─────── */

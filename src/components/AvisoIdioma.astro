@@ -36,16 +36,16 @@ const datos = Object.fromEntries(CODIGOS.filter((c) => c !== idioma).map((c) => 
 </div>
 
 <style>
-  .idioma-aviso { position: fixed; right: 20px; bottom: 20px; z-index: 56; width: min(440px, calc(100vw - 24px)); background: #fff; color: var(--tinta); border: 1px solid var(--linea); border-radius: var(--r-m); box-shadow: 0 24px 60px rgba(13, 51, 70, 0.22); animation: aparecer 0.5s var(--ease); }
+  .idioma-aviso { position: fixed; right: 20px; bottom: 20px; z-index: 56; width: min(440px, calc(100vw - 24px)); background: #fff; color: var(--tinta); border: 1px solid var(--linea); border-radius: 0; box-shadow: 0 24px 60px rgba(13, 51, 70, 0.22); animation: aparecer 0.5s var(--ease); }
   .idioma-aviso[hidden] { display: none; }
   @keyframes aparecer { from { opacity: 0; transform: translateY(16px); } }
-  .idioma-aviso__x { position: absolute; right: 14px; top: 14px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--linea); background: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.2s; }
+  .idioma-aviso__x { position: absolute; right: 14px; top: 14px; width: 40px; height: 40px; border-radius: 0; border: 1px solid var(--linea); background: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.2s; }
   .idioma-aviso__x:hover { background: var(--niebla); }
   .idioma-aviso__t { font-weight: 400; font-size: 17px; padding: 24px 64px 0 24px; }
   .idioma-aviso__p { font-size: 15px; line-height: 1.55; padding: 12px 24px 20px; color: var(--tinta); }
   .idioma-aviso__pie { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid var(--linea); padding: 16px 16px 16px 24px; }
   .idioma-aviso__banderas { display: flex; align-items: center; gap: 8px; font-size: 18px; color: var(--tinta-2); }
-  .idioma-aviso__banderas :global(svg) { width: 28px; height: 28px; display: block; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08); }
+  .idioma-aviso__banderas :global(svg) { width: 28px; height: 28px; display: block; border-radius: 0; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08); }
   @media (max-width: 520px) { .idioma-aviso { right: 12px; bottom: 12px; } }
 </style>
 

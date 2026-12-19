@@ -11,7 +11,7 @@ export const site = {
     { texto: '956 43 29 01', href: 'tel:+34956432901' },
     { texto: '665 63 76 88', href: 'tel:+34665637688' },
   ],
-  email: 'andalusoptica@hotmail.com',
+  email: 'contacto@opticaandalus.com',
   /** Sistema de citas propio (DonDigital). */
   citas: 'https://citas.opticaandalus.com',
   rutas: {

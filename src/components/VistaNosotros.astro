@@ -4,8 +4,7 @@ import Base from '../layouts/Base.astro';
 import CabezaPagina from './CabezaPagina.astro';
 import CtaFinal from './CtaFinal.astro';
 import { site } from '../data/site';
-import { servicios } from '../data/servicios';
-import Marca from './Marca.astro';
+import Icono from './Icono.astro';
 import { TEXTOS } from '../data/textos';
 import { UI, enlace, type Idioma } from '../data/i18n';
 import { url } from '../lib/url';
@@ -14,42 +13,43 @@ const { idioma } = Astro.props;
 const t = TEXTOS[idioma].nosotros;
 const ui = UI[idioma];
 const s = site.sanitario;
-/** Rótulos de la pieza «Directorio» en cada idioma */
+/** Rótulos propios de Nosotros en cada idioma */
 const D = {
-  es: { directorio: 'Directorio', cartera: 'Cartera de servicios', organigrama: 'Organigrama', autorizacion: 'Fecha autorización sanitaria', clasificacion: 'Clasificación' },
-  en: { directorio: 'Directory', cartera: 'Services', organigrama: 'Team', autorizacion: 'Healthcare authorisation', clasificacion: 'Category' },
-  fr: { directorio: 'Annuaire', cartera: 'Nos services', organigrama: 'Organigramme', autorizacion: 'Agrément sanitaire', clasificacion: 'Catégorie' },
-  de: { directorio: 'Verzeichnis', cartera: 'Leistungen', organigrama: 'Team', autorizacion: 'Gesundheitszulassung', clasificacion: 'Kategorie' },
+  es: { almEb: 'Directora técnica', almP: 'Diplomada en Óptica y Optometría y colegiada n.º 13.004. Todas las revisiones y pruebas de la óptica las hace ella, con su tiempo y explicándote cada resultado.', almVer: 'Ver servicios', orgEb: 'Organigrama', orgT: 'El equipo.', datosEb: 'Establecimiento sanitario', datosT: 'Óptica autorizada.', direccion: 'Dirección', autorizacion: 'Autorización sanitaria', clasificacion: 'Clasificación', nica: 'N.I.C.A.', colegiada: 'Colegiada n.º' },
+  en: { almEb: 'Technical director', almP: 'Graduate in Optics and Optometry, registration no. 13.004. She carries out every eye test and examination herself, taking her time and explaining each result.', almVer: 'See services', orgEb: 'Team', orgT: 'The people.', datosEb: 'Healthcare establishment', datosT: 'An authorised optician.', direccion: 'Address', autorizacion: 'Healthcare authorisation', clasificacion: 'Category', nica: 'N.I.C.A.', colegiada: 'Reg. no.' },
+  fr: { almEb: 'Directrice technique', almP: 'Diplômée en optique et optométrie, inscrite sous le n° 13.004. Elle réalise elle-même tous les examens, en prenant le temps de vous expliquer chaque résultat.', almVer: 'Voir les services', orgEb: 'Organigramme', orgT: 'L’équipe.', datosEb: 'Établissement de santé', datosT: 'Un opticien agréé.', direccion: 'Adresse', autorizacion: 'Agrément sanitaire', clasificacion: 'Catégorie', nica: 'N.I.C.A.', colegiada: 'N°' },
+  de: { almEb: 'Fachliche Leitung', almP: 'Diplom in Optik und Optometrie, Kammernummer 13.004. Alle Sehtests und Untersuchungen macht sie selbst, mit Zeit und mit einer klaren Erklärung jedes Ergebnisses.', almVer: 'Leistungen ansehen', orgEb: 'Team', orgT: 'Die Menschen.', datosEb: 'Gesundheitseinrichtung', datosT: 'Ein zugelassener Optiker.', direccion: 'Adresse', autorizacion: 'Gesundheitszulassung', clasificacion: 'Kategorie', nica: 'N.I.C.A.', colegiada: 'Nr.' },
 }[idioma];
+const almudena = site.equipo[0];
 ---
 <Base titulo={ui.nosotros} descripcion={TEXTOS[idioma].meta.nosotros} idioma={idioma} pagina="nosotros" clara>
   <CabezaPagina idioma={idioma} eb={t.eb} h1={t.h1} lead={t.lead} migas={[{ texto: ui.nosotros }]} />
 
-  <!-- DIRECTORIO: la placa de la óptica llevada a la web -->
+  <!-- ALMUDENA: quien te atiende -->
   <section class="sec">
-    <div class="wrap">
-      <div class="dir" data-r>
-        <p class="dir__pastilla">{D.directorio}</p>
-        <h2 class="dir__t">{site.nombre}</h2>
-        <p class="dir__c">{site.direccion.linea} · {site.direccion.cp} {site.direccion.localidad}</p>
-        <p class="dir__c">{D.autorizacion} {s.fecha}<br />{D.clasificacion} {s.clasificacion}<br />N.I.C.A. N.º {s.nica}</p>
-        <p class="dir__fila dir__fila--peq"><span>{ui.titular}: {site.titular}</span></p>
-
-        <h2 class="dir__t">{D.cartera}</h2>
-        <ol class="dir__lista">
-          {servicios.map((sv, i) => (
-            <li><span class="num">0{i + 1}.</span><a class="ul" href={enlace(`servicio:${sv.id}`, idioma)}>{sv.textos[idioma].nombre}</a></li>
-          ))}
-        </ol>
-
-        <h2 class="dir__t">{D.organigrama}</h2>
-        <ul class="dir__org">
-          {site.equipo.map((p) => (
-            <li><span class="dir__cargo">{ui.cargos[p.cargo]}</span><span class="dir__nombre">{p.nombre}{'detalle' in p && p.detalle ? <small>({p.detalle})</small> : null}</span></li>
-          ))}
-        </ul>
-        <div class="dir__pie"><Marca v="apilado" class="dir__logo" /></div>
+    <div class="wrap ns__dos">
+      <div class="ns__retrato" data-a="foto"><img src={url('img/almudena.jpg')} alt={almudena.nombre} width="240" height="240" loading="lazy" /></div>
+      <div>
+        <p class="eb" data-r>{D.almEb}</p>
+        <h2 class="h2" data-r>{almudena.nombre}</h2>
+        <p class="lead ns__p" data-r>{D.almP}</p>
+        <a class="lnk" href={enlace('inicio', idioma) + '#servicios'} data-r>{D.almVer} <Icono n="flecha" t={16} grosor={2} /></a>
       </div>
+    </div>
+  </section>
+
+  <!-- ORGANIGRAMA: como la pieza «Directorio», sin caja -->
+  <section class="sec sec--niebla">
+    <div class="wrap ns__dos ns__dos--t">
+      <div>
+        <p class="eb" data-r>{D.orgEb}</p>
+        <h2 class="h2" data-r>{D.orgT}</h2>
+      </div>
+      <ul class="ns__filas">
+        {site.equipo.map((p) => (
+          <li data-r><span class="ns__k">{ui.cargos[p.cargo]}</span><span class="ns__v">{p.nombre}{'detalle' in p && p.detalle ? <small>{p.detalle}</small> : null}</span></li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -72,25 +72,26 @@ const D = {
   </section>
 
 
+  <!-- DATOS DEL ESTABLECIMIENTO SANITARIO -->
+  <section class="sec">
+    <div class="wrap ns__dos ns__dos--t">
+      <div>
+        <p class="eb" data-r>{D.datosEb}</p>
+        <h2 class="h2" data-r>{D.datosT}</h2>
+      </div>
+      <ul class="ns__filas">
+        <li data-r><span class="ns__k">{ui.titular}</span><span class="ns__v">{site.titular}</span></li>
+        <li data-r><span class="ns__k">{D.direccion}</span><span class="ns__v">{site.direccion.linea} · {site.direccion.cp} {site.direccion.localidad} ({site.direccion.provincia})</span></li>
+        <li data-r><span class="ns__k">{D.autorizacion}</span><span class="ns__v num">{s.fecha}</span></li>
+        <li data-r><span class="ns__k">{D.clasificacion}</span><span class="ns__v">{s.clasificacion}</span></li>
+        <li data-r><span class="ns__k">{D.nica}</span><span class="ns__v num">{s.nica}</span></li>
+      </ul>
+    </div>
+  </section>
+
   <CtaFinal idioma={idioma} />
 </Base>
 <style>
-  /* Directorio: como la placa de la óptica (cristalino, títulos centrados con filete) */
-  .dir { max-width: 820px; margin: 0 auto; background: var(--cristalino); color: var(--oceano); border-radius: var(--r-l); padding: clamp(28px, 4vw, 64px) clamp(22px, 5vw, 72px) clamp(32px, 4vw, 56px); text-align: center; }
-  .dir__pastilla { background: var(--oceano); color: #fff; border-radius: 999px; padding: 10px 0; font-size: clamp(20px, 2vw, 28px); font-weight: 400; letter-spacing: -0.01em; }
-  .dir__t { font-size: clamp(22px, 2.2vw, 32px); font-weight: 400; letter-spacing: -0.015em; padding-bottom: 8px; border-bottom: 1px solid var(--oceano); margin: clamp(32px, 3.4vw, 48px) 0 16px; }
-  .dir__c { margin-bottom: 12px; line-height: 1.45; }
-  .dir__fila { display: flex; justify-content: space-between; font-size: 14px; }
-  .dir__lista { text-align: left; display: grid; gap: 6px; }
-  .dir__lista li { display: grid; grid-template-columns: 1fr 1.6fr; gap: 16px; font-size: 18px; }
-  .dir__lista .num { font-size: 15px; padding-top: 2px; }
-  .dir__org { text-align: left; display: grid; gap: 18px; }
-  .dir__org li { display: grid; grid-template-columns: 1fr 1.6fr; gap: 16px; align-items: baseline; }
-  .dir__cargo { font-size: 14px; line-height: 1.3; }
-  .dir__nombre { font-size: clamp(18px, 1.6vw, 22px); line-height: 1.25; }
-  .dir__nombre small { display: block; font-size: 13px; text-align: right; }
-  .dir__pie { margin-top: clamp(32px, 3.4vw, 48px); padding-top: 24px; border-top: 1px solid var(--oceano); }
-  .dir :global(.dir__logo) { width: clamp(150px, 16vw, 200px); height: auto; margin: 0 auto; display: block; }
   .asi { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 140px); align-items: start; }
   .asi__cabeza .h2 { margin-bottom: 40px; }
   .asi__foto { aspect-ratio: 4 / 5; max-width: 520px; }
@@ -99,5 +100,17 @@ const D = {
   .asi__lista .num { font-weight: 400; font-size: 14px; color: var(--tinta-2); padding-top: 6px; }
   .asi__lista p { color: var(--tinta-2); margin-top: 8px; font-size: 18px; }
   @media (max-width: 900px) { .asi { grid-template-columns: 1fr; } }
-  @media (max-width: 560px) { .dir__lista li, .dir__org li { grid-template-columns: 1fr; gap: 2px; } .dir__nombre small { text-align: left; } }
+  .ns__dos { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 40px clamp(40px, 6vw, 112px); align-items: center; }
+  .ns__dos--t { align-items: start; }
+  .ns__dos .h2 { font-size: clamp(30px, 3.6vw, 60px); }
+  .ns__retrato { aspect-ratio: 1; max-width: 240px; overflow: hidden; background: var(--cristalino); }
+  .ns__retrato img { width: 100%; height: 100%; object-fit: cover; }
+  .ns__p { margin: 20px 0 28px; }
+  .ns__filas { border-top: 1px solid var(--oceano); }
+  .ns__filas li { display: grid; grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr); gap: 20px; padding: 22px 0; border-bottom: 1px solid var(--linea); align-items: baseline; }
+  .ns__k { font-size: 15px; color: var(--tinta-2); }
+  .ns__v { font-size: clamp(19px, 1.6vw, 24px); line-height: 1.35; letter-spacing: -0.01em; }
+  .ns__v small { display: block; font-size: 14px; color: var(--tinta-2); margin-top: 4px; letter-spacing: 0; }
+  @media (max-width: 900px) { .ns__dos { grid-template-columns: 1fr; } .ns__retrato { max-width: 200px; } }
+  @media (max-width: 560px) { .ns__filas li { grid-template-columns: 1fr; gap: 4px; } }
 </style>
