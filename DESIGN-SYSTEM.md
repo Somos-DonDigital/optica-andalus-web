@@ -61,7 +61,7 @@ Fondo blanco por defecto. Colores planos: sin degradados (el hero es cristalino 
 - **Ultranítidas:** WebP con respaldo JPEG, `srcset` (servicios 1280/2000/3200; resto 800–2400) y `width`/`height` siempre.
 - A todo el ancho, con apertura al hacer scroll. Sin ilustraciones para personas.
 - Las de stock son provisionales. La meta es sustituirlas por las de la sesión en la óptica, con los aparatos de Almudena. Para comprar se usa Adobe Stock con licencia estándar.
-- Foto de referencia que le encanta a Gabriel: la de «Examen visual» (img/servicios/examen-visual-b, Unsplash photo-1513673054901-2b5f51551112). Luz natural suave, fondo claro y desenfocado, mirada a cámara, gafas de pasta bien visibles, ropa clara y neutra. Toda foto nueva se elige con este patrón, y la sesión de fotos real puede tomarla como guía. Lo que más le gusta es la modelo (fotógrafa Tamara Bellis); en Unsplash solo hay dos fotos suyas: esa y la de gafas redondas metálicas, que va en «Te esperamos en Barbate».
+- Foto de referencia que le encanta a Gabriel: la de «Examen visual» (img/servicios/examen-visual-b, Unsplash photo-1513673054901-2b5f51551112). Luz natural suave, fondo claro y desenfocado, mirada a cámara, gafas de pasta bien visibles, ropa clara y neutra. Toda foto nueva se elige con este patrón, y la sesión de fotos real puede tomarla como guía. Lo que más le gusta es la modelo (fotógrafa Tamara Bellis); en Unsplash solo hay dos fotos suyas: esa y la de gafas redondas metálicas, guardada en reserva/ para otro uso que decidirá Gabriel. «Te esperamos en Barbate» lleva la optometrista con gafas delante del optotipo.
 
 ## 7. Contenido y tono
 
