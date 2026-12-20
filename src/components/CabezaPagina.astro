@@ -1,7 +1,8 @@
 ---
-/** Cabecera de página interior: fondo cristalino, migas como camino de texto (Inicio / Página) y titular en mayúsculas como el A4 y marcas de esquina. */
+/** Cabecera de página interior: fondo cristalino, migas como camino de texto (Inicio / Página), titular en mayúsculas como el A4 y marcas de esquina.
+ *  Sin etiqueta sobre el titular (las migas ya dicen dónde estás) y una sola idea por titular: la segunda línea es opcional. */
 import { UI, enlace, type Idioma } from '../data/i18n';
-interface Props { idioma: Idioma; eb: string; h1: readonly [string, string] | string[]; lead?: string; migas?: { texto: string; href?: string }[] }
+interface Props { idioma: Idioma; eb?: string; h1: readonly string[] | string[]; lead?: string; migas?: { texto: string; href?: string }[] }
 const { idioma, eb, h1, lead, migas = [] } = Astro.props;
 const ui = UI[idioma];
 ---
@@ -14,8 +15,7 @@ const ui = UI[idioma];
         {migas.map((m) => <li>{m.href ? <a href={m.href}>{m.texto}</a> : <a href={Astro.url.pathname} aria-current="page">{m.texto}</a>}</li>)}
       </ol>
     </nav>
-    <p class="eb" data-a="aparece">{eb}</p>
-    <h1 class="h1"><span class="ln"><span data-a="linea">{h1[0]}</span></span><span class="ln"><span data-a="linea"><em>{h1[1]}</em></span></span></h1>
+    <h1 class="h1"><span class="ln"><span data-a="linea">{h1[0]}</span></span>{h1[1] && <span class="ln"><span data-a="linea"><em>{h1[1]}</em></span></span>}</h1>
     {lead && <p class="lead cp__lead" data-a="aparece">{lead}</p>}
     <slot />
   </div>
@@ -25,7 +25,7 @@ const ui = UI[idioma];
   .cp__cont { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
   .cp :global(.migas) { justify-content: center; }
   .cp :global(.acciones) { justify-content: center; }
-  .cp .h1 { font-size: clamp(38px, 6.4vw, 116px); max-width: 18ch; margin-inline: auto; }
+  .cp .h1 { font-size: clamp(36px, 5.6vw, 96px); max-width: 16ch; margin-inline: auto; text-wrap: balance; }
   .cp__lead { margin: clamp(24px, 3vw, 40px) auto 0; color: var(--oceano); opacity: 0.85; }
   @media (max-width: 900px) { .cp { padding-top: calc(42px + 80px + 32px); } }
 </style>

@@ -36,7 +36,8 @@
 
 /* 2. BASE ================================================================== */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; color-scheme: light; -webkit-tap-highlight-color: rgba(13, 51, 70, 0.12); }
+a, button, input, label, summary, select, textarea { touch-action: manipulation; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { margin: 0; font-family: var(--f); font-size: 17px; line-height: 1.6; color: var(--tinta); background: #fff; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; font-kerning: normal; font-feature-settings: 'kern' 1, 'liga' 1; overflow-x: hidden; }
 img, svg, video { display: block; max-width: 100%; }
@@ -169,6 +170,8 @@ html, body { background: var(--oceano-hondo); overflow-x: clip; }
 .migas a:hover { color: var(--oceano); text-decoration-color: currentColor; }
 .migas a[aria-current="page"] { color: var(--oceano); text-decoration: none; }
 .migas a:focus-visible { outline: 2px solid var(--oceano); outline-offset: 3px; }
+/* En móvil, la página actual ya la nombra el titular: las migas se quedan en una línea */
+@media (max-width: 600px) { .migas li:has(> [aria-current='page']) { display: none; } }
 @media (forced-colors: active) { .migas a[aria-current="page"] { text-decoration: underline; } }
 
 @media (max-width: 900px) { .solo-escritorio { display: none !important; } }
@@ -192,6 +195,18 @@ html, body { background: var(--oceano-hondo); overflow-x: clip; }
 @media (max-width: 900px) { .lista__fila { grid-template-columns: 56px minmax(0, 1fr) 48px; column-gap: 16px; } .lista__flecha { width: 48px; height: 48px; } }
 @media (max-width: 560px) { .lista__fila { grid-template-columns: 40px minmax(0, 1fr) 44px; } .lista__corto { font-size: 15px; } .lista__flecha { width: 44px; height: 44px; } }
 .cabeza + .lista { border-top: 0; }
+/* Cartera de la portada con la foto de cada servicio: el número a la izquierda y la foto pegada al nombre */
+.lista--fotos .lista__fila { padding-block: clamp(18px, 2vw, 28px); }
+.lista__img { grid-area: n; justify-self: end; display: block; width: clamp(96px, 9vw, 136px); aspect-ratio: 1; overflow: hidden; }
+.lista__img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: scale 0.6s var(--ease); }
+.lista--fotos .lista__n { justify-self: start; }
+.lista__fila:hover .lista__img img { scale: 1.06; }
+@media (max-width: 900px) {
+  .lista--fotos .lista__fila { grid-template-columns: 72px minmax(0, 1fr) 48px; }
+  .lista--fotos .lista__n { display: none; }
+  .lista--fotos .lista__img { justify-self: start; width: 72px; }
+}
+@media (prefers-reduced-motion: reduce) { .lista__img img { transition: none; } }
 
 picture { display: contents; }
 

@@ -5,6 +5,6 @@ interface Props { v?: VarianteMarca; class?: string; titulo?: string; dibuja?: b
 const { v = 'horizontal', class: clase, titulo, dibuja = false } = Astro.props;
 const { vb, d } = MARCA[v];
 ---
-<svg class={clase} viewBox={vb} role={titulo ? 'img' : undefined} aria-label={titulo} aria-hidden={titulo ? undefined : 'true'} data-a={dibuja ? 'dibuja' : undefined}>
+<svg class={clase} viewBox={vb} translate="no" role={titulo ? 'img' : undefined} aria-label={titulo} aria-hidden={titulo ? undefined : 'true'} data-a={dibuja ? 'dibuja' : undefined}>
   <path fill="currentColor" fill-rule="evenodd" d={d} />
 </svg>

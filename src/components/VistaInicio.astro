@@ -79,8 +79,6 @@ const tel = site.telefonos[0];
           </li>
         ))}
       </ol>
-      <!-- Vista previa de cada servicio junto al cursor (solo ratón; decorativa) -->
-      <div class="vp" aria-hidden="true" data-vp><img alt="" width="240" height="240" /></div>
     </div>
   </section>
 
@@ -94,13 +92,14 @@ const tel = site.telefonos[0];
         </div>
         <div class="cabeza__lateral"><p class="lead" data-r>{t.servicios.lead}</p></div>
       </div>
-      <ol class="lista" data-vista-previa>
+      <ol class="lista lista--fotos">
         {servicios.map((s, i) => {
           const x = s.textos[idioma];
           return (
             <li data-r>
-              <a class="lista__fila" href={enlace(`servicio:${s.id}`, idioma)} style={`--c: var(--${s.color})`} data-img={url(`img/menu/${s.id}.webp`)}>
+              <a class="lista__fila" href={enlace(`servicio:${s.id}`, idioma)} style={`--c: var(--${s.color})`}>
                 <span class="lista__n num">0{i + 1}.</span>
+                <picture class="lista__img"><source srcset={url(`img/menu/${s.id}.webp`)} type="image/webp" /><img src={url(`img/menu/${s.id}.jpg`)} alt="" width="240" height="240" loading="lazy" decoding="async" /></picture>
                 <span class="lista__nombre">{x.nombre}</span>
                 <span class="lista__corto">{x.corto}</span>
                 <span class="lista__flecha" aria-hidden="true"><Icono n="flecha" t={22} /></span>
@@ -185,21 +184,22 @@ const tel = site.telefonos[0];
   <!-- VISITA -->
   <section class="sec sec--niebla visita" aria-labelledby="visita-t">
     <div class="wrap visita__cont">
+      <!-- Imagen provisional (banco) hasta tener fotos propias de la óptica -->
+      <div class="foto visita__foto" data-a="foto"><Foto base="img/visita" anchos={[800, 1280]} sizes="(max-width: 900px) 100vw, 42vw" ancho={1280} alto={1600} alt="" /></div>
       <div class="visita__texto">
         <p class="eb" data-r>{t.visita.eb}</p>
         <h2 id="visita-t" class="h2" data-r>{t.visita.h2[0]} <em>{t.visita.h2[1]}</em></h2>
         <p class="lead visita__lead" data-r>{x.barbate.p}</p>
+        <dl class="visita__datos">
+          <div data-r><dt>{ui.direccion}</dt><dd>{site.direccion.linea}<br />{site.direccion.cp} {site.direccion.localidad} ({site.direccion.provincia})</dd></div>
+          <div data-r><dt>{ui.telefono}</dt><dd>{site.telefonos.map((n) => <a class="ul num" href={n.href}>{n.texto}</a>)}</dd></div>
+          <div data-r><dt>{ui.horarioCitas}</dt><dd>{ui.horario.slice(0, 2).map(([d, h]) => <span>{d} · {h}</span>)}</dd></div>
+        </dl>
         <div class="acciones" data-r>
           <a class="btn btn--oceano" href={site.rutas.google} target="_blank" rel="noopener">{ui.comoLlegar} <Icono n="diagonal" t={18} grosor={2} /></a>
           <a class="btn btn--linea" href={enlace('contacto', idioma)}>{ui.contacto}</a>
         </div>
       </div>
-      <dl class="visita__datos">
-        <div data-r><dt>{ui.direccion}</dt><dd>{site.direccion.linea}<br />{site.direccion.cp} {site.direccion.localidad} ({site.direccion.provincia})</dd></div>
-        <div data-r><dt>{ui.telefono}</dt><dd>{site.telefonos.map((n) => <a class="ul num" href={n.href}>{n.texto}</a>)}</dd></div>
-        <div data-r><dt>{ui.correo}</dt><dd><a class="ul" href={`mailto:${site.email}`}>{site.email}</a></dd></div>
-        <div data-r><dt>{ui.horarioCitas}</dt><dd>{ui.horario.slice(0, 2).map(([d, h]) => <span>{d} · {h}</span>)}</dd></div>
-      </dl>
     </div>
   </section>
 
@@ -207,25 +207,6 @@ const tel = site.telefonos[0];
 </Base>
 
 <script>
-  // Vista previa de la cartera: la foto del servicio sigue al cursor (con inercia si se permite movimiento)
-  {
-    const lista = document.querySelector<HTMLElement>('[data-vista-previa]');
-    const vp = document.querySelector<HTMLElement>('[data-vp]');
-    const fino = matchMedia('(hover: hover) and (pointer: fine)');
-    if (lista && vp && fino.matches) {
-      const img = vp.querySelector('img')!;
-      const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let x = 0, y = 0, tx = 0, ty = 0, raf = 0;
-      const pinta = () => { x += (tx - x) * (quieto ? 1 : 0.18); y += (ty - y) * (quieto ? 1 : 0.18); vp.style.translate = `${x}px ${y}px`; if (Math.abs(tx - x) + Math.abs(ty - y) > 0.5) raf = requestAnimationFrame(pinta); else raf = 0; };
-      lista.querySelectorAll<HTMLAnchorElement>('[data-img]').forEach((a) => {
-        new Image().src = a.dataset.img!;
-        a.addEventListener('pointerenter', () => { img.src = a.dataset.img!; vp.classList.add('es-visible'); });
-      });
-      lista.addEventListener('pointermove', (e) => { tx = e.clientX - 250; ty = e.clientY - 110; if (!vp.classList.contains('es-visible')) { x = tx; y = ty; } if (!raf) raf = requestAnimationFrame(pinta); });
-      lista.addEventListener('pointerleave', () => vp.classList.remove('es-visible'));
-      addEventListener('scroll', () => vp.classList.remove('es-visible'), { passive: true });
-    }
-  }
   import { iniciarMirada } from '../scripts/mirada';
   iniciarMirada();
   // Escena de la cita: el móvil sube con el scroll y los avisos flotan
@@ -312,10 +293,6 @@ const tel = site.telefonos[0];
   .barbate__texto .eb, .barbate__texto .h2 { margin-bottom: 0; }
   .barbate__ayuda { color: var(--tinta-2); font-size: 17px; }
   .visita__lead { margin: 20px 0 32px; }
-  .vp { position: fixed; left: 0; top: 0; z-index: 20; width: 220px; aspect-ratio: 1; overflow: hidden; pointer-events: none; opacity: 0; scale: 0.85; transition: opacity 0.25s, scale 0.35s var(--ease); }
-  .vp img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .vp.es-visible { opacity: 1; scale: 1; }
-  @media (hover: none), (pointer: coarse), (max-width: 900px) { .vp { display: none; } }
 
   /* Lista de servicios */
 
@@ -342,7 +319,9 @@ const tel = site.telefonos[0];
   .cita__ok { width: 40px; height: 40px; border-radius: 0; display: grid; place-items: center; background: var(--oceano); color: #fff; flex: none; }
 
   /* Visita */
-  .visita__cont { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(40px, 7vw, 140px); align-items: start; }
+  .visita__cont { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 120px); align-items: center; }
+  .visita__foto { aspect-ratio: 4 / 5; }
+  .visita__texto .visita__datos { width: 100%; }
   .visita__texto { display: flex; flex-direction: column; gap: 32px; align-items: flex-start; }
   .visita__texto .eb, .visita__texto .h2 { margin-bottom: 0; }
   .visita__datos { margin: 0; }

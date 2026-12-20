@@ -155,7 +155,7 @@ const tel = site.telefonos[0];
   @media (max-width: 560px) { .cab__cita { display: none; } }
 
   /* Menú a pantalla completa: océano hondo, el símbolo manda */
-  .menu { position: fixed; inset: 0; z-index: 60; background: var(--oceano-hondo); color: #fff; overflow: auto; display: flex; flex-direction: column; min-height: 100dvh; padding-bottom: env(safe-area-inset-bottom); }
+  .menu { position: fixed; inset: 0; z-index: 60; background: var(--oceano-hondo); color: #fff; overflow: auto; overscroll-behavior: contain; display: flex; flex-direction: column; min-height: 100dvh; padding-bottom: env(safe-area-inset-bottom); }
   .menu[hidden] { display: none; }
   .menu__cab { display: flex; justify-content: space-between; align-items: center; height: 88px; flex: none; }
   .menu__idioma { font-size: 13px; font-weight: 400; letter-spacing: 0.04em; color: var(--sobre-oscuro-2); }
