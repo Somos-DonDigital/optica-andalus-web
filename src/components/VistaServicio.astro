@@ -88,9 +88,7 @@ const meta = (() => {
         <p class="lead sv__lead" data-r>{x.cuando.p}</p>
         <!-- Imagen provisional (banco) hasta tener fotos propias -->
         <div class="foto sv__foto2" data-a="foto">
-          {id === 'tonometria'
-            ? <Foto base="img/foroptero" anchos={[800, 1024]} sizes="(max-width: 900px) 100vw, 40vw" ancho={1024} alto={1280} alt="" />
-            : <Foto base={`img/servicios/${id}-b`} anchos={[800, 1280]} sizes="(max-width: 900px) 100vw, 40vw" ancho={1280} alto={853} alt="" />}
+          <Foto base={`img/servicios/${id}-b`} anchos={[800, 1280]} sizes="(max-width: 900px) 100vw, 40vw" ancho={1280} alto={960} alt="" />
         </div>
       </div>
       <ul class="sv__senales">

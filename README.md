@@ -57,8 +57,7 @@ Producción: `SITE_URL=https://opticaandalus.com BASE_PATH=/ STAGING=false npm r
 
 ## Imágenes provisionales (Unsplash) — diciembre 2026
 Sustituir por fotos y vídeos propios de la óptica cuando estén.
-- Portada «Te esperamos en Barbate»: photo-1562677409-19fd05af8902 (playa de la Costa de la Luz)
 - Contacto: photo-1667964394328-78f6389e79ab (expositor de gafas)
 - Nosotros «Óptica autorizada»: photo-1608539733377-5557e02926b5 (bandeja de monturas)
-- Servicios «¿Cuándo hacértelo?»: examen photo-1577410114274-ef015b5b6d29 · lentillas photo-1599243315159-faa0eac09ec1 · biomicroscopía photo-1722419136179-991a684eee53 · retinografía photo-1578903279423-9fe363f1f7b1 · carnet photo-1778360508660-c82873a72cd0 · tonometría usa el foróptero de Nosotros
+- Servicios «¿Cuándo hacértelo?» (retratos de modelos con gafas): examen photo-1513673054901-2b5f51551112 · lentillas photo-1552942361-b4aaa841ac5e · tonometría photo-1747302654028-a96a7842455e · biomicroscopía photo-1600180758890-6b94519a8ba6 · retinografía photo-1714974528904-8dd7595ef1a7 · carnet photo-1568602471122-7832951cc4c5
 - Mega menú: miniaturas recortadas de las fotos de servicios y productos (img/menu)

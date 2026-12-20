@@ -30,7 +30,6 @@ const PREG = {
 };
 const PAUSA = { es: ['Pausar la demostración', 'Reanudar la demostración'], en: ['Pause the demo', 'Play the demo'], fr: ['Mettre la démo en pause', 'Reprendre la démo'], de: ['Demo anhalten', 'Demo fortsetzen'] };
 const x = EXTRA[idioma];
-const ALT_COSTA = { es: 'Playa de la Costa de la Luz, en Cádiz', en: 'Beach on the Costa de la Luz, Cádiz', fr: 'Plage de la Costa de la Luz, à Cadix', de: 'Strand an der Costa de la Luz, Cádiz' } as const;
 const claros = ['cristalino', 'arena', 'aguamarina', 'niebla'];
 // Frase del manifiesto: titular (fuerte) + presentación (suave), palabra a palabra
 const palabrasFuertes = `${t.intro.h2[0]} ${t.intro.h2[1]}`.split(' ');
@@ -202,8 +201,6 @@ const tel = site.telefonos[0];
         <div data-r><dt>{ui.horarioCitas}</dt><dd>{ui.horario.slice(0, 2).map(([d, h]) => <span>{d} · {h}</span>)}</dd></div>
       </dl>
     </div>
-    <!-- Imagen provisional (banco) hasta tener fotos propias de Barbate y la óptica -->
-    <div class="wrap"><div class="foto visita__foto" data-a="recorte"><Foto base="img/barbate" anchos={[1280, 2000]} sizes="(max-width: 1440px) 100vw, 1360px" ancho={2000} alto={1125} alt={ALT_COSTA[idioma]} /></div></div>
   </section>
 
   <CtaFinal idioma={idioma} />
@@ -319,8 +316,6 @@ const tel = site.telefonos[0];
   .vp img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .vp.es-visible { opacity: 1; scale: 1; }
   @media (hover: none), (pointer: coarse), (max-width: 900px) { .vp { display: none; } }
-  .visita__foto { aspect-ratio: 21 / 8; margin-top: clamp(48px, 6vw, 96px); }
-  @media (max-width: 700px) { .visita__foto { aspect-ratio: 4 / 3; } }
 
   /* Lista de servicios */
 
