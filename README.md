@@ -59,7 +59,7 @@ Producción: `SITE_URL=https://opticaandalus.com BASE_PATH=/ STAGING=false npm r
 Sustituir por fotos y vídeos propios de la óptica cuando estén.
 - Contacto: photo-1667964394328-78f6389e79ab (expositor de gafas)
 - Nosotros: franja con la foto de familia bajo la cabecera; galería «Lo que vas a encontrar» con monturas (photo-1608539733377-5557e02926b5), gafas de sol y lentillas (fotos de producto)
-- Servicios «¿Cuándo hacértelo?»: examen photo-1513673054901-2b5f51551112 (modelo favorita) · lentillas photo-1438761681033-6461ffad8d80 (sin gafas) · tonometría foróptero de Nosotros · biomicroscopía photo-1722419136179-991a684eee53 · retinografía photo-1578903279423-9fe363f1f7b1 · carnet photo-1778360508660-c82873a72cd0
+- Servicios «¿Cuándo hacértelo?»: examen photo-1513673054901-2b5f51551112 (modelo favorita) · lentillas Pexels 3781553 (modelo sin gafas, luz cálida) · tonometría foróptero de Nosotros · biomicroscopía photo-1722419136179-991a684eee53 · retinografía photo-1578903279423-9fe363f1f7b1 · carnet photo-1778360508660-c82873a72cd0
 - Mega menú: miniaturas recortadas de las fotos de servicios y productos (img/menu)
 - Portada «Te esperamos en Barbate»: photo-1577410114274-ef015b5b6d29 (optometrista con gafas y optotipo)
 - En reserva, sin usar (reserva/modelo-gafas-redondas.jpg): photo-1485875437342-9b39470b3d95, la modelo favorita con gafas redondas; Gabriel la quiere para otra cosa
