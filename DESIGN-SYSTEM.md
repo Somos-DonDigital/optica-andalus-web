@@ -61,6 +61,7 @@ Fondo blanco por defecto. Colores planos: sin degradados (el hero es cristalino 
 - **Ultranítidas:** WebP con respaldo JPEG, `srcset` (servicios 1280/2000/3200; resto 800–2400) y `width`/`height` siempre.
 - A todo el ancho, con apertura al hacer scroll. Sin ilustraciones para personas.
 - Las de stock son provisionales. La meta es sustituirlas por las de la sesión en la óptica, con los aparatos de Almudena. Para comprar se usa Adobe Stock con licencia estándar.
+- Foto de referencia que le encanta a Gabriel: la de «Examen visual» (img/servicios/examen-visual-b, Unsplash photo-1513673054901-2b5f51551112). Luz natural suave, fondo claro y desenfocado, mirada a cámara, gafas de pasta bien visibles, ropa clara y neutra. Toda foto nueva se elige con este patrón, y la sesión de fotos real puede tomarla como guía.
 
 ## 7. Contenido y tono
 
