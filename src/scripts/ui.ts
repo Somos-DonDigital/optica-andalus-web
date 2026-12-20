@@ -80,8 +80,58 @@ function idioma() {
   );
 }
 
+/**
+ * Mega menú (Modern Web Guidance · navbar): popover nativo.
+ * - aria-expanded sigue al evento toggle; el panel se coloca bajo la cabecera al abrirse.
+ * - Hover solo con puntero fino: abre al entrar y cierra al salir si solo era vista previa;
+ *   un clic durante la vista previa lo deja fijo. El teclado abre con Enter/Espacio.
+ * - Se cierra al salir con el tabulador o al hacer scroll.
+ */
+function megaMenu() {
+  const cab = document.querySelector<HTMLElement>('[data-cab]');
+  const items = [...document.querySelectorAll<HTMLElement>('[data-mm]')];
+  if (!cab || !items.length || !('popover' in HTMLElement.prototype)) return;
+  const fino = matchMedia('(hover: hover) and (pointer: fine)');
+  let y0 = window.scrollY;
+  for (const li of items) {
+    const btn = li.querySelector<HTMLButtonElement>('button[popovertarget]')!;
+    const panel = li.querySelector<HTMLElement>('[popover]')!;
+    let vistaPrevia = false, tCierre = 0;
+    const colocar = () => panel.style.setProperty('--mm-top', `${Math.round(cab.getBoundingClientRect().bottom + 12)}px`);
+    panel.addEventListener('beforetoggle', (e) => { if ((e as ToggleEvent).newState === 'open') { colocar(); y0 = window.scrollY; } });
+    panel.addEventListener('toggle', (e) => {
+      const abierto = (e as ToggleEvent).newState === 'open';
+      btn.setAttribute('aria-expanded', String(abierto));
+      if (!abierto) vistaPrevia = false;
+    });
+    li.addEventListener('pointerenter', (e) => {
+      if (!fino.matches || e.pointerType === 'touch') return;
+      clearTimeout(tCierre);
+      if (!panel.matches(':popover-open')) { vistaPrevia = true; panel.showPopover(); }
+    });
+    li.addEventListener('pointerleave', (e) => {
+      if (e.pointerType === 'touch' || !vistaPrevia) return;
+      tCierre = window.setTimeout(() => { if (vistaPrevia && panel.matches(':popover-open')) panel.hidePopover(); }, 160);
+    });
+    btn.addEventListener('click', (e) => {
+      if (vistaPrevia && panel.matches(':popover-open')) { e.preventDefault(); vistaPrevia = false; }
+    });
+    li.addEventListener('focusout', (e) => {
+      const r = e.relatedTarget as Node | null;
+      if (r && !li.contains(r) && panel.matches(':popover-open')) panel.hidePopover();
+    });
+  }
+  addEventListener('scroll', () => {
+    if (Math.abs(window.scrollY - y0) < 60) return;
+    y0 = window.scrollY;
+    items.forEach((li) => { const p = li.querySelector<HTMLElement>('[popover]'); if (p?.matches(':popover-open')) p.hidePopover(); });
+  }, { passive: true });
+  addEventListener('scrollend', () => { y0 = window.scrollY; });
+}
+
 export function iniciarUI() {
   cabecera();
+  megaMenu();
   menu();
   idioma();
 }

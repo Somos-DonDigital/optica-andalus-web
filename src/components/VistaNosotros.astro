@@ -79,6 +79,7 @@ const almudena = site.equipo[0];
       <div>
         <p class="eb" data-r>{D.datosEb}</p>
         <h2 class="h2" data-r>{D.datosT}</h2>
+        <div class="foto ns__foto" data-a="foto"><Foto base="img/monturas" anchos={[800, 1280]} sizes="(max-width: 900px) 100vw, 40vw" ancho={1280} alt="" alto={960} /></div>
       </div>
       <ul class="ns__filas">
         <li data-r><span class="ns__k">{ui.titular}</span><span class="ns__v">{site.titular}</span></li>
@@ -96,6 +97,7 @@ const almudena = site.equipo[0];
   .asi { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 140px); align-items: start; }
   .asi__cabeza .h2 { margin-bottom: 40px; }
   .asi__foto { aspect-ratio: 4 / 5; max-width: 520px; }
+  .ns__foto { aspect-ratio: 4 / 3; max-width: 520px; margin-top: clamp(28px, 3vw, 44px); }
   .asi__lista { border-top: 1px solid var(--linea); }
   .asi__lista li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding: clamp(28px, 3vw, 44px) 0; border-bottom: 1px solid var(--linea); }
   .asi__lista .num { font-weight: 400; font-size: 14px; color: var(--tinta-2); padding-top: 6px; }

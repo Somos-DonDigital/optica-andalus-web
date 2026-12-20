@@ -1,0 +1,167 @@
+---
+/**
+ * Mega menú de escritorio (Modern Web Guidance: navbar · nested site navigation).
+ * - Disparador: <button popovertarget> con aria-expanded sincronizado por el evento toggle.
+ * - Panel: popover="auto" (Esc, clic fuera y cambio de panel los da el navegador).
+ * - Ratón: se abre al pasar por encima (solo puntero fino); teclado: Enter o Espacio.
+ * - En móvil no se usa: el menú a pantalla completa ya lista servicios y páginas.
+ * Forma: panel redondeado (es menú); miniaturas y tarjetas cuadradas; botones en píldora.
+ */
+import { site } from '../data/site';
+import { servicios } from '../data/servicios';
+import { PRODUCTOS } from '../data/textos-extra';
+import { UI, enlace, type Idioma, type Pagina } from '../data/i18n';
+import { url } from '../lib/url';
+
+interface Props { idioma: Idioma; pagina: Pagina }
+const { idioma, pagina } = Astro.props;
+const ui = UI[idioma];
+const tel = site.telefonos[0];
+
+const T = {
+  es: { verServ: 'Ver todos los servicios', verProd: 'Ver todos los productos', citaEb: 'Cita online', citaT: 'Elige día y hora en un minuto.', citaP: 'Te atiende Almudena, optometrista colegiada.', llamar: 'Llamar', prodEb: '¿Buscas algo en concreto?', prodT: 'Pregúntanos por un modelo o una marca.', escribe: 'Escríbenos', horario: 'Lun a jue 11:00–13:00 y 18:00–19:30 · Vie 11:00–13:00', llegar: 'Cómo llegar' },
+  en: { verServ: 'See all services', verProd: 'See all products', citaEb: 'Online booking', citaT: 'Pick a day and time in a minute.', citaP: 'You will be seen by Almudena, registered optometrist.', llamar: 'Call', prodEb: 'Looking for something specific?', prodT: 'Ask us about a model or a brand.', escribe: 'Write to us', horario: 'Mon–Thu 11:00–13:00 & 18:00–19:30 · Fri 11:00–13:00', llegar: 'Get directions' },
+  fr: { verServ: 'Voir tous les services', verProd: 'Voir tous les produits', citaEb: 'Rendez-vous en ligne', citaT: 'Choisissez jour et heure en une minute.', citaP: 'Vous êtes reçu par Almudena, optométriste diplômée.', llamar: 'Appeler', prodEb: 'Vous cherchez quelque chose ?', prodT: 'Demandez-nous un modèle ou une marque.', escribe: 'Écrivez-nous', horario: 'Lun–jeu 11:00–13:00 et 18:00–19:30 · Ven 11:00–13:00', llegar: 'Itinéraire' },
+  de: { verServ: 'Alle Leistungen', verProd: 'Alle Produkte', citaEb: 'Online-Termin', citaT: 'Tag und Uhrzeit in einer Minute wählen.', citaP: 'Sie werden von Almudena, Optometristin, betreut.', llamar: 'Anrufen', prodEb: 'Suchen Sie etwas Bestimmtes?', prodT: 'Fragen Sie nach einem Modell oder einer Marke.', escribe: 'Schreiben Sie uns', horario: 'Mo–Do 11:00–13:00 & 18:00–19:30 · Fr 11:00–13:00', llegar: 'Route planen' },
+}[idioma];
+
+const img = (n: string) => url(`img/menu/${n}`);
+const servActivo = pagina.startsWith('servicio:');
+const chevron = '<svg class="mm__chev" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+const flecha = '<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+---
+<li class="mm" data-mm>
+  <button class:list={['mm__btn', { 'mm__btn--activo': servActivo }]} type="button" popovertarget="mm-servicios" aria-controls="mm-servicios" aria-expanded="false">
+    {ui.servicios}<Fragment set:html={chevron} />
+  </button>
+  <div id="mm-servicios" class="mm__panel" popover="auto" aria-label={ui.servicios}>
+    <div class="mm__cuerpo">
+      <ul class="mm__servicios" role="list">
+        {servicios.map((s) => (
+          <li>
+            <a class="mm__item" href={enlace(`servicio:${s.id}`, idioma)} aria-current={pagina === `servicio:${s.id}` ? 'page' : undefined}>
+              <picture><source srcset={`${img(s.id)}.webp`} type="image/webp" /><img src={`${img(s.id)}.jpg`} alt="" width="240" height="240" loading="lazy" decoding="async" /></picture>
+              <span class="mm__txt"><b>{s.textos[idioma].nombre}</b><small>{s.textos[idioma].corto}</small></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="mm__promo">
+        <div class="mm__promo-txt">
+          <p class="mm__eb">{T.citaEb}</p>
+          <p class="mm__promo-t">{T.citaT}</p>
+          <p class="mm__promo-p">{T.citaP}</p>
+          <div class="mm__promo-acc">
+            <a class="btn btn--s btn--blanco" href={site.citas} target="_blank" rel="noopener">{ui.pideCita}</a>
+            <a class="btn btn--s btn--cristal" href={tel.href}>{T.llamar}</a>
+          </div>
+        </div>
+        <picture class="mm__promo-img"><source srcset={`${img('cita')}.webp`} type="image/webp" /><img src={`${img('cita')}.jpg`} alt="" width="480" height="600" loading="lazy" decoding="async" /></picture>
+      </div>
+    </div>
+    <div class="mm__barra">
+      <a class="mm__ver" href={enlace('inicio', idioma) + '#servicios'}>{T.verServ} <Fragment set:html={flecha} /></a>
+      <span class="mm__datos"><span>{T.horario}</span><a href={tel.href} class="num">{tel.texto}</a><a href={site.rutas.google} target="_blank" rel="noopener">{T.llegar}</a></span>
+    </div>
+  </div>
+</li>
+
+<li class="mm" data-mm>
+  <button class:list={['mm__btn', { 'mm__btn--activo': pagina === 'productos' }]} type="button" popovertarget="mm-productos" aria-controls="mm-productos" aria-expanded="false">
+    {ui.productos}<Fragment set:html={chevron} />
+  </button>
+  <div id="mm-productos" class="mm__panel" popover="auto" aria-label={ui.productos}>
+    <div class="mm__cuerpo">
+      <ul class="mm__productos" role="list">
+        {PRODUCTOS.map((p) => (
+          <li>
+            <a class="mm__prod" href={`${enlace('productos', idioma)}#${p.id}`}>
+              <picture><source srcset={`${img('p-' + p.id)}.webp`} type="image/webp" /><img src={`${img('p-' + p.id)}.jpg`} alt="" width="320" height="400" loading="lazy" decoding="async" /></picture>
+              <b>{p.textos[idioma].t}</b>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="mm__promo mm__promo--solo">
+        <div class="mm__promo-txt">
+          <p class="mm__eb">{T.prodEb}</p>
+          <p class="mm__promo-t">{T.prodT}</p>
+          <div class="mm__promo-acc">
+            <a class="btn btn--s btn--blanco" href={`${enlace('contacto', idioma)}?motivo=productos#formulario`}>{T.escribe}</a>
+            <a class="btn btn--s btn--cristal" href={tel.href}>{T.llamar}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mm__barra">
+      <a class="mm__ver" href={enlace('productos', idioma)}>{T.verProd} <Fragment set:html={flecha} /></a>
+      <span class="mm__datos"><span>{T.horario}</span><a href={tel.href} class="num">{tel.texto}</a><a href={site.rutas.google} target="_blank" rel="noopener">{T.llegar}</a></span>
+    </div>
+  </div>
+</li>
+
+<style>
+  .mm { list-style: none; }
+  .mm__btn { display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  .mm__btn :global(.mm__chev) { transition: rotate 0.3s var(--ease); }
+  .mm__btn[aria-expanded='true'] :global(.mm__chev) { rotate: 180deg; }
+  .mm__btn--activo { box-shadow: inset 0 -2px 0 currentColor; padding-bottom: 4px; }
+  .mm__btn:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+  /* Panel: a todo el ancho del contenido, bajo la cabecera (top lo fija ui.ts) */
+  .mm__panel {
+    position: fixed; inset: var(--mm-top, 110px) 0 auto 0; margin: 0 auto; width: min(1240px, calc(100% - 48px)); height: auto;
+    padding: 0; border: 0; border-radius: 24px; overflow: visible; color: var(--oceano); background: #fff;
+    box-shadow: 0 0 0 1px var(--linea), 0 30px 80px -30px rgba(13, 51, 70, 0.45);
+  }
+  /* Puente invisible entre el botón y el panel para no perder el hover */
+  .mm__panel::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 24px; }
+  .mm__panel:not(:popover-open) { display: none; }
+  .mm__cuerpo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.62fr); gap: 32px; padding: 32px; }
+
+  .mm__servicios { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; margin: 0; padding: 0; align-content: start; }
+  .mm__item { display: grid; grid-template-columns: 72px 1fr; gap: 16px; align-items: center; padding: 10px; transition: background 0.2s; }
+  .mm__item picture { display: block; width: 72px; height: 72px; overflow: hidden; }
+  .mm__item img { width: 72px; height: 72px; object-fit: cover; display: block; transition: scale 0.5s var(--ease); }
+  .mm__item:hover img { scale: 1.06; }
+  .mm__txt { display: flex; flex-direction: column; gap: 3px; }
+  .mm__txt b { font-weight: 400; font-size: 17px; letter-spacing: -0.01em; }
+  .mm__txt small { font-size: 14px; color: var(--tinta-2); line-height: 1.35; }
+  .mm__item:hover, .mm__item:focus-visible { background: var(--niebla); }
+  .mm__item[aria-current='page'] b { box-shadow: inset 0 -1px 0 currentColor; }
+
+  .mm__productos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; }
+  .mm__prod { display: flex; flex-direction: column; gap: 12px; }
+  .mm__prod picture { display: block; overflow: hidden; }
+  .mm__prod img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; display: block; transition: scale 0.6s var(--ease); }
+  .mm__prod b { font-weight: 400; font-size: 17px; }
+  .mm__prod:hover img { scale: 1.04; }
+  .mm__prod:hover b, .mm__prod:focus-visible b { box-shadow: inset 0 -1px 0 currentColor; }
+
+  .mm__promo { display: grid; grid-template-columns: 1fr 0.72fr; background: var(--oceano); color: #fff; align-self: stretch; }
+  .mm__promo--solo { grid-template-columns: 1fr; }
+  .mm__promo-txt { display: flex; flex-direction: column; gap: 12px; padding: 28px; }
+  .mm__eb { font-size: 14px; color: var(--sobre-oscuro-2); }
+  .mm__promo-t { font-size: clamp(22px, 1.9vw, 28px); line-height: 1.15; letter-spacing: -0.02em; }
+  .mm__promo-p { font-size: 15px; color: var(--sobre-oscuro-2); }
+  .mm__promo-acc { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 16px; }
+  .mm__promo-img { display: block; overflow: hidden; position: relative; }
+  .mm__promo-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .mm__barra { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; padding: 16px 32px; background: var(--niebla); border-radius: 0 0 24px 24px; font-size: 15px; }
+  .mm__ver { display: inline-flex; align-items: center; gap: 8px; }
+  .mm__ver:hover { box-shadow: inset 0 -1px 0 currentColor; }
+  .mm__datos { display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--tinta-2); }
+  .mm__datos a { color: var(--oceano); }
+  .mm__datos a:hover { box-shadow: inset 0 -1px 0 currentColor; }
+  .mm__panel a:focus-visible { outline: 2px solid var(--oceano); outline-offset: 2px; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .mm__panel { transition: opacity 0.25s ease, translate 0.35s var(--ease), display 0.35s, overlay 0.35s; transition-behavior: allow-discrete; }
+    .mm__panel:popover-open { opacity: 1; translate: 0 0; }
+    .mm__panel:not(:popover-open) { opacity: 0; translate: 0 -8px; }
+    @starting-style { .mm__panel:popover-open { opacity: 0; translate: 0 -8px; } }
+  }
+  @media (max-width: 1180px) { .mm__cuerpo { grid-template-columns: 1fr; } .mm__promo { grid-template-columns: 1fr 0.5fr; } }
+  @media (forced-colors: active) { .mm__panel { border: 1px solid CanvasText; } }
+</style>

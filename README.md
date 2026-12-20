@@ -54,3 +54,11 @@ Producción: `SITE_URL=https://opticaandalus.com BASE_PATH=/ STAGING=false npm r
 - Formulario de contacto: en GitHub Pages abre el correo del visitante con el mensaje redactado. Al pasar a LucusHost, poner en `site.formulario` la dirección del script de envío (PHP) para que llegue directo a contacto@opticaandalus.com.
 - Faltan las páginas legales (aviso legal, política de privacidad y cookies); el formulario ya muestra la primera capa de información de protección de datos.
 - Validar con Almudena la ficha de productos (`src/data/productos-extra.ts`): tipos de cristales y de lentillas que trabaja.
+
+## Imágenes provisionales (Unsplash) — diciembre 2026
+Sustituir por fotos y vídeos propios de la óptica cuando estén.
+- Portada «Te esperamos en Barbate»: photo-1562677409-19fd05af8902 (playa de la Costa de la Luz)
+- Contacto: photo-1667964394328-78f6389e79ab (expositor de gafas)
+- Nosotros «Óptica autorizada»: photo-1608539733377-5557e02926b5 (bandeja de monturas)
+- Servicios «¿Cuándo hacértelo?»: examen photo-1577410114274-ef015b5b6d29 · lentillas photo-1599243315159-faa0eac09ec1 · biomicroscopía photo-1722419136179-991a684eee53 · retinografía photo-1578903279423-9fe363f1f7b1 · carnet photo-1778360508660-c82873a72cd0 · tonometría usa el foróptero de Nosotros
+- Mega menú: miniaturas recortadas de las fotos de servicios y productos (img/menu)
