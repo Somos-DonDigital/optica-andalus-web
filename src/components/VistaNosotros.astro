@@ -22,9 +22,19 @@ const D = {
   de: { almEb: 'Fachliche Leitung', almP: 'Diplom in Optik und Optometrie, Kammernummer 13.004. Alle Sehtests und Untersuchungen macht sie selbst, mit Zeit und mit einer klaren Erklärung jedes Ergebnisses.', almVer: 'Leistungen ansehen', orgEb: 'Team', orgT: 'Die Menschen.', datosEb: 'Gesundheitseinrichtung', datosT: 'Ein zugelassener Optiker.', direccion: 'Adresse', autorizacion: 'Gesundheitszulassung', clasificacion: 'Kategorie', nica: 'N.I.C.A.', colegiada: 'Nr.' },
 }[idioma];
 const almudena = site.equipo[0];
+/** Galería: textos en cada idioma */
+const G = {
+  es: { t: ['Lo que vas', 'a encontrar.'], p: 'Monturas graduadas para elegir con calma, gafas de sol y lentes de contacto adaptadas a tus ojos.', pie: ['Monturas graduadas', 'Gafas de sol', 'Lentes de contacto'], alt: ['Bandeja con monturas graduadas', 'Gafas de sol', 'Estuche de lentillas y una lentilla en la yema del dedo'] },
+  en: { t: ['What you', 'will find.'], p: 'Prescription frames to choose at your own pace, sunglasses and contact lenses fitted to your eyes.', pie: ['Prescription frames', 'Sunglasses', 'Contact lenses'], alt: ['Tray of prescription frames', 'Sunglasses', 'Contact lens case and a lens on a fingertip'] },
+  fr: { t: ['Ce que vous', 'trouverez.'], p: 'Des montures optiques à choisir tranquillement, des lunettes de soleil et des lentilles adaptées à vos yeux.', pie: ['Montures optiques', 'Lunettes de soleil', 'Lentilles de contact'], alt: ['Plateau de montures optiques', 'Lunettes de soleil', 'Étui à lentilles et une lentille sur le bout du doigt'] },
+  de: { t: ['Was Sie', 'erwartet.'], p: 'Korrekturfassungen in Ruhe auswählen, Sonnenbrillen und Kontaktlinsen, angepasst an Ihre Augen.', pie: ['Korrekturfassungen', 'Sonnenbrillen', 'Kontaktlinsen'], alt: ['Tablett mit Korrekturfassungen', 'Sonnenbrille', 'Linsenbehälter und eine Linse auf der Fingerspitze'] },
+}[idioma];
 ---
 <Base titulo={ui.nosotros} descripcion={TEXTOS[idioma].meta.nosotros} idioma={idioma} pagina="nosotros" clara>
   <CabezaPagina idioma={idioma} eb={t.eb} h1={t.h1} lead={t.lead} migas={[{ texto: ui.nosotros }]} />
+
+  <!-- Franja de imagen bajo la cabecera (provisional hasta tener fotos propias) -->
+  <div class="ns__franja" data-a="recorte"><Foto base="img/familia-optica" anchos={[800, 1600, 2400]} sizes="100vw" ancho={2600} alto={1733} alt="" data-paralaje="6" /></div>
 
   <!-- ALMUDENA: quien te atiende -->
   <section class="sec">
@@ -73,13 +83,27 @@ const almudena = site.equipo[0];
   </section>
 
 
+  <!-- GALERÍA: lo que vas a encontrar (fotos provisionales de banco; tres ritmos de scroll) -->
+  <section class="sec galeria" aria-labelledby="galeria-t">
+    <div class="wrap">
+      <div class="galeria__cabeza">
+        <h2 class="h2" id="galeria-t" data-r>{G.t[0]} <em>{G.t[1]}</em></h2>
+        <p class="lead" data-r>{G.p}</p>
+      </div>
+      <div class="galeria__rejilla">
+        <figure class="galeria__a"><div class="galeria__marco"><Foto base="img/monturas" anchos={[800, 1280]} sizes="(max-width: 900px) 100vw, 55vw" ancho={1280} alto={960} alt={G.alt[0]} data-paralaje="4" /></div><figcaption>{G.pie[0]}</figcaption></figure>
+        <figure class="galeria__b"><div class="galeria__marco"><Foto base="img/productos/gafas-sol" anchos={[800, 1024]} sizes="(max-width: 900px) 50vw, 35vw" ancho={1024} alto={1280} alt={G.alt[1]} data-paralaje="6" /></div><figcaption>{G.pie[1]}</figcaption></figure>
+        <figure class="galeria__c"><div class="galeria__marco"><Foto base="img/productos/lentillas" anchos={[800, 1024]} sizes="(max-width: 900px) 50vw, 45vw" ancho={1024} alto={1280} alt={G.alt[2]} data-paralaje="3" /></div><figcaption>{G.pie[2]}</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
   <!-- DATOS DEL ESTABLECIMIENTO SANITARIO -->
   <section class="sec">
     <div class="wrap ns__dos ns__dos--t">
       <div>
         <p class="eb" data-r>{D.datosEb}</p>
         <h2 class="h2" data-r>{D.datosT}</h2>
-        <div class="foto ns__foto" data-a="foto"><Foto base="img/monturas" anchos={[800, 1280]} sizes="(max-width: 900px) 100vw, 40vw" ancho={1280} alt="" alto={960} /></div>
       </div>
       <ul class="ns__filas">
         <li data-r><span class="ns__k">{ui.titular}</span><span class="ns__v">{site.titular}</span></li>
@@ -94,6 +118,32 @@ const almudena = site.equipo[0];
   <CtaFinal idioma={idioma} />
 </Base>
 <style>
+  /* Franja bajo la cabecera */
+  .ns__franja { height: min(78vh, 52vw); min-height: 360px; overflow: hidden; background: var(--cristalino); }
+  .ns__franja :global(img) { width: 100%; height: 116%; margin-top: -8%; object-fit: cover; object-position: 62% 30%; }
+  /* Galería asimétrica: una grande, una alta desplazada, una ancha */
+  .galeria__cabeza { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 24px clamp(40px, 6vw, 112px); align-items: end; padding-bottom: clamp(32px, 4vw, 56px); border-bottom: 1px solid var(--oceano); }
+  .galeria__rejilla { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(16px, 2vw, 32px); margin-top: clamp(40px, 5vw, 80px); align-items: start; }
+  .galeria figure { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+  .galeria figcaption { font-size: 14px; color: var(--tinta-2); }
+  .galeria__marco { overflow: hidden; background: var(--niebla); }
+  .galeria__marco :global(img) { width: 100%; height: 114%; margin-top: -7%; object-fit: cover; display: block; }
+  .galeria__a { grid-column: 1 / span 7; }
+  .galeria__a .galeria__marco { aspect-ratio: 4 / 3; }
+  .galeria__b { grid-column: 9 / span 4; margin-top: clamp(80px, 12vw, 200px) !important; }
+  .galeria__b .galeria__marco { aspect-ratio: 4 / 5; }
+  .galeria__c { grid-column: 3 / span 6; margin-top: clamp(-120px, -6vw, -40px) !important; }
+  .galeria__c .galeria__marco { aspect-ratio: 4 / 3; }
+  @media (max-width: 900px) {
+    .galeria__cabeza { grid-template-columns: 1fr; }
+    .galeria__rejilla { grid-template-columns: 1fr 1fr; }
+    .galeria__a { grid-column: 1 / -1; }
+    .galeria__b { grid-column: 1 / 2; margin-top: 0 !important; }
+    .galeria__c { grid-column: 2 / 3; margin-top: 48px !important; }
+    .galeria__c .galeria__marco { aspect-ratio: 4 / 5; }
+    .ns__franja { height: 56vh; }
+  }
+
   .asi { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 140px); align-items: start; }
   .asi__cabeza .h2 { margin-bottom: 40px; }
   .asi__foto { aspect-ratio: 4 / 5; max-width: 520px; }
